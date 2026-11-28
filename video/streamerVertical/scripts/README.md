@@ -196,10 +196,14 @@ Run it with Python 3.11 (MediaPipe has no 3.14 wheels):
 ### `irl_build.py`: the edit
 
 - Clones captions, unsharp, the exposure loop ending, the whoosh and the riser from the template; deletes the rest.
-- **Intro** (same as every clip): the template's split punch-in layer is reused as `intro_zoom`, an adjustment layer
-  for the first 0.97 s. Its Motion Tile canvas is 700 % and its Transform expo-zooms 15 % → 100 % in 0.5 s about
-  (540, 680), where the path puts the first speaker's eyes. Exposure goes +4 → 0, and the flickering vignette and
-  intro whoosh/flash come along. Every clip opens the same way.
+- **Intro** (same as every clip): Motion Tile goes **on the clip layer**, so it tiles the full uncropped frame,
+  never the cropped close-up (an adjustment layer above would tile what's already cropped: wrong). The tile size goes
+  15 % → 100 % expo in 0.5 s. The tile centre is driven so the zoom is about the first speaker's eyes,
+  `P + (C − P)·z`, which is exactly the frame centre at 100 %, so the effect is an identity for the rest of the clip.
+  The layer scale pushes from full height (1920/1080) into `scale` over the intro (0.97 s). The position keeps the
+  path's eye point at the current scale, clamped to the picture. Tile size, not a 700 % canvas: same look,
+  without a 1.6 GB frame buffer. The `intro_flash` adjustment keeps only exposure +4 → 0; the vignette and the intro
+  whoosh and flash come along.
 - One layer of the clip at `scale` (2.2 = a close-up on one face; 16:9 needs ≥ 1.78 to fill 9:16). Its position
   is **one expression with two arrays** (X, Y per comp frame), interpolated between frames so motion blur sees a
   continuous path.
