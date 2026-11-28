@@ -16,7 +16,9 @@ How it works
   seconds (expo in-out), so the pan is fast in the middle. Layer motion blur (360 deg shutter) smears it like a
   real whip. A whoosh sits on each whip with its peak at the middle.
 - Captions: resync_captions.py makes one word layer per spoken word from the cut's own audio.
-- Stack, top to bottom: captions, unsharp, exposure ramp-out (loop), clip. The comp ends at `end`, and the
+- Intro: the template's opener (tile wall zooming 15 % -> 100 % into the first face, exposure flash, flickering
+  vignette, intro whoosh) as adjustment layers over the clip.
+- Stack, top to bottom: captions, unsharp, exposure ramp-out (loop), vignette, intro zoom, clip. The comp ends at `end`, and the
   exposure ramps to +4 on the last frame.
 """
 import json, os, shutil, subprocess, sys
@@ -55,7 +57,8 @@ def span(lid, a, b):
 shutil.copy(cfg["template"], OUT)
 L = json.load(open(OUT, encoding="utf-8"))["items"]["1"]["kind"]["layers"]
 by = {l["name"]: l for l in L}
-keep = {by[n]["id"] for n in ("wd_005", "unsharp_110_r5", "exposure_out_loop", "sfx_loop_riser")}
+keep = {by[n]["id"] for n in ("wd_005", "unsharp_110_r5", "exposure_out_loop", "sfx_loop_riser",
+                               "tilezoom_split_01", "intro_vignette", "sfx_intro_whoosh", "sfx_intro_flash")}
 whoosh_t = min((l for l in L if l["name"].startswith("sfx_whoosh")), key=lambda l: l["in_point"])
 sw = min((l for l in L if l["name"].startswith("swish")), key=lambda l: l["in_point"])
 whoosh_off = (whoosh_t["start_time"] - (sw["in_point"] + sw["out_point"]) / 2) / T
@@ -98,6 +101,29 @@ run(span(lid, 0, END) + [
     cmd("layer.rename", layer=lid, name="clip_follow_speaker"),
     cmd("comp.settings", duration=END)])
 
+
+# intro: the template's opener, rebuilt as an adjustment layer over the clip (the template's intro precomp is
+# built around a webcam). A Motion Tile wall at 15 % expo-zooms to 100 % in 0.5 s about (540, 680), which is
+# where the framing path puts the first speaker's eyes; exposure +4 decays over the zoom; the flickering
+# vignette and the intro whoosh and flash come with it. Same curves as the GTA intro.
+INTRO = (by["Intro Facecam"]["out_point"] - by["Intro Facecam"]["in_point"]) / T
+iz, vig = by["tilezoom_split_01"]["id"], by["intro_vignette"]["id"]
+zoom = ("// Intro: Motion Tile wall zoomed out, expo zoom into the first face within 0.5 s.\n"
+        "var a=0.5,s0=15,t=time-inPoint;var u=Math.min(1,Math.max(0,t/a));\n"
+        "var e=u>=1?1:1-Math.pow(2,-10*u);s0*Math.exp(Math.log(100/s0)*e)")
+run(span(iz, 0, INTRO) + span(vig, 0, INTRO) + [
+    cmd("prop.set", layer=iz, path="effects/#1/outputWidth", value=700),
+    cmd("prop.set", layer=iz, path="effects/#1/outputHeight", value=700),
+    cmd("prop.setExpression", layer=iz, path="effects/#2/scaleWidth", expression=zoom),
+    cmd("prop.setExpression", layer=iz, path="effects/#2/scaleHeight", expression=zoom),
+    cmd("prop.setExpression", layer=iz, path="effects/#3/master/exposure",
+        expression="// Exposure expo-out over the intro zoom: blown out at 0 s, normal by 0.5 s.\n"
+                   "var a=0.5,t=time-inPoint;var u=Math.min(1,Math.max(0,t/a));u>=1?0:4*Math.pow(2,-10*u)*(1-u)"),
+    cmd("layer.rename", layer=iz, name="intro_zoom")])
+for n in ("sfx_intro_whoosh", "sfx_intro_flash"):  # keep their template timing relative to 0
+    l = by[n]
+    run([cmd("layer.timing", layers=[l["id"]], start=l["start_time"] / T)] + span(l["id"], 0, (l["out_point"] - l["in_point"]) / T))
+
 # whooshes on the whips
 dups = [x[0] for x in run([cmd("edit.duplicate", layers=[whoosh_t["id"]]) for _ in whips])]
 steps = []
@@ -117,7 +143,8 @@ run([cmd("prop.setExpression", layer=exp, path="effects/#1/master/exposure",
        cmd("prop.set", layer=cap, path="transform/position", value=[540, cfg.get("captionY", 1380), 0])])
 run([cmd("edit.clear", layers=[l["id"] for l in L if l["id"] not in keep and l["id"] != whoosh_t["id"]]),
      cmd("edit.clear", layers=[whoosh_t["id"]])])
-run([cmd("layer.arrange", layers=[lid], to="back"), cmd("layer.arrange", layers=[exp], to="front"),
+run([cmd("layer.arrange", layers=[lid], to="back"), cmd("layer.arrange", layers=[iz], to="front"),
+     cmd("layer.arrange", layers=[vig], to="front"), cmd("layer.arrange", layers=[exp], to="front"),
      cmd("layer.arrange", layers=[by["unsharp_110_r5"]["id"]], to="front"), cmd("layer.arrange", layers=[cap], to="front")])
 print(f"{OUT}: {END:.2f} s, {len(whips)} whip pans, scale {S}")
 r = subprocess.run(["uv", "run", "--no-project", "--with", "pillow", "python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resync_captions.py"), OUT],
