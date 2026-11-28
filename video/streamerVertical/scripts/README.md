@@ -14,6 +14,11 @@ resumable.
 | 7 | [`validate.py`](../validate.py) | `.ecproj` (+ frames, + video) → pass/fail per rule | ~1 min |
 | 8 | [`scripts/upscale.py`](upscale.py) | clip → Real-ESRGAN close-ups / full-frame 2x (optional) | 1 s-2 h |
 | 9 | [`scripts/render_chunks.py`](render_chunks.py) | `.ecproj` → final `.mp4` | ~20 s per output second |
+| IRL | [`scripts/irl_faces.py`](irl_faces.py) | clip + transcript → who's who, who talks when, framing per frame | ~6 min (1 cached) |
+| IRL | [`scripts/irl_build.py`](irl_build.py) | faces plan → `.ecproj` with whip pans between faces | ~1 min |
+
+Streamer clips (webcam overlay, fixed eye point) use steps 1-9. **IRL clips** (one handheld camera, people moving)
+replace steps 3-5 with `irl_faces.py` + `irl_build.py`; see the IRL section at the end.
 
 ## 2. `transcribe.py`: words and who said them
 
@@ -152,3 +157,51 @@ A one-shot full-res render of the GTA comp (deep glows plus 2560×1440 footage) 
    clips into −16…−13 LUFS.
 
 Then `validate.py --video`.
+
+## IRL clips: `irl_faces.py` + `irl_build.py`
+
+Street/IRL footage has no webcam spot: one handheld camera, several people walking in and out. So there are no
+fixed shots to cut between. The frame **follows whoever is talking** and **whip-pans between faces** when the
+speaker changes. Example: [`projects/neon-irl`](../../../projects/neon-irl/README.md).
+
+### `irl_faces.py`: who's who, who talks when, where to point
+
+Run it with Python 3.11 (MediaPipe has no 3.14 wheels):
+`uv run --no-project --python 3.11 --with ultralytics --with lap --with opencv-python --with numpy --with transformers --with mediapipe==0.10.14`.
+
+1. **Heads**: YOLO11-pose + ByteTrack on every 2nd frame (30 Hz). A head is the square around the face keypoints
+   (nose, eyes, ears). Both eyes must be visible, because a face turned away can't be read. The eye point is the
+   midpoint of the eyes. Cached to `<clip>.faces.tracks.json` (tracking is the slow part).
+2. **Lip gap** (MediaPipe FaceMesh): inner-lip gap (landmarks 13-14) over face height (10-152) for every head.
+   Speaking = the gap flickering, so `talk` = its standard deviation over a rolling 0.5 s. (The older OpenCV pixel
+   difference of the mouth band against the eye band is still computed, but it was too weak to decide; z under 1.)
+3. **Identities**: ByteTrack gives a new id whenever someone leaves and re-enters. CLIP image embeddings of up to
+   8 head crops per track are averaged. Groups merge greedily when cosine ≥ 0.90 **and they are never on screen
+   together** (one person can't be two tracks at once). The person id is the group's longest track.
+4. **Speakers → people**: per AssemblyAI utterance, each visible person's mean `talk` is z-scored against their
+   own clip-wide level. Votes are z × duration, summed per (speaker, person). Greedy: one person per speaker,
+   needing a total of at least 1.0. A voice that never matches a face (the cameraman) stays unmapped.
+5. **Per-line decision**:
+   - the mapped person, if they're in shot;
+   - otherwise someone whose mouth is clearly moving (z ≥ 1);
+   - otherwise **hold** the current shot (off-camera voice, or the speaker out of shot).
+6. **Per-frame target** (30 Hz):
+   - the current line's person; silences stay on the last speaker;
+   - out of shot for over 0.3 s: the biggest visible face, or the camera's centre if no one is in shot;
+   - targets shorter than 0.7 s are absorbed into the one around them (no double whips);
+   - eyes are smoothed with a 0.4 s centred average within each target.
+
+   Writes `<clip>.faces.json`.
+
+### `irl_build.py`: the edit
+
+- Clones captions, unsharp, the exposure loop ending, the whoosh and the riser from the template; deletes the rest.
+- One layer of the clip at `scale` (2.2 = a close-up on one face; 16:9 needs ≥ 1.78 to fill 9:16). Its position
+  is **one expression with two arrays** (X, Y per comp frame), interpolated between frames so motion blur sees a
+  continuous path.
+- Per frame, the target eyes go to (540, 680), clamped to the picture edges, so the frame never goes black.
+- **Whip pan** at each target change: hold, then 0.2 s expo in-out to the new face. The middle of the move is
+  very fast, and layer motion blur (360° shutter) turns it into a real whip smear. Changes that move the frame
+  under 60 px aren't whips. A whoosh goes on each whip, its peak at the middle (offset measured on the template).
+- Captions go in the **lower third** (`captionY`, default 1380), because handheld faces sit high. They're rebuilt
+  from the cut's own dialogue by `resync_captions.py`.
