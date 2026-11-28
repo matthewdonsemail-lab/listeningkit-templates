@@ -24,10 +24,11 @@ screen at the same time.
 
 ## The edit
 
-- **Intro**: the same opener as the GTA clips. A Motion Tile wall at 15 % expo-zooms to 100 % onto the first
-  speaker's eyes in 0.5 s, with exposure blown out to +4 and decaying, the flickering vignette, and the intro
-  whoosh and flash. For IRL it's an adjustment layer (`intro_zoom`) over the clip, because the template's intro
-  precomp is built around a webcam.
+- **Intro**: the same opener as the GTA clips, done right for IRL. The Motion Tile is on the clip layer itself,
+  so the wall is made of **whole, uncropped street frames**. The tile size expo-zooms 15 % → 100 % in 0.5 s about her
+  eyes, and the layer pushes from full height (178 %) into the close-up (220 %) by 0.97 s, holding her eyes on the
+  eyeline the whole way. The adjustment layer `intro_flash` keeps only the exposure +4 → 0. The flickering
+  vignette and the intro whoosh and flash come with it.
 - One layer of the clip at 220 %. Its position is a per-frame path that puts the framed person's eyes on
   (540, 680), smoothed over 0.4 s while they walk and clamped so the frame never leaves the picture.
 - **16 whip pans** (0.2 s, expo in-out, layer motion blur at a 360° shutter, a whoosh on each), at

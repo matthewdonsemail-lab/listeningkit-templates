@@ -89,37 +89,61 @@ expr = ("// Framing on whoever is talking (irl_faces.py), whip pans between face
         "// interpolated so motion blur sees the path.\n"
         f"var X={json.dumps([round(v, 1) for v in X])};\nvar Y={json.dumps([round(v, 1) for v in Y])};\n"
         "var f=Math.max(0,Math.min(X.length-1.001,time*30));var i=Math.floor(f),u=f-i;var j=Math.min(i+1,X.length-1);"
-        "[X[i]+(X[j]-X[i])*u, Y[i]+(Y[j]-Y[i])*u, 0]")
+        "var p=[X[i]+(X[j]-X[i])*u, Y[i]+(Y[j]-Y[i])*u];\n"
+        "// Intro: her moving eyes held on (540,680) while the scale pushes in from full height.\n"
+        "// The path is built for scale SCALE; at the intro's smaller scale the same eye point sits at 540 + (p - 540) * s / SCALE.\n"
+        "var sc=transform.scale[0]/100,r=sc/SCALE;var x=540+(p[0]-540)*r,y=680+(p[1]-680)*r;\n"
+        "// never past the picture's edges (no black): the frame covers 1080x1920 at every scale\n"
+        "var mx=(SRCW*sc-1080)/2,my=(SRCH*sc-1920)/2;[Math.max(540-mx,Math.min(540+mx,x)),Math.max(960-my,Math.min(960+my,y)),0]")
 
+INTRO_D = (by["Intro Facecam"]["out_point"] - by["Intro Facecam"]["in_point"]) / T
+expr = expr.replace("SCALE", "%.4f" % S).replace("SRCW", str(W)).replace("SRCH", str(H))
 item = run([{"command": "file.import", "params": {"paths": [SRC]}}])[0]["items"][0]
 r = run([cmd("layer.addItem", item=item, time=-T0)])[0]
 lid = (r.get("layers") or [r.get("layer")])[0]
 run(span(lid, 0, END) + [
-    cmd("prop.set", layer=lid, path="transform/scale", value=[S * 100, S * 100, 100]),
     cmd("prop.setExpression", layer=lid, path="transform/position", expression=expr),
     cmd("layer.setSwitch", layers=[lid], switch="motionBlur", value=True),
     cmd("layer.rename", layer=lid, name="clip_follow_speaker"),
     cmd("comp.settings", duration=END)])
 
 
-# intro: the template's opener, rebuilt as an adjustment layer over the clip (the template's intro precomp is
-# built around a webcam). A Motion Tile wall at 15 % expo-zooms to 100 % in 0.5 s about (540, 680), which is
-# where the framing path puts the first speaker's eyes; exposure +4 decays over the zoom; the flickering
-# vignette and the intro whoosh and flash come with it. Same curves as the GTA intro.
+# intro: the template's opener, logically right for IRL. The Motion Tile goes on the CLIP layer itself, so it
+# tiles the full uncropped 1920x1080 frame (in layer space, before the crop). Tile size 15 % -> 100 % expo in 0.5 s,
+# centred on the first speaker's eyes, while the layer scale pushes from full height (1920/1080 = 177.8 %) into
+# the close-up (`scale`) over the intro: a wall of whole frames -> one whole frame -> her face. The adjustment
+# layer keeps only the exposure flash (+4 -> 0); the flickering vignette and the intro whoosh/flash come along.
+# Tile size, not a 700 % canvas: same look, and no 1.6 GB frame buffer at full res.
 INTRO = (by["Intro Facecam"]["out_point"] - by["Intro Facecam"]["in_point"]) / T
 iz, vig = by["tilezoom_split_01"]["id"], by["intro_vignette"]["id"]
-zoom = ("// Intro: Motion Tile wall zoomed out, expo zoom into the first face within 0.5 s.\n"
-        "var a=0.5,s0=15,t=time-inPoint;var u=Math.min(1,Math.max(0,t/a));\n"
-        "var e=u>=1?1:1-Math.pow(2,-10*u);s0*Math.exp(Math.log(100/s0)*e)")
+EX0, EY0 = fr[0]["sx"], fr[0]["sy"]
+FILL = 1920 / H * 100
+zoom = ("// Intro: wall of whole frames, expo zoom into one within 0.5 s (tile size; canvas stays 100 percent).\n"
+        "var a=0.5,s0=15,t=time;var u=Math.min(1,Math.max(0,t/a));\n"
+        "var e=u>=1?1:1-Math.pow(2,-10*u);t>=" + "%.4f" % INTRO + "?100:s0*Math.exp(Math.log(100/s0)*e)")
+scale_expr = ("// Intro: full-height frame (%.1f %%) pushing into the close-up (%.0f %%) by the end of the intro; then fixed.\n"
+              "var D=%.4f,u=Math.min(1,Math.max(0,time/D));var e=u*u*(3-2*u);var s=%.3f*Math.exp(Math.log(%.3f/%.3f)*e);[s,s,100]"
+              % (FILL, S * 100, INTRO, FILL, S * 100, FILL))
+run([cmd("effect.copy", layer=iz, effects=[1]), cmd("effect.paste", layers=[lid])])
 run(span(iz, 0, INTRO) + span(vig, 0, INTRO) + [
-    cmd("prop.set", layer=iz, path="effects/#1/outputWidth", value=700),
-    cmd("prop.set", layer=iz, path="effects/#1/outputHeight", value=700),
-    cmd("prop.setExpression", layer=iz, path="effects/#2/scaleWidth", expression=zoom),
-    cmd("prop.setExpression", layer=iz, path="effects/#2/scaleHeight", expression=zoom),
+    cmd("prop.set", layer=lid, path="effects/#1/outputWidth", value=100),
+    cmd("prop.set", layer=lid, path="effects/#1/outputHeight", value=100),
+    # Zoom ABOUT her eyes: the tile holding the whole frame at size z sits at P + (C - P) * z, so the eye point P
+    # stays put; at z = 100 % it is the frame centre C and the effect is an exact identity for the rest of the clip.
+    cmd("prop.setExpression", layer=lid, path="effects/#1/tileCenter",
+        expression="var z=effect(1)(\"tileWidth\")/100;[%.1f+(%.1f-%.1f)*z,%.1f+(%.1f-%.1f)*z]" % (EX0, W / 2, EX0, EY0, H / 2, EY0)),
+    cmd("prop.setExpression", layer=lid, path="effects/#1/tileWidth", expression=zoom),
+    cmd("prop.setExpression", layer=lid, path="effects/#1/tileHeight", expression=zoom),
+    cmd("prop.setExpression", layer=lid, path="transform/scale", expression=scale_expr),
+    # the adjustment layer's own tile + transform become identity; it keeps only the exposure flash
+    cmd("prop.set", layer=iz, path="effects/#1/outputWidth", value=100),
+    cmd("prop.set", layer=iz, path="effects/#1/tileWidth", value=100), cmd("prop.set", layer=iz, path="effects/#1/tileHeight", value=100),
+    cmd("prop.setExpression", layer=iz, path="effects/#2/scaleWidth", expression="100"),
+    cmd("prop.setExpression", layer=iz, path="effects/#2/scaleHeight", expression="100"),
     cmd("prop.setExpression", layer=iz, path="effects/#3/master/exposure",
         expression="// Exposure expo-out over the intro zoom: blown out at 0 s, normal by 0.5 s.\n"
                    "var a=0.5,t=time-inPoint;var u=Math.min(1,Math.max(0,t/a));u>=1?0:4*Math.pow(2,-10*u)*(1-u)"),
-    cmd("layer.rename", layer=iz, name="intro_zoom")])
+    cmd("layer.rename", layer=iz, name="intro_flash")])
 for n in ("sfx_intro_whoosh", "sfx_intro_flash"):  # keep their template timing relative to 0
     l = by[n]
     run([cmd("layer.timing", layers=[l["id"]], start=l["start_time"] / T)] + span(l["id"], 0, (l["out_point"] - l["in_point"]) / T))
