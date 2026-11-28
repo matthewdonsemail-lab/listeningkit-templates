@@ -65,15 +65,6 @@ validator rules. The cut, files and rebuild steps: [`projects/nickeh30-dogfetch`
 How every script works (transcription, cut planning, the builder, caption re-sync, Real-ESRGAN AI upscaling, chunked
 rendering): [`video/streamerVertical/scripts/README.md`](video/streamerVertical/scripts/README.md).
 
-**Neon, IRL: "Kylie Jenner?"** (28 Nov 2026), 41.5 s, the first IRL clip
-
-![Neon IRL whip pans](skills/_showcase/neon_irl.gif)
-
-One handheld camera on the street, four people walking in and out. The frame follows whoever is talking and
-whip-pans between faces (0.2 s, motion blur, a whoosh) when the speaker changes. Who is talking comes from
-MediaPipe lip movement matched to AssemblyAI's speakers; ByteTrack's broken-up tracks are joined into people with
-CLIP. Built end to end by `irl_faces.py` + `irl_build.py`: [`projects/neon-irl`](projects/neon-irl/README.md).
-
 Make a new one:
 
 ```sh
@@ -83,6 +74,39 @@ python validate.py ../../projects/<name>.ecproj --render <tmpdir>
 ```
 
 The streamer's eye point comes from [`video/findPerson`](video/findPerson/README.md).
+
+### IRL content
+
+Street and IRL stream clips, one handheld camera and people walking in and out, cut into 9:16 verticals in the
+same house style (intro zoom, word-by-word captions, unsharp, sound effects, loop ending). There's no webcam to cut
+to, so the frame follows whoever is talking and **whip-pans between faces** when the speaker changes. How the style
+works, step by step: [IRL clips in `video/streamerVertical/scripts/README.md`](video/streamerVertical/scripts/README.md#irl-clips-irl_facespy--irl_buildpy).
+
+**Neon, IRL: "Kylie Jenner?"** (28 Nov 2026), 41.5 s
+
+![Neon IRL: intro zoom and whip pans between faces](skills/_showcase/neon_irl.gif)
+
+Four people on the street. AssemblyAI says who speaks when; MediaPipe lip movement says which face is talking;
+CLIP joins ByteTrack's broken-up tracks back into people. The edit has:
+
+- an intro: a wall of whole street frames zooming onto the first speaker's face;
+- 16 whip pans (0.2 s, motion blur, a whoosh on each);
+- an off-camera voice holds the shot instead of jumping to a random face;
+- 102 caption words in the lower third;
+- the exposure loop ending.
+
+It passes all 21 validator rules. Who's who, the cut and the rebuild steps: [`projects/neon-irl`](projects/neon-irl/README.md).
+
+Make a new one:
+
+```sh
+cd video/streamerVertical
+python scripts/transcribe.py <clip>.mp4
+uv run --no-project --python 3.11 --with ultralytics --with lap --with opencv-python --with numpy \
+  --with transformers --with mediapipe==0.10.14 python scripts/irl_faces.py <clip>.mp4 assembly_<clip>.json
+uv run --no-project --with pillow python scripts/irl_build.py clips/<name>.json
+python validate.py ../../projects/<name>.ecproj --render <tmpdir>
+```
 
 ## What's in it
 
