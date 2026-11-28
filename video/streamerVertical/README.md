@@ -13,6 +13,7 @@ any new clip with the same webcam layout and a validator that checks a project a
 | `scripts/transcribe.py` | AssemblyAI transcript: words + speakers. |
 | `scripts/edl.py` | The cut plan: beats, quiet-snapped edges, J-cuts. |
 | `scripts/upscale.py` | AI upscaling with Real-ESRGAN: webcam close-ups (`crop`) or used frames of the whole clip (`full`). |
+| `scripts/irl_faces.py`, `scripts/irl_build.py` | **IRL clips** (one handheld camera, several people): track faces, find who's talking, frame them and whip-pan between faces. |
 | `scripts/render_chunks.py` | Full-quality render in 4 s chunks, joined, audio muxed once through a limiter. |
 
 **How every script works, step by step, and why: [`scripts/README.md`](scripts/README.md).**
@@ -120,5 +121,6 @@ set by measurement (whoosh −6, slides −10, pop −12 dB under the dialogue).
 | Clip | Config | Result |
 |---|---|---|
 | NickEh30 family-friendly train (GTA 6) | hand-built | `projects/renders/nickeh30-gta6-v2-final.mp4` |
+| Neon IRL, Kylie Jenner (street), 41.5 s | `clips/neon-irl.json` | [`projects/neon-irl`](../../projects/neon-irl/README.md) (IRL: whip pans between faces) |
 | NickEh30 plays fetch with dogs (GTA 6), full, 41.7 s | `clips/nickeh30-dogfetch.json` | [`projects/nickeh30-dogfetch`](../../projects/nickeh30-dogfetch/README.md) (20/20 with `--render`) |
 | NickEh30 plays fetch with dogs (GTA 6), first quarter | `clips/nickeh30-dogfetch-preview.json` | `projects/renders/nickeh30-dogfetch-preview.mp4` (21/21 with `--video`) |

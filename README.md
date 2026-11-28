@@ -65,6 +65,15 @@ validator rules. The cut, files and rebuild steps: [`projects/nickeh30-dogfetch`
 How every script works (transcription, cut planning, the builder, caption re-sync, Real-ESRGAN AI upscaling, chunked
 rendering): [`video/streamerVertical/scripts/README.md`](video/streamerVertical/scripts/README.md).
 
+**Neon, IRL: "Kylie Jenner?"** (28 Nov 2026), 41.5 s, the first IRL clip
+
+![Neon IRL whip pans](skills/_showcase/neon_irl.gif)
+
+One handheld camera on the street, four people walking in and out. The frame follows whoever is talking and
+whip-pans between faces (0.2 s, motion blur, a whoosh) when the speaker changes. Who is talking comes from
+MediaPipe lip movement matched to AssemblyAI's speakers; ByteTrack's broken-up tracks are joined into people with
+CLIP. Built end to end by `irl_faces.py` + `irl_build.py`: [`projects/neon-irl`](projects/neon-irl/README.md).
+
 Make a new one:
 
 ```sh
@@ -189,6 +198,7 @@ needs its comp added to `organize.json`, and its slider names to `nameControls.j
 
 ## Projects
 
+- [`projects/neon-irl`](projects/neon-irl/README.md): the Neon IRL street clip, whip pans between whoever is talking.
 - [`projects/nickeh30-dogfetch`](projects/nickeh30-dogfetch/README.md): the NickEh30 GTA 6 dog-fetch vertical, built
   end to end by `video/streamerVertical`: the cut, the files and how to rebuild it.
 - [`projects/cyberpunk`](projects/cyberpunk/README.md): the cyberpunk pre-comp at the end of Intro 1, and how it is
