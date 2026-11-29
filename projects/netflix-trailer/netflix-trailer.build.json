@@ -1,0 +1,1402 @@
+{
+ "duration": 44.433,
+ "fps": 30,
+ "shots": [
+  {
+   "t": 0.0,
+   "card": "bw",
+   "end": 0.8333333333333334
+  },
+  {
+   "t": 0.8333333333333334,
+   "media": "images/variants/_unsorted/01.png",
+   "label": "rocket on the pad at night",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 1.0666666666666667
+  },
+  {
+   "t": 1.0666666666666667,
+   "media": "images/variants/_unsorted/03.png",
+   "label": "lift-off, smoke column",
+   "push": [
+    1.05,
+    1.0
+   ],
+   "end": 1.3
+  },
+  {
+   "t": 1.3,
+   "media": "images/variants/_unsorted/07.png",
+   "label": "launch cloud blows out",
+   "push": [
+    1.0,
+    1.06
+   ],
+   "end": 1.5
+  },
+  {
+   "t": 1.5,
+   "media": "images/variants/_unsorted/09.png",
+   "label": "Earth from orbit (pushes in)",
+   "push": [
+    1.0,
+    1.45
+   ],
+   "ease": "in",
+   "end": 3.0
+  },
+  {
+   "t": 3.0,
+   "media": "images/variants/_unsorted/10.png",
+   "label": "light streak smear",
+   "smear": true,
+   "end": 3.2333333333333334
+  },
+  {
+   "t": 3.2333333333333334,
+   "media": "images/variants/_unsorted/11.png",
+   "label": "man silhouetted at window",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 3.5
+  },
+  {
+   "t": 3.5,
+   "media": "images/variants/_unsorted/17.png",
+   "label": "hand writing on paper",
+   "push": [
+    1.0,
+    1.05
+   ],
+   "end": 3.8333333333333335
+  },
+  {
+   "t": 3.8333333333333335,
+   "card": "bw",
+   "end": 4.333333333333333
+  },
+  {
+   "t": 4.333333333333333,
+   "media": "images/variants/_unsorted/19.png",
+   "label": "office desk from above",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 4.633333333333334
+  },
+  {
+   "t": 4.633333333333334,
+   "media": "images/variants/_unsorted/19.png",
+   "label": "office desk, framed with corner marks",
+   "frame": {
+    "box": [
+     264,
+     255,
+     810,
+     801
+    ],
+    "from": 4.633,
+    "to": 4.967,
+    "corners": 4.967
+   },
+   "end": 5.8
+  },
+  {
+   "t": 5.8,
+   "media": "images/variants/_unsorted/25.png",
+   "label": "newspaper: ON MOON",
+   "end": 5.966666666666667
+  },
+  {
+   "t": 5.966666666666667,
+   "media": "images/variants/_unsorted/26.png",
+   "label": "newspaper: SYSTEMS GO",
+   "end": 6.133333333333334
+  },
+  {
+   "t": 6.133333333333334,
+   "media": "images/variants/_unsorted/27.png",
+   "label": "newspaper: 3:56 am man steps on moon",
+   "end": 6.233333333333333
+  },
+  {
+   "t": 6.233333333333333,
+   "media": "images/variants/01_log_ingests/hyperreal.png",
+   "label": "newspaper: Apollo 11",
+   "end": 6.333333333333333
+  },
+  {
+   "t": 6.333333333333333,
+   "media": "images/variants/03_youve_ever_had/hyperreal.png",
+   "label": "newspaper: Lunar Landing",
+   "end": 6.5
+  },
+  {
+   "t": 6.5,
+   "media": "images/variants/05_a_voice_profile/hyperreal.png",
+   "label": "vintage photo, two men",
+   "end": 6.633333333333334
+  },
+  {
+   "t": 6.633333333333334,
+   "media": "images/variants/06_of_you/hyperreal.png",
+   "label": "astronauts on the moon",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 7.333333333333333
+  },
+  {
+   "t": 7.333333333333333,
+   "card": "film",
+   "end": 9.0
+  },
+  {
+   "t": 9.0,
+   "media": "images/variants/08_re_rank/hyperreal.png",
+   "label": "newspaper: Internet of Things",
+   "end": 9.166666666666666
+  },
+  {
+   "t": 9.166666666666666,
+   "media": "images/variants/09_embed/hyperreal.png",
+   "label": "newspaper: made me jittery",
+   "end": 9.3
+  },
+  {
+   "t": 9.3,
+   "media": "images/variants/12_talk/hyperreal.png",
+   "label": "newspaper: HOW TO LOG ON",
+   "end": 9.466666666666667
+  },
+  {
+   "t": 9.466666666666667,
+   "media": "images/variants/13_time_back/hyperreal.png",
+   "label": "newspaper column",
+   "end": 9.566666666666666
+  },
+  {
+   "t": 9.566666666666666,
+   "media": "images/variants/Blue_Noir_Only_Moat/hyperreal.png",
+   "label": "newspaper: internet may be a passing fad",
+   "end": 9.666666666666666
+  },
+  {
+   "t": 9.666666666666666,
+   "media": "images/shadow/01_log_ingests.png",
+   "label": "newspaper: Columbus",
+   "end": 9.8
+  },
+  {
+   "t": 9.8,
+   "card": "film",
+   "end": 11.5
+  },
+  {
+   "t": 11.5,
+   "card": "film",
+   "label": "big type scroll",
+   "end": 12.4
+  },
+  {
+   "t": 12.4,
+   "media": "images/shadow/02_every_conversation.png",
+   "label": "machine close-up",
+   "end": 12.633333333333333
+  },
+  {
+   "t": 12.633333333333333,
+   "media": "images/shadow/05_a_voice_profile.png",
+   "label": "gold disc / clock face",
+   "end": 12.833333333333334
+  },
+  {
+   "t": 12.833333333333334,
+   "media": "images/shadow/06_of_you.png",
+   "label": "aerial city at night",
+   "push": [
+    1.0,
+    1.05
+   ],
+   "end": 13.733333333333333
+  },
+  {
+   "t": 13.733333333333333,
+   "media": "images/shadow/08_re_rank.png",
+   "label": "speaker on stage with mic",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 14.566666666666666
+  },
+  {
+   "t": 14.566666666666666,
+   "card": "film",
+   "end": 15.066666666666666
+  },
+  {
+   "t": 15.066666666666666,
+   "media": "images/shadow/12_talk.png",
+   "label": "conference crowd outside the venue",
+   "end": 15.833333333333334
+  },
+  {
+   "t": 15.833333333333334,
+   "media": "images/shadow/13_time_back.png",
+   "label": "CEO walking on stage",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 16.733333333333334
+  },
+  {
+   "t": 16.733333333333334,
+   "media": "images/genre/front_hyperreal.png",
+   "label": "robot in a store aisle",
+   "end": 16.966666666666665
+  },
+  {
+   "t": 16.966666666666665,
+   "media": "images/genre/hill_hyperreal.png",
+   "label": "robots in a lab",
+   "end": 17.166666666666668
+  },
+  {
+   "t": 17.166666666666668,
+   "media": "images/demo_bg_room.png",
+   "label": "grid of screens",
+   "end": 17.333333333333332
+  },
+  {
+   "t": 17.333333333333332,
+   "media": "images/variants/_unsorted/01.png",
+   "label": "simulation figures on white",
+   "end": 17.566666666666666
+  },
+  {
+   "t": 17.566666666666666,
+   "media": "images/variants/_unsorted/03.png",
+   "label": "robots running",
+   "end": 17.8
+  },
+  {
+   "t": 17.8,
+   "media": "images/variants/_unsorted/07.png",
+   "label": "robot race on a track",
+   "end": 18.166666666666668
+  },
+  {
+   "t": 18.166666666666668,
+   "card": "film",
+   "end": 19.133333333333333
+  },
+  {
+   "t": 19.133333333333333,
+   "media": "images/variants/_unsorted/09.png",
+   "label": "man facing an evidence wall",
+   "push": [
+    1.0,
+    1.06
+   ],
+   "end": 20.833333333333332
+  },
+  {
+   "t": 20.833333333333332,
+   "media": "images/variants/_unsorted/10.png",
+   "label": "man sitting, hands clasped",
+   "end": 21.333333333333332
+  },
+  {
+   "t": 21.333333333333332,
+   "media": "images/variants/_unsorted/11.png",
+   "label": "papers on a bright desk",
+   "end": 21.733333333333334
+  },
+  {
+   "t": 21.733333333333334,
+   "media": "images/variants/_unsorted/17.png",
+   "label": "robots in a white lab",
+   "end": 21.966666666666665
+  },
+  {
+   "t": 21.966666666666665,
+   "media": "images/variants/_unsorted/19.png",
+   "label": "small toy robot",
+   "end": 22.133333333333333
+  },
+  {
+   "t": 22.133333333333333,
+   "media": "images/variants/_unsorted/25.png",
+   "label": "ground texture",
+   "end": 22.333333333333332
+  },
+  {
+   "t": 22.333333333333332,
+   "media": "images/variants/_unsorted/26.png",
+   "label": "green plane render",
+   "end": 22.5
+  },
+  {
+   "t": 22.5,
+   "media": "images/variants/_unsorted/27.png",
+   "label": "landscape",
+   "end": 22.633333333333333
+  },
+  {
+   "t": 22.633333333333333,
+   "media": "images/variants/01_log_ingests/hyperreal.png",
+   "label": "office meeting",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 23.466666666666665
+  },
+  {
+   "t": 23.466666666666665,
+   "media": "images/variants/03_youve_ever_had/hyperreal.png",
+   "label": "hands stacked, low angle",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 24.133333333333333
+  },
+  {
+   "t": 24.133333333333333,
+   "media": "images/variants/05_a_voice_profile/hyperreal.png",
+   "label": "woman at a desk",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 24.9
+  },
+  {
+   "t": 24.9,
+   "media": "images/variants/06_of_you/hyperreal.png",
+   "label": "hands at sunset",
+   "end": 25.666666666666668
+  },
+  {
+   "t": 25.666666666666668,
+   "media": "images/variants/08_re_rank/hyperreal.png",
+   "label": "motorbike POV, open road",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 27.166666666666668
+  },
+  {
+   "t": 27.166666666666668,
+   "media": "images/variants/09_embed/hyperreal.png",
+   "label": "feet in the surf",
+   "end": 27.566666666666666
+  },
+  {
+   "t": 27.566666666666666,
+   "media": "images/variants/12_talk/hyperreal.png",
+   "label": "man on a beach",
+   "end": 27.833333333333332
+  },
+  {
+   "t": 27.833333333333332,
+   "media": "images/variants/13_time_back/hyperreal.png",
+   "label": "surfer",
+   "push": [
+    1.0,
+    1.03
+   ],
+   "end": 28.666666666666668
+  },
+  {
+   "t": 28.666666666666668,
+   "media": "images/variants/Blue_Noir_Only_Moat/hyperreal.png",
+   "label": "rocket launch watched by a crowd",
+   "push": [
+    1.0,
+    1.06
+   ],
+   "end": 31.0
+  },
+  {
+   "t": 31.0,
+   "card": "film",
+   "end": 31.9
+  },
+  {
+   "t": 31.9,
+   "media": "images/shadow/01_log_ingests.png",
+   "label": "friends toasting at home",
+   "end": 32.666666666666664
+  },
+  {
+   "t": 32.666666666666664,
+   "media": "images/shadow/02_every_conversation.png",
+   "label": "hourglass",
+   "end": 32.9
+  },
+  {
+   "t": 32.9,
+   "media": "images/shadow/05_a_voice_profile.png",
+   "label": "clock face",
+   "end": 33.166666666666664
+  },
+  {
+   "t": 33.166666666666664,
+   "media": "images/shadow/06_of_you.png",
+   "label": "skyline at sunset",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 34.5
+  },
+  {
+   "t": 34.5,
+   "media": "images/shadow/08_re_rank.png",
+   "label": "freeway interchange from above",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 35.8
+  },
+  {
+   "t": 35.8,
+   "card": "film",
+   "end": 36.46666666666667
+  },
+  {
+   "t": 36.46666666666667,
+   "media": "images/shadow/12_talk.png",
+   "label": "friends' selfie, low angle",
+   "push": [
+    1.0,
+    1.04
+   ],
+   "end": 38.46666666666667
+  },
+  {
+   "t": 38.46666666666667,
+   "card": "film",
+   "end": 40.8
+  },
+  {
+   "t": 40.8,
+   "card": "film",
+   "bgMedia": {
+    "media": "images/variants/_unsorted/26.png",
+    "label": "foliage, fades up behind the logo",
+    "fadeIn": [
+     40.8,
+     41.8
+    ],
+    "opacity": 80
+   },
+   "end": 43.46666666666667
+  },
+  {
+   "t": 43.46666666666667,
+   "card": "film",
+   "end": 44.433
+  }
+ ],
+ "words": [
+  {
+   "card": 0,
+   "name": "w_00_0_Connection",
+   "text": "Connection",
+   "a": 0.13333333333333333,
+   "b": 0.8,
+   "size": 72,
+   "layout": "centre",
+   "x": 350.9,
+   "y": 567.0,
+   "bloom": false,
+   "type": "typewriter",
+   "style": "Medium"
+  },
+  {
+   "card": 1,
+   "name": "w_01_0_Never",
+   "text": "Never",
+   "a": 1.0666666666666667,
+   "b": 1.4666666666666666,
+   "size": 72,
+   "layout": "fill",
+   "x": 353.2,
+   "y": 567.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 1,
+   "name": "w_01_1_been",
+   "text": "been",
+   "a": 1.1666666666666667,
+   "b": 1.4666666666666666,
+   "size": 72,
+   "layout": "fill",
+   "x": 564.1,
+   "y": 567.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 2,
+   "name": "w_02_0_Never",
+   "text": "Never",
+   "a": 1.5,
+   "b": 2.8,
+   "size": 72,
+   "layout": "fill",
+   "x": 245.5,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 2,
+   "name": "w_02_1_been",
+   "text": "been",
+   "a": 1.5,
+   "b": 2.8,
+   "size": 72,
+   "layout": "fill",
+   "x": 456.4,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 2,
+   "name": "w_02_2_Faster",
+   "text": "Faster",
+   "a": 1.8333333333333333,
+   "b": 2.966666666666667,
+   "size": 72,
+   "layout": "fill",
+   "x": 638.7,
+   "y": 567.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 3,
+   "name": "w_03_0_never",
+   "text": "never",
+   "a": 3.8333333333333335,
+   "b": 4.066666666666666,
+   "size": 80,
+   "layout": "centre",
+   "x": 440.1,
+   "y": 570.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 4,
+   "name": "w_04_0_never",
+   "text": "never",
+   "a": 4.066666666666666,
+   "b": 4.233333333333333,
+   "size": 158,
+   "layout": "fill",
+   "x": 142.7,
+   "y": 599.2,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 4,
+   "name": "w_04_1_been",
+   "text": "been",
+   "a": 4.066666666666666,
+   "b": 4.333333333333333,
+   "size": 158,
+   "layout": "fill",
+   "x": 580.4,
+   "y": 599.2,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 5,
+   "name": "w_05_0_further",
+   "text": "further",
+   "a": 4.633333333333334,
+   "b": 5.8,
+   "size": 40,
+   "layout": "left",
+   "x": 305,
+   "y": 432,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 6,
+   "name": "w_06_0_Apart",
+   "text": "Apart",
+   "a": 4.966666666666667,
+   "b": 5.8,
+   "size": 40,
+   "layout": "left",
+   "x": 305,
+   "y": 476,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 7,
+   "name": "w_07_0_wired",
+   "text": "wired",
+   "a": 7.5,
+   "b": 9.0,
+   "size": 72,
+   "layout": "fill",
+   "x": 171.3,
+   "y": 567.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 7,
+   "name": "w_07_1_the",
+   "text": "the",
+   "a": 7.8,
+   "b": 9.0,
+   "size": 72,
+   "layout": "fill",
+   "x": 370.2,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 7,
+   "name": "w_07_2_whole",
+   "text": "whole",
+   "a": 8.133333333333333,
+   "b": 9.0,
+   "size": 72,
+   "layout": "fill",
+   "x": 493.2,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 7,
+   "name": "w_07_3_planet",
+   "text": "planet",
+   "a": 8.233333333333333,
+   "b": 9.0,
+   "size": 72,
+   "layout": "fill",
+   "x": 707.2,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 8,
+   "name": "w_08_0_every",
+   "text": "every",
+   "a": 9.966666666666667,
+   "b": 11.4,
+   "size": 72,
+   "layout": "recentre",
+   "x": 328.3,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 8,
+   "name": "w_08_1_pocket",
+   "text": "pocket",
+   "a": 10.333333333333334,
+   "b": 11.466666666666667,
+   "size": 72,
+   "layout": "recentre",
+   "x": 523.3,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Bold"
+  },
+  {
+   "card": 9,
+   "name": "big_09",
+   "text": "There is nothing",
+   "a": 11.5,
+   "b": 12.333333333333334,
+   "size": 300,
+   "layout": "bigscroll"
+  },
+  {
+   "card": 10,
+   "name": "w_10_0_Every",
+   "text": "Every",
+   "a": 13.733333333333333,
+   "b": 14.566666666666666,
+   "size": 66,
+   "layout": "left",
+   "x": 684,
+   "y": 462,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 11,
+   "name": "w_11_0_step",
+   "text": "step",
+   "a": 14.3,
+   "b": 14.566666666666666,
+   "size": 86,
+   "layout": "left",
+   "x": 728,
+   "y": 542,
+   "bloom": false,
+   "type": "cut",
+   "style": "Bold"
+  },
+  {
+   "card": 12,
+   "name": "w_12_0_made",
+   "text": "made",
+   "a": 14.566666666666666,
+   "b": 15.0,
+   "size": 72,
+   "layout": "fill",
+   "x": 402.6,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 12,
+   "name": "w_12_1_us",
+   "text": "us",
+   "a": 14.8,
+   "b": 15.0,
+   "size": 72,
+   "layout": "fill",
+   "x": 605.0,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 13,
+   "name": "w_13_0_faster",
+   "text": "faster",
+   "a": 15.066666666666666,
+   "b": 15.833333333333334,
+   "size": 124,
+   "layout": "centre",
+   "x": 384.6,
+   "y": 586.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 14,
+   "name": "w_14_0_Ever",
+   "text": "Ever",
+   "a": 15.833333333333334,
+   "b": 17.333333333333332,
+   "size": 72,
+   "layout": "fill",
+   "x": 361.9,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 14,
+   "name": "w_14_1_closer",
+   "text": "closer",
+   "a": 16.333333333333332,
+   "b": 17.333333333333332,
+   "size": 72,
+   "layout": "fill",
+   "x": 523.2,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 15,
+   "name": "w_15_0_Nobody",
+   "text": "Nobody",
+   "a": 17.566666666666666,
+   "b": 18.133333333333333,
+   "size": 72,
+   "layout": "fill",
+   "x": 268.2,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 15,
+   "name": "w_15_1_stopped",
+   "text": "stopped",
+   "a": 17.8,
+   "b": 18.133333333333333,
+   "size": 72,
+   "layout": "fill",
+   "x": 546.6,
+   "y": 567.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 16,
+   "name": "w_16_0_caring",
+   "text": "caring",
+   "a": 18.166666666666668,
+   "b": 19.133333333333333,
+   "size": 104,
+   "layout": "centre",
+   "x": 392.4,
+   "y": 579.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 17,
+   "name": "w_17_0_gave",
+   "text": "gave",
+   "a": 22.333333333333332,
+   "b": 22.633333333333333,
+   "size": 96,
+   "layout": "centre",
+   "x": 437.2,
+   "y": 576.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 18,
+   "name": "w_18_0_gave",
+   "text": "gave",
+   "a": 22.633333333333333,
+   "b": 23.466666666666665,
+   "size": 88,
+   "layout": "fill",
+   "x": 319.6,
+   "y": 573.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 18,
+   "name": "w_18_1_up",
+   "text": "up",
+   "a": 22.733333333333334,
+   "b": 23.466666666666665,
+   "size": 88,
+   "layout": "fill",
+   "x": 532.0,
+   "y": 573.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 18,
+   "name": "w_18_2_on",
+   "text": "on",
+   "a": 22.9,
+   "b": 23.466666666666665,
+   "size": 88,
+   "layout": "fill",
+   "x": 658.7,
+   "y": 573.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 19,
+   "name": "w_19_0_finally",
+   "text": "finally",
+   "a": 23.466666666666665,
+   "b": 24.133333333333333,
+   "size": 104,
+   "layout": "centre",
+   "x": 403.0,
+   "y": 579.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 20,
+   "name": "w_20_0_happening",
+   "text": "happening.",
+   "a": 24.133333333333333,
+   "b": 24.9,
+   "size": 88,
+   "layout": "centre",
+   "x": 315.4,
+   "y": 573.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 21,
+   "name": "w_21_0_knows",
+   "text": "knows",
+   "a": 25.666666666666668,
+   "b": 27.166666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 203.5,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 21,
+   "name": "w_21_1_theyre",
+   "text": "they're",
+   "a": 25.9,
+   "b": 27.166666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 453.4,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 21,
+   "name": "w_21_2_free",
+   "text": "free,",
+   "a": 26.133333333333333,
+   "b": 27.166666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 716.7,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 22,
+   "name": "w_22_0_knows",
+   "text": "knows",
+   "a": 27.166666666666668,
+   "b": 28.666666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 146.3,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 22,
+   "name": "w_22_1_what",
+   "text": "what",
+   "a": 27.4,
+   "b": 28.666666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 396.2,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 22,
+   "name": "w_22_2_they",
+   "text": "they",
+   "a": 27.666666666666668,
+   "b": 28.666666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 593.0,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 22,
+   "name": "w_22_3_love",
+   "text": "love.",
+   "a": 27.833333333333332,
+   "b": 28.666666666666668,
+   "size": 80,
+   "layout": "fill",
+   "x": 768.3,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 23,
+   "name": "w_23_0_beside",
+   "text": "beside",
+   "a": 31.0,
+   "b": 31.9,
+   "size": 80,
+   "layout": "fill",
+   "x": 335.0,
+   "y": 570.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 23,
+   "name": "w_23_1_you",
+   "text": "you.",
+   "a": 31.3,
+   "b": 31.9,
+   "size": 80,
+   "layout": "fill",
+   "x": 593.8,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 24,
+   "name": "w_24_0_no",
+   "text": "no",
+   "a": 32.666666666666664,
+   "b": 34.5,
+   "size": 80,
+   "layout": "fill",
+   "x": 182.7,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 24,
+   "name": "w_24_1_time",
+   "text": "time",
+   "a": 32.9,
+   "b": 34.5,
+   "size": 80,
+   "layout": "fill",
+   "x": 297.0,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 24,
+   "name": "w_24_2_has",
+   "text": "has",
+   "a": 33.3,
+   "b": 34.5,
+   "size": 80,
+   "layout": "fill",
+   "x": 475.0,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 24,
+   "name": "w_24_3_passed",
+   "text": "passed.",
+   "a": 33.63333333333333,
+   "b": 34.5,
+   "size": 80,
+   "layout": "fill",
+   "x": 621.4,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 25,
+   "name": "w_25_0_faster",
+   "text": "faster",
+   "a": 35.8,
+   "b": 36.46666666666667,
+   "size": 80,
+   "layout": "centre",
+   "x": 439.8,
+   "y": 570.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 26,
+   "name": "w_26_0_Its",
+   "text": "It's",
+   "a": 38.46666666666667,
+   "b": 40.13333333333333,
+   "size": 80,
+   "layout": "recentre",
+   "x": 271.7,
+   "y": 570.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 26,
+   "name": "w_26_1_all",
+   "text": "all",
+   "a": 38.733333333333334,
+   "b": 40.13333333333333,
+   "size": 80,
+   "layout": "recentre",
+   "x": 392.0,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 26,
+   "name": "w_26_2_possible",
+   "text": "possible.",
+   "a": 39.0,
+   "b": 40.13333333333333,
+   "size": 80,
+   "layout": "recentre",
+   "x": 494.0,
+   "y": 570.0,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 27,
+   "name": "w_27_0_wiive",
+   "text": "wiive",
+   "a": 40.13333333333333,
+   "b": 40.8,
+   "size": 96,
+   "layout": "centre",
+   "x": 426.6,
+   "y": 576.0,
+   "bloom": true,
+   "type": "cut",
+   "style": "Bold"
+  },
+  {
+   "card": 28,
+   "name": "w_28_0_wiiveit",
+   "text": "wiive.it",
+   "a": 40.833333333333336,
+   "b": 43.46666666666667,
+   "size": 104,
+   "layout": "centre",
+   "x": 381.4,
+   "y": 579.0,
+   "bloom": false,
+   "type": "typewriter",
+   "style": "Medium"
+  },
+  {
+   "card": 29,
+   "name": "w_29_0_requestaccessat",
+   "text": "request access at",
+   "a": 40.833333333333336,
+   "b": 43.46666666666667,
+   "size": 22,
+   "layout": "centre",
+   "x": 454.3,
+   "y": 632,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  }
+ ],
+ "flashes": [
+  {
+   "t": 0.8,
+   "frames": 1,
+   "bw": true
+  },
+  {
+   "t": 1.0,
+   "frames": 2,
+   "bw": true
+  },
+  {
+   "t": 2.967,
+   "frames": 1,
+   "bw": true
+  },
+  {
+   "t": 3.167,
+   "frames": 2,
+   "bw": true
+  },
+  {
+   "t": 4.567,
+   "frames": 2,
+   "bw": true
+  },
+  {
+   "t": 11.467,
+   "frames": 1
+  },
+  {
+   "t": 12.333,
+   "frames": 2
+  },
+  {
+   "t": 15.0,
+   "frames": 2
+  },
+  {
+   "t": 18.133,
+   "frames": 1
+  },
+  {
+   "t": 20.8,
+   "frames": 1
+  }
+ ],
+ "ramps": [
+  {
+   "a": 0.633,
+   "b": 0.8,
+   "stops": 1.6,
+   "glow": 1.0,
+   "shape": "step"
+  },
+  {
+   "a": 0.9,
+   "b": 1.0,
+   "stops": 1.3,
+   "glow": 1.5
+  },
+  {
+   "a": 1.3,
+   "b": 1.5,
+   "stops": 1.0,
+   "glow": 1.2,
+   "shape": "decay"
+  },
+  {
+   "a": 2.733,
+   "b": 2.967,
+   "stops": 1.0,
+   "glow": 1.2,
+   "shape": "step"
+  },
+  {
+   "a": 4.0,
+   "b": 4.333,
+   "stops": 1.8,
+   "glow": 2.0
+  },
+  {
+   "a": 11.133,
+   "b": 11.467,
+   "stops": 1.4,
+   "glow": 1.4
+  },
+  {
+   "a": 41.0,
+   "b": 43.467,
+   "stops": 1.3,
+   "glow": 0.0,
+   "shape": "slow"
+  },
+  {
+   "a": 43.467,
+   "b": 43.6,
+   "stops": 1.5,
+   "glow": 1.0,
+   "shape": "decay"
+  }
+ ],
+ "style": {
+  "font": "Satoshi",
+  "fontDir": "C:/Users/0/AppData/Local/Microsoft/Windows/Fonts",
+  "textColor": "#F5F1E4",
+  "baseSize": 72,
+  "bloom": {
+   "dur": 0.233,
+   "glowRadius": 70,
+   "glowPeak": 5.0,
+   "blurPeak": 6
+  },
+  "typewriterTail": 0.25,
+  "flashColorBW": "#F2EEDF",
+  "flashColor": "#E5DAB8",
+  "cardBW": {
+   "centre": "#232323",
+   "edge": "#030303",
+   "smoke": 0.3
+  },
+  "cardFilm": {
+   "centre": "#1C1F21",
+   "edge": "#0B0D0E",
+   "smoke": 0.05
+  },
+  "grain": {
+   "bw": 7,
+   "film": 3.5
+  },
+  "filmFrom": 5.8,
+  "filmBlend": 30,
+  "textStyle": "Medium"
+ }
+}

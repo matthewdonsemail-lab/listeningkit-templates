@@ -81,6 +81,7 @@ The skills are listed in the order they come up in a build: references, then pic
 | Skill | What it does |
 |---|---|
 | [glitch-cut-transitions](glitch-cut-transitions/README.md) | Shot A past the cut, B early, double exposure, displacement, datamosh, pixel sort, under the CRT/VHS |
+| [netflix-trailer-style](netflix-trailer-style/README.md) | The trailer launch-video look measured from @_ganimate_: one word per spoken word blooming in, cream flash frames on the cuts, exposure ramps into them, B&W to teal/cream grade |
 | [crt-negative-space-type](crt-negative-space-type/README.md) | Big words in the empty space under the CRT, 8-bit letter swaps, deep glow, flash cuts (the walkthrough's cold open and the launch captions) |
 
 ## 5. The ending and sound
