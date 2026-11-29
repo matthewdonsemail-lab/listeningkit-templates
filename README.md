@@ -108,6 +108,37 @@ uv run --no-project --with pillow python scripts/irl_build.py clips/<name>.json
 python validate.py ../../projects/<name>.ecproj --render <tmpdir>
 ```
 
+### Trailer content
+
+Launch videos cut like a film trailer: a voice-over, one word on screen per spoken word, cream flash frames on the
+cuts and the exposure ramping up into each flash, a B&W opening turning into a muted teal/cream grade. The style is
+measured frame by frame and written down as rules, with a builder (JSON timeline -> EffectCraft project) and a
+validator: [`video/netflixTrailer`](video/netflixTrailer/README.md). The technique write-up:
+[`skills/netflix-trailer-style`](skills/netflix-trailer-style/README.md).
+
+**Netflix-trailer rebuild of @_ganimate_'s launch video** (30 Nov 2026), 44.4 s, 1080x1080
+
+![Netflix-trailer rebuild](skills/_showcase/netflix_trailer.gif)
+
+A 1:1 rebuild of [@_ganimate_'s "POV: your launch video looks like a Netflix trailer"](https://x.com/_ganimate_/status/2126774415220429065)
+at the source's own timings, with matt's stills as labelled placeholders. It has:
+
+- 54 word layers on the voice-over, the first word of each line blooming in over 7 frames;
+- 69 shots, 10 flash frames (all 15 flash frames land on the source's exact frames);
+- 8 exposure ramps (+1 to +1.8 stops into the flashes, a slow ramp under the logo);
+- a 300 px big-type scroll and a frame-in-frame with corner marks;
+- the B&W-to-colour grade with grain.
+
+It passes every validator rule. Shot list, measurements and rebuild steps: [`projects/netflix-trailer`](projects/netflix-trailer/README.md).
+
+Make a new one:
+
+```sh
+uv run --no-project --with pillow --with numpy python video/netflixTrailer/build.py projects/<name>/trailer.json
+uv run --no-project --with numpy python video/netflixTrailer/validate.py projects/<name>/<name>.ecproj
+python video/streamerVertical/scripts/render_chunks.py projects/<name>/<name>.ecproj projects/renders/<name>.mp4
+```
+
 ## What's in it
 
 Everything lives in [`textAnimations/`](textAnimations). Open `textAnimations/textAnimations.ecproj` in
@@ -222,6 +253,8 @@ needs its comp added to `organize.json`, and its slider names to `nameControls.j
 
 ## Projects
 
+- [`projects/netflix-trailer`](projects/netflix-trailer/README.md): the Netflix-trailer rebuild, measured shot list
+  and rebuild steps for `video/netflixTrailer`.
 - [`projects/neon-irl`](projects/neon-irl/README.md): the Neon IRL street clip, whip pans between whoever is talking.
 - [`projects/nickeh30-dogfetch`](projects/nickeh30-dogfetch/README.md): the NickEh30 GTA 6 dog-fetch vertical, built
   end to end by `video/streamerVertical`: the cut, the files and how to rebuild it.

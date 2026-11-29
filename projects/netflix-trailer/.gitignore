@@ -1,0 +1,6 @@
+media/
+analysis/*.wav
+analysis/*.jpg
+analysis/f/
+*.ecproj
+_build_steps.json
