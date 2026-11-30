@@ -145,17 +145,36 @@ into solid white.
 
 ## Black-and-white bust (P05)
 
-- **Cutout:** `tools/cutout_bust.py` cuts Christy Sr out of a photo with rembg (u2net), then crops to head and
-  shoulders. The cutout is the only baked step. It's footage prep, like the screenshots.
-- **In EffectCraft:**
-  - The cutout is a 3D layer on a dark grey solid.
-  - Black & White and Levels effects make the high-contrast greyscale, so the colour stays editable.
-  - Parallax grid: a Grid effect on a 3D solid between the subject and the background. It's farther away, so it scales
-    slower than the subject during the push. Keep it in front of the background solid, or it's hidden.
-    Fade it at the top and bottom with a band mask with a vertical-only feather (`masks/mask/feather` is a vec2:
-    [0, 520]). The mask is in layer px, so on a scaled-up layer, size the band to the part the camera actually sees.
-  - One camera pushes in at 15° on an ease-out. A shifting depth of field racks focus from the grid
-    (`d + GRID_Z`) onto the face over the first 60% (smoothstep).
+How P05 was built, in stacking order, back to front. Everything except the cutout is live layers and effects.
+
+1. **Cutout (the one baked step):** `tools/cutout_bust.py` takes the sharpest photo of him (3333×2498), crops it to
+   head and shoulders, and runs rembg `isnet-general-use`. The person model `u2net_human_seg` let the screen behind his
+   head through. Output: an RGBA PNG.
+2. **`bg`:** a dark solid with a radial Gradient Ramp (0.17 grey behind the head → 0.06 at the edges), 3D at z 400 and
+   scaled 260% so the angled camera never sees its edge. Gradient Ramp start / end are 0-1 fractions of the layer, not px.
+3. **`grid` (parallax):** a Grid effect (Width & Height Sliders, 220 px cells, 2.5 px light grey lines at 70%) on a 3D
+   solid at z 300, between him and the background.
+   - **Parallax:** it's farther from the camera than he is, so it scales slower as the camera pushes.
+   - **Fade:** a band mask with a vertical-only feather (`masks/mask/feather` = [0, 520]), centred on his head, fades
+     it at the top and bottom. The mask is in layer px, and the layer is at 230%, so size the band to the part the
+     camera sees.
+   - **Order:** put the grid in front of the background solid, or it's hidden.
+4. **`bust`:** a 3D layer at z 0 with:
+   - Black & White.
+   - Levels (in black 0.08, in white 0.88, gamma 0.9), for crushed blacks and bright whites.
+   - A feathered Linear Wipe from the bottom (completion 22, feather 500), so the photo's cut-off fades out.
+5. **`halation low` (lower-quadrant bleed):** an adjustment layer with a warm Glow (Screen, A & B colours orange →
+   red-orange, threshold 22, radius 140, intensity 2.2), masked to the lower half with a vertical feather of 600. The
+   glow bleeds up through his shirt and dies out before his face.
+6. **`lcd` + `lcd drive` (display look):** the full-frame subpixel mask (`media/oled_mask_global_1080x1920.png`) in
+   Multiply at 100%, plus a small Glow above it (threshold 60, radius 5, intensity 0.6) so the subpixels look lit. It
+   sits on top of the main comp's grid, so the display look reads on a dark frame.
+7. **`look`:** P01's look layer, steady, exposure -0.3, which makes it darker while still letting the LCD mask
+   through.
+8. **`cam_push`:** one two-node camera at 15° yaw (`ANGLE`).
+   - **Push:** from 1900 to 1150 onto his face, ease-out `1 - (1-u)^2.2`, the cant easing from -3° to 0.
+   - **Shifting depth of field:** the focus distance starts on the grid (`d + GRID_Z`) and racks onto his face over the
+     first 60% (smoothstep). Aperture 130, so only the face holds focus.
 
 ## Rendering
 
