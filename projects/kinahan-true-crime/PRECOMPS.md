@@ -431,3 +431,6 @@ How each effect works is written up in `EFFECTS.md`.
 - **Camera moves:** each shot pushes in 10%, drifts its own way, and racks focus in from the cut.
 - **Look:** `halation low`, then `lcd` and `lcd drive` as in P05, then P01's `look` (base 0) with a flash on every cut. `film_fx.py` includes P07, so its seven cuts get burns and exposure ramps.
 - **Length:** the main comp is 44.47 s.
+- **P07 depth of field (matt: "it needs that depth of field, not just a canted angled camera"):**
+  - **Cause:** on a flat footage plane, mild angles and aperture 50 left everything in focus.
+  - **Fix:** the cameras now yaw 21-25° (safe sideways, since the footage is 3072 px wide at 1.6×) with pitch ≤ 3°, and the aperture is 260. Each shot is sharp on the action and falls into blur across the frame.

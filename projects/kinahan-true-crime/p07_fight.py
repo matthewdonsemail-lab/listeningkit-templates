@@ -32,7 +32,11 @@ SHOTS = [("200.00-208.00", 0.2, 0.9, (720, 600), 500),      # Fury flat on the c
          ("528.00-536.00", 3.0, 0.8, (1060, 480), 440),     # Fury's arms up
          ("1340.00-1350.00", 1.5, 0.9, (1120, 470), 480),   # fight 3: the clinch on the ropes
          ("1340.00-1350.00", 8.7, 1.3, (1250, 640), 520)]   # Wilder down, the finish
-A = [(-12, 5, -6), (11, -6, 5), (-6, -7, -3), (12, 4, 7), (-13, -4, -5), (9, 6, 4), (-10, -5, -7), (7, 6, 6)]
+# matt: it needs the depth-of-field look, not just a canted camera. On a flat footage plane that takes a steep yaw (the
+# plane runs away from the lens across the frame) and a wide aperture. Yaw is safe to ~25 deg: the footage is 3072 px
+# wide at 1.6x against a ~770 px wide view; pitch stays small (that's where the 16:9 footage runs out).
+A = [(-24, 3, -6), (23, -3, 5), (-22, -2, -3), (24, 2, 7), (-25, -2, -5), (22, 3, 4), (-23, -3, -7), (21, 3, 6)]
+APERTURE = 260
 DIRS = [(1, 0), (-0.71, -0.71), (0, 1), (-1, 0), (0.71, -0.71), (-0.71, 0.71), (0.71, 0.71), (0, -1)]
 DUR = round(sum(s[2] for s in SHOTS), 4)
 
@@ -94,7 +98,7 @@ def main():
                {"id": "layer.timing", "params": {"layers": [fl], "out": b}},
                # its camera
                {"id": "layer.newCamera", "params": {"name": cam, "type": "twoNode", "zoom": 1500, "dof": True,
-                                                    "focusDistance": round(d), "aperture": 50,
+                                                    "focusDistance": round(d), "aperture": APERTURE,
                                                     "position": [540, 960, -1500], "poi": [540, 960, 0]}},
                {"id": "layer.arrange", "params": {"layers": [cam], "to": "front"}},
                {"id": "layer.timing", "params": {"layers": [cam], "in": 0}},
