@@ -480,3 +480,11 @@ How each effect works is written up in `EFFECTS.md`.
   it appears (P04 style: `A_CU` angles, drift, rack focus, aperture `CU_AP`, the shot filling `CU_FILL` of the frame).
   The burning hole and the white logo are 2D in the precomp, so they hold still through the cuts. The `burn lens`
   Bulge stays in P07 over the footage, under the precomp.
+
+### Prism meld between the MTK shots and the fight (matt, 2026-11-30)
+- "P07 MTK" sits over the fight in **Hard Light** (`MELD_MODE`), so the fight comes through the shots.
+- **`prism meld`**, an adjustment over both in P07: **Craft Displacer** (a flowing warp, 120 px at scale 5, with a 70
+  RGB split on it, evolving over time) so the same warp crosses the edges and pulls each into the other, then **Craft
+  Chromatic** (radial prism split, amount 50) growing toward the frame edges. `PRISM` in `p07_fight.py`.
+- Both are .wasm plug-ins, like FilmMatch: `effectcraft-cli render-frame` skips plug-ins, so frames are checked with a
+  `run` that loads them (`effect.plugins.load`) and renders through the render queue. The app loads them itself.

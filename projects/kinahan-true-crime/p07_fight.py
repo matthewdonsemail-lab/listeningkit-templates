@@ -48,6 +48,10 @@ PHOTO_Z = [0, -140, 90, -60, 150, -30, 70, -120]   # their depths, for the depth
 # the MTK camera's close-ups (P04 style): canted angle per shot, how much of the frame width the shot fills, aperture
 A_CU = [(-16, 8, -3), (14, -10, 3), (-6, -18, 0), (18, 6, 4), (-20, -6, -3), (10, 12, 2), (-12, -8, -4), (16, 4, 3)]
 CU_FILL, CU_AP = 0.8, 90
+# matt: the prism meld between the MTK shots and the fight: warp px, warp scale, smoothness, RGB split on the warp, radial
+# prism amount; and the precomp's blend mode over the fight (so the footage comes through the shots)
+PRISM = {"warp": 120, "scale": 5, "smooth": 3, "split": 70, "prism": 50}
+MELD_MODE = "Hard Light"
 DUO = ([0.06, 0.0, 0.01, 1], [0.95, 0.16, 0.12, 1])   # matt: red duotone: near-black shadows, red highlights
 HOLE = (1.0, 7.0, 1250)               # burning hole: opens from the logo at 1.0 s, out past the corners (1250 px) by 7.0 s
 LENS_H = 0.8                          # Bulge height of the lens distortion round the hole
@@ -255,7 +259,25 @@ def main():
            {"id": "layer.arrange", "params": {"layers": [P07_MTK], "to": "front"}},
            {"id": "layer.timing", "params": {"layers": [P07_MTK], "start": 0}},
            {"id": "layer.timing", "params": {"layers": [P07_MTK], "in": 0}},
-           {"id": "layer.timing", "params": {"layers": [P07_MTK], "out": DUR}}]
+           {"id": "layer.timing", "params": {"layers": [P07_MTK], "out": DUR}},
+           {"id": "layer.setBlendMode", "params": {"layers": [P07_MTK], "mode": MELD_MODE}},
+           # matt: a prism distortion melding the MTK shots and the fight into each other. One adjustment over both, so the
+           # same flowing warp crosses the edges between them (each pulls into the other) with an RGB split on it (Craft
+           # Displacer), and a radial prism split growing toward the edges of frame (Craft Chromatic).
+           {"id": "layer.newAdjustment", "params": {"name": "prism meld"}},
+           {"id": "layer.arrange", "params": {"layers": ["prism meld"], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": ["prism meld"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["prism meld"], "out": DUR}},
+           {"id": "effect.apply", "params": {"effect": "Craft Displacer", "layers": ["prism meld"]}},
+           {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#1/amount_x", "value": PRISM["warp"]}},
+           {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#1/amount_y", "value": PRISM["warp"]}},
+           {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#1/scale", "value": PRISM["scale"]}},
+           {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#1/smoothness", "value": PRISM["smooth"]}},
+           {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#1/chromatic_split", "value": PRISM["split"]}},
+           {"id": "prop.setExpression", "params": {"layer": "prism meld", "path": "effects/#1/evolution", "expression":
+               "// the warp keeps flowing\ntime*0.8"}},
+           {"id": "effect.apply", "params": {"effect": "Craft Chromatic", "layers": ["prism meld"]}},
+           {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#2/amount", "value": PRISM["prism"]}}]
     st += [  # halation bleeding from the lower half (as P05)
            {"id": "layer.newAdjustment", "params": {"name": "halation low"}},
            {"id": "layer.arrange", "params": {"layers": ["halation low"], "to": "front"}},
