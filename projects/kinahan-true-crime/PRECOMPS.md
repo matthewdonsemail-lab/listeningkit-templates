@@ -470,3 +470,13 @@ How each effect works is written up in `EFFECTS.md`.
   ragged, flickering edge; `MTK logo bg`, the logo big in red on the black, masked to the hole. `burn lens` is a Bulge
   adjustment whose radius follows the hole (`R*1.35+60`), the lens distortion pushing the fight outwards round it.
   The white MTK logo stays on top. `HOLE`, `LENS_H`, `POP_T0` / `POP_GAP`, `MTK_PHOTOS` and `DUO` in `p07_fight.py`.
+
+### Solid logo, no overshoot, a camera cutting round the MTK shots (matt, 2026-11-30)
+- The MTK logo was see-through (colour-to-alpha left the pale gold at 30-60% alpha). `tools/mtk_logo.py` now ramps the
+  alpha so anything clearly logo is fully opaque; `p07_fight.py` reloads the PNG.
+- The shots come in straight, with no pop or overshoot.
+- The MTK overlay is its own precomp, **"P07 MTK"**, sitting over the fight in P07 with **its own camera**: the eight
+  shots are 3D at different depths (`PHOTO_Z`), and the camera cuts to a canted depth-of-field close-up of each one as
+  it appears (P04 style: `A_CU` angles, drift, rack focus, aperture `CU_AP`, the shot filling `CU_FILL` of the frame).
+  The burning hole and the white logo are 2D in the precomp, so they hold still through the cuts. The `burn lens`
+  Bulge stays in P07 over the footage, under the precomp.

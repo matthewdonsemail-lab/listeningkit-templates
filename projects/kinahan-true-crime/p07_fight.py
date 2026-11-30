@@ -17,6 +17,7 @@ E = "C:/Users/0/effectcraft/target/release/effectcraft-cli.exe"
 BRIDGE = "9877"
 HERE = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
 P07, MAIN = "P07 fight", 1
+P07_MTK = "P07 MTK"
 CLIPS = ["200.00-208.00", "236.00-245.00", "528.00-536.00", "1340.00-1350.00"]
 # shot: clip, seconds into the clip, length, action point in the clip's px, width of source that fills the frame
 # shot: clip, seconds into the clip, length, action point in the clip's px, width of source that fills the frame.
@@ -42,7 +43,11 @@ LOGO_W = 760   # MTK logo width on the 1080 frame
 PHOTO_W = 430
 MTK_PHOTOS = [(760, 330, 640, -8), (1100, 770, 1250, 6), (740, 760, 600, 7), (600, 300, 1290, -6),
               (600, 560, 380, -3), (590, 820, 900, 9), (600, 260, 980, -10), (1000, 560, 1560, 4)]
-POP_T0, POP_GAP = 0.3, 0.75          # first pop-in, then one every POP_GAP s (the last at 5.55 s)
+POP_T0, POP_GAP = 0.3, 0.75          # first shot in, then one every POP_GAP s (the last at 5.55 s)
+PHOTO_Z = [0, -140, 90, -60, 150, -30, 70, -120]   # their depths, for the depth of field
+# the MTK camera's close-ups (P04 style): canted angle per shot, how much of the frame width the shot fills, aperture
+A_CU = [(-16, 8, -3), (14, -10, 3), (-6, -18, 0), (18, 6, 4), (-20, -6, -3), (10, 12, 2), (-12, -8, -4), (16, 4, 3)]
+CU_FILL, CU_AP = 0.8, 90
 DUO = ([0.06, 0.0, 0.01, 1], [0.95, 0.16, 0.12, 1])   # matt: red duotone: near-black shadows, red highlights
 HOLE = (1.0, 7.0, 1250)               # burning hole: opens from the logo at 1.0 s, out past the corners (1250 px) by 7.0 s
 LENS_H = 0.8                          # Bulge height of the lens distortion round the hole
@@ -125,18 +130,37 @@ def main():
             cuts.append(a)
         t += sl
     cl = ",".join(f"{c:.4f}" for c in cuts)
-    # matt: the MTK Global logo over the fight, centred, above the footage (2D, so it holds still while the cameras move)
-    # and under the halation and LCD so it sits in the same screen look. media/mtk_global.png from tools/mtk_logo.py.
-    # matt: MTK shots (clippings/mtk/mtk_photo1-8, cropped from press photos of Fury and Daniel Kinahan) popping in one
-    # after another through the whole of P07, each angled, red duotone, no shadow. As they come in, a burning hole opens
-    # out from the MTK logo: a ragged black hole with a burning orange rim and the MTK logo big in red on the black,
-    # with a lens distortion (Bulge) round its edge pushing the fight outwards.
+    # matt: the MTK overlay. Its own precomp, "P07 MTK", with its own camera above the fight's cameras: the MTK shots
+    # (clippings/mtk/mtk_photo1-8, red duotone, angled, no shadow) are 3D at different depths and appear one after
+    # another (straight in, no overshoot), and the camera cuts round them, a depth-of-field close-up on each as it
+    # appears (P04 style: own canted angle, drift, rack focus). The burning hole (black, burning orange rim, the MTK logo
+    # big in red inside it) and the solid white MTK logo are 2D in it, so they stay put through the cuts. The lens
+    # distortion round the hole stays here in P07 (an adjustment over the fight footage, under the precomp).
     for n in ["mtk_global.png"] + [f"mtk_photo{k}.jpg" for k in range(1, len(MTK_PHOTOS) + 1)]:
         if cli('exec', 'project.usage', json.dumps({"items": [n]})).returncode:
             src = f"{HERE}/media/{n}" if n.endswith(".png") else f"{HERE}/clippings/mtk/{n}"
             cli('exec', 'file.import', json.dumps({"paths": [src]}))
+    cli('exec', 'file.reloadFootage', json.dumps({"items": ["mtk_global.png"]}))   # the logo PNG is regenerated (solid)
     h0, h1, hr = HOLE
     R = f"var u=Math.max(0,Math.min(1,(time-{h0})/({h1 - h0}))),R={hr}*Math.pow(u,1.5);"
+    st += [{"id": "layer.newAdjustment", "params": {"name": "burn lens"}},    # the lens distortion, pushing outwards
+           {"id": "layer.arrange", "params": {"layers": ["burn lens"], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": ["burn lens"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["burn lens"], "out": DUR}},
+           {"id": "effect.apply", "params": {"effect": "Bulge", "layers": ["burn lens"]}},
+           {"id": "prop.set", "params": {"layer": "burn lens", "path": "effects/#1/center", "value": [0.5, 0.5]}},
+           {"id": "prop.set", "params": {"layer": "burn lens", "path": "effects/#1/height", "value": LENS_H}},
+           {"id": "prop.setExpression", "params": {"layer": "burn lens", "path": "effects/#1/hradius", "expression": R + "R*1.35+60"}},
+           {"id": "prop.setExpression", "params": {"layer": "burn lens", "path": "effects/#1/vradius", "expression": R + "R*1.35+60"}}]
+    minfo = json.loads(cli('exec', 'comp.info', json.dumps({'comp': P07_MTK})).stdout or '{}')
+    if 'layers' in minfo:
+        st += [{"id": "comp.open", "params": {"comp": P07_MTK}},
+               {"id": "comp.settings", "params": {"comp": P07_MTK, "duration": DUR}}]
+        if minfo['layers']:
+            st.append({"id": "edit.clear", "params": {"layers": [l['id'] for l in minfo['layers']]}})
+    else:
+        st.append({"id": "comp.new", "params": {"name": P07_MTK, "width": 1080, "height": 1920, "frameRate": 30,
+                                                "duration": DUR, "background": [0, 0, 0], "open": True}})
 
     def burn_layer(name, color, grow, feather):
         return [{"id": "layer.newSolid", "params": {"name": name, "color": color, "width": 1080, "height": 1920}},
@@ -169,47 +193,69 @@ def main():
            {"id": "layer.addMask", "params": {"layer": "MTK logo bg", "shape": "ellipse", "rect": [663, 419, 2, 2]}},
            {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "masks/mask/feather", "value": [30, 30]}},
            {"id": "prop.setExpression", "params": {"layer": "MTK logo bg", "path": "masks/mask/expansion", "expression":
-               "// Inside the hole only (the mask is in the logo's own pixels, so the hole radius / its scale).\n" + R + f"R/{ls / 100:.4f}"}},
-           # the lens distortion round the hole, pushing outwards as it opens
-           {"id": "layer.newAdjustment", "params": {"name": "burn lens"}},
-           {"id": "layer.arrange", "params": {"layers": ["burn lens"], "to": "front"}},
-           {"id": "layer.timing", "params": {"layers": ["burn lens"], "in": 0}},
-           {"id": "layer.timing", "params": {"layers": ["burn lens"], "out": DUR}},
-           {"id": "effect.apply", "params": {"effect": "Bulge", "layers": ["burn lens"]}},
-           {"id": "prop.set", "params": {"layer": "burn lens", "path": "effects/#1/center", "value": [0.5, 0.5]}},
-           {"id": "prop.set", "params": {"layer": "burn lens", "path": "effects/#1/height", "value": LENS_H}},
-           {"id": "prop.setExpression", "params": {"layer": "burn lens", "path": "effects/#1/hradius", "expression": R + "R*1.35+60"}},
-           {"id": "prop.setExpression", "params": {"layer": "burn lens", "path": "effects/#1/vradius", "expression": R + "R*1.35+60"}}]
+               "// Inside the hole only (the mask is in the logo's own pixels, so the hole radius / its scale).\n" + R + f"R/{ls / 100:.4f}"}}]
+    # the shots, 3D at their depths, each straight in at its time (no pop, no overshoot)
+    t_in = [round(POP_T0 + k * POP_GAP, 4) for k in range(len(MTK_PHOTOS))]
     for k, (sw, x, y, rot) in enumerate(MTK_PHOTOS, 1):
         n, ln = f"mtk_photo{k}.jpg", f"MTK photo {k}"
-        t_in = round(POP_T0 + (k - 1) * POP_GAP, 4)
         sc = PHOTO_W / sw * 100
         st += [{"id": "layer.addItem", "params": {"item": n, "index": 1}},
                {"id": "layer.rename", "params": {"layer": n, "name": ln}},
                {"id": "layer.arrange", "params": {"layers": [ln], "to": "front"}},
+               {"id": "layer.setSwitch", "params": {"layers": [ln], "switch": "threeD", "value": True}},
                {"id": "layer.timing", "params": {"layers": [ln], "in": 0}},
                {"id": "layer.timing", "params": {"layers": [ln], "out": DUR}},
-               {"id": "layer.timing", "params": {"layers": [ln], "in": t_in}},
-               {"id": "prop.set", "params": {"layer": ln, "path": "transform/position", "value": [x, y]}},
-               {"id": "prop.setExpression", "params": {"layer": ln, "path": "transform/scale", "expression":
-                   f"// Pops in at {t_in} s: up in 0.12 s with a small overshoot.\n"
-                   f"var u=Math.min(1,(time-inPoint)/0.12),k=u<1?(1-Math.pow(1-u,3))*(1+0.18*Math.sin(u*Math.PI)):1;"
-                   f"[{sc:.3f}*k,{sc:.3f}*k]"}},
+               {"id": "layer.timing", "params": {"layers": [ln], "in": t_in[k - 1]}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "transform/position", "value": [x, y, PHOTO_Z[k - 1]]}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "transform/scale", "value": [sc, sc, sc]}},
                {"id": "prop.set", "params": {"layer": ln, "path": "transform/rotation", "value": rot}},
                {"id": "effect.apply", "params": {"effect": "Tint", "layers": [ln]}},
                {"id": "prop.set", "params": {"layer": ln, "path": "effects/#1/black", "value": DUO[0]}},
                {"id": "prop.set", "params": {"layer": ln, "path": "effects/#1/white", "value": DUO[1]}}]
-    st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},
+    # the camera above them: a cut to a close-up on each shot as it appears (the first from 0 s, the last to the end)
+    for k, (sw, x, y, rot) in enumerate(MTK_PHOTOS, 1):
+        a0 = 0.0 if k == 1 else t_in[k - 1]
+        a1 = DUR if k == len(MTK_PHOTOS) else t_in[k]
+        cam = f"mtk_cu{k}"
+        d = 1500 * PHOTO_W * CU_FILL / 1080
+        yaw, pit, roll = A_CU[(k - 1) % len(A_CU)]
+        dx, dy = DIRS[(k - 1) % len(DIRS)]
+        v = 0.12 * d
+        ox, oy, oz = off(yaw, pit)
+        z = PHOTO_Z[k - 1]
+        e = (f"// MTK shot {k} close-up: own canted angle, depth of field, drifting ({dx},{dy}).\n"
+             f"var u=(time-inPoint)-0.5*(outPoint-inPoint),d={d:.1f},x={x}+({dx})*{v:.1f}*u,y={y}+({dy})*{v:.1f}*u,z={z};")
+        st += [{"id": "layer.newCamera", "params": {"name": cam, "type": "twoNode", "zoom": 1500, "dof": True,
+                                                    "focusDistance": round(d), "aperture": CU_AP,
+                                                    "position": [540, 960, -1500], "poi": [540, 960, 0]}},
+               {"id": "layer.arrange", "params": {"layers": [cam], "to": "front"}},
+               {"id": "layer.timing", "params": {"layers": [cam], "in": 0}},
+               {"id": "layer.timing", "params": {"layers": [cam], "out": round(a1, 4)}},
+               {"id": "layer.timing", "params": {"layers": [cam], "in": round(a0, 4)}},
+               {"id": "prop.set", "params": {"layer": cam, "path": "transform/rotation", "value": roll}},
+               {"id": "prop.setExpression", "params": {"layer": cam, "path": "transform/poi", "expression": e + "[x,y,z]"}},
+               {"id": "prop.setExpression", "params": {"layer": cam, "path": "transform/position", "expression":
+                   e + f"[x+d*({ox:.4f}),y+d*({oy:.4f}),z+d*({oz:.4f})]"}},
+               {"id": "prop.setExpression", "params": {"layer": cam, "path": "cameraOptions/focusDistance", "expression":
+                   e + "var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);"
+                       "inPoint<0.01?d:d*(1.6-0.6*q)"}}]
+    st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},   # the solid white logo on top
            {"id": "layer.rename", "params": {"layer": "mtk_global.png", "name": "MTK logo"}},
            {"id": "layer.arrange", "params": {"layers": ["MTK logo"], "to": "front"}},
            {"id": "layer.timing", "params": {"layers": ["MTK logo"], "in": 0}},
            {"id": "layer.timing", "params": {"layers": ["MTK logo"], "out": DUR}},
            {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/position", "value": [540, 960]}},
            {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/scale", "value": [LOGO_W / 1329 * 100] * 2}},
-           # matt: the logo in white (Tint maps the gold to white; the alpha is kept)
            {"id": "effect.apply", "params": {"effect": "Tint", "layers": ["MTK logo"]}},
            {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/black", "value": [1, 1, 1, 1]}},
-           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/white", "value": [1, 1, 1, 1]}}]
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/white", "value": [1, 1, 1, 1]}},
+           # back to P07: the precomp over the fight (and the burn lens), under the halation and LCD
+           {"id": "comp.open", "params": {"comp": P07}},
+           {"id": "layer.addItem", "params": {"item": P07_MTK, "index": 1}},
+           {"id": "layer.arrange", "params": {"layers": [P07_MTK], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": [P07_MTK], "start": 0}},
+           {"id": "layer.timing", "params": {"layers": [P07_MTK], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": [P07_MTK], "out": DUR}}]
     st += [  # halation bleeding from the lower half (as P05)
            {"id": "layer.newAdjustment", "params": {"name": "halation low"}},
            {"id": "layer.arrange", "params": {"layers": ["halation low"], "to": "front"}},

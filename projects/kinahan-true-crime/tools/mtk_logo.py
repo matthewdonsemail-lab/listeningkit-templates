@@ -17,7 +17,7 @@ c = np.asarray(src).astype(np.float32) / 255.0
 bg = np.median(np.concatenate([c[:8].reshape(-1, 3), c[-8:].reshape(-1, 3)]), axis=0)   # the off-white paper
 d = np.clip((bg - c) / np.maximum(bg, 1e-3), 0, 1)       # how far each channel is pulled down from the paper
 a = d.max(axis=2, keepdims=True)
-a = np.clip((a - 0.04) / 0.96, 0, 1)                      # drop JPEG noise in the paper
+a = np.clip((a - 0.06) / 0.30, 0, 1)                      # matt: solid, not see-through: anything clearly logo is opaque (the pale gold only pulls ~0.3-0.6 off the paper), JPEG noise in the paper dropped
 rgb = np.where(a > 1e-3, (c - bg * (1 - a)) / np.maximum(a, 1e-3), 0)
 out = np.concatenate([np.clip(rgb, 0, 1), a], axis=2)
 os.makedirs(os.path.join(HERE, "media"), exist_ok=True)
