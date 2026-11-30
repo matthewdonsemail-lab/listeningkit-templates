@@ -1,0 +1,663 @@
+{
+ "duration": 50.0,
+ "fps": 30,
+ "shots": [
+  {
+   "t": 0.0,
+   "card": "film",
+   "end": 1.6
+  },
+  {
+   "t": 1.6,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/amsterdam.jpg",
+   "push": [
+    1.0,
+    1.08
+   ],
+   "end": 6.433333333333334
+  },
+  {
+   "t": 6.433333333333334,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/marbella.jpg",
+   "push": [
+    1.0,
+    1.08
+   ],
+   "end": 8.366666666666667
+  },
+  {
+   "t": 8.366666666666667,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/dubai.jpg",
+   "push": [
+    1.0,
+    1.08
+   ],
+   "end": 9.933333333333334
+  },
+  {
+   "t": 9.933333333333334,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/../stills/daniel_ofac.jpg",
+   "crop": [
+    0,
+    0,
+    158,
+    209
+   ],
+   "edge": "cut",
+   "tilt": -1.5,
+   "move": "push",
+   "end": 12.1
+  },
+  {
+   "t": 12.1,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/guardian_2026-08-10.png",
+   "crop": [
+    0,
+    72,
+    2901,
+    744
+   ],
+   "edge": "torn",
+   "tilt": 1.4,
+   "move": "push",
+   "end": 13.866666666666667
+  },
+  {
+   "t": 13.866666666666667,
+   "card": "film",
+   "end": 15.333333333333334
+  },
+  {
+   "t": 15.333333333333334,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/dubai.jpg",
+   "push": [
+    1.08,
+    1.0
+   ],
+   "end": 16.533333333333335
+  },
+  {
+   "t": 16.533333333333335,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/jet.jpg",
+   "push": [
+    1.0,
+    1.08
+   ],
+   "end": 18.466666666666665
+  },
+  {
+   "t": 18.466666666666665,
+   "card": "film",
+   "end": 20.733333333333334
+  },
+  {
+   "t": 20.733333333333334,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/rte_2026-10-12.png",
+   "crop": [
+    425,
+    2850,
+    3080,
+    3470
+   ],
+   "edge": "torn",
+   "tilt": -1.2,
+   "move": "push",
+   "end": 23.733333333333334
+  },
+  {
+   "t": 23.733333333333334,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/rte_2026-10-12.png",
+   "crop": [
+    53,
+    351,
+    3522,
+    2437
+   ],
+   "edge": "cut",
+   "tilt": 1.0,
+   "move": "slide",
+   "end": 26.666666666666668
+  },
+  {
+   "t": 26.666666666666668,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/portlaoise.jpg",
+   "push": [
+    1.0,
+    1.08
+   ],
+   "end": 29.133333333333333
+  },
+  {
+   "t": 29.133333333333333,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/irishtimes_2026-08-10.png",
+   "crop": [
+    0,
+    46,
+    3311,
+    365
+   ],
+   "edge": "cut",
+   "tilt": -1.6,
+   "move": "slide",
+   "end": 32.03333333333333
+  },
+  {
+   "t": 32.03333333333333,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/../stills/kocg_chart.jpg",
+   "crop": [
+    0,
+    0,
+    1280,
+    989
+   ],
+   "edge": "torn",
+   "tilt": 1.0,
+   "move": "push",
+   "end": 35.43333333333333
+  },
+  {
+   "t": 35.43333333333333,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/ccj.jpg",
+   "push": [
+    1.0,
+    1.08
+   ],
+   "end": 37.233333333333334
+  },
+  {
+   "t": 37.233333333333334,
+   "card": "film",
+   "end": 39.2
+  },
+  {
+   "t": 39.2,
+   "card": "film",
+   "end": 50.0
+  }
+ ],
+ "words": [
+  {
+   "card": 0,
+   "name": "w_00_0_Kinahan",
+   "text": "Kinahan",
+   "a": 0.2,
+   "b": 1.6,
+   "size": 150,
+   "layout": "centre",
+   "x": 256.1,
+   "y": 1016.2,
+   "bloom": false,
+   "type": "typewriter",
+   "style": "Bold"
+  },
+  {
+   "card": 1,
+   "name": "w_01_0_Amsterdam",
+   "text": "Amsterdam",
+   "a": 3.3333333333333335,
+   "b": 4.933333333333334,
+   "size": 92,
+   "layout": "fill",
+   "x": 302.3,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 2,
+   "name": "w_02_0_ecstasy",
+   "text": "ecstasy",
+   "a": 4.833333333333333,
+   "b": 6.433333333333334,
+   "size": 92,
+   "layout": "fill",
+   "x": 254.7,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 2,
+   "name": "w_02_1_boom",
+   "text": "boom",
+   "a": 5.233333333333333,
+   "b": 6.433333333333334,
+   "size": 92,
+   "layout": "fill",
+   "x": 583.9,
+   "y": 994.5,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 3,
+   "name": "w_03_0_Spain",
+   "text": "Spain",
+   "a": 7.733333333333333,
+   "b": 8.766666666666667,
+   "size": 92,
+   "layout": "fill",
+   "x": 424.3,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 4,
+   "name": "w_04_0_Dubai",
+   "text": "Dubai",
+   "a": 8.666666666666666,
+   "b": 9.933333333333334,
+   "size": 92,
+   "layout": "fill",
+   "x": 418.0,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 5,
+   "name": "w_05_0_Daniel",
+   "text": "Daniel",
+   "a": 10.266666666666667,
+   "b": 10.8,
+   "size": 92,
+   "layout": "fill",
+   "x": 409.5,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 6,
+   "name": "w_06_0_alleged",
+   "text": "alleged",
+   "a": 10.7,
+   "b": 13.866666666666667,
+   "size": 92,
+   "layout": "fill",
+   "x": 246.9,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 6,
+   "name": "w_06_1_leader",
+   "text": "leader",
+   "a": 11.233333333333333,
+   "b": 13.866666666666667,
+   "size": 92,
+   "layout": "fill",
+   "x": 574.1,
+   "y": 994.5,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 7,
+   "name": "w_07_0_arrested",
+   "text": "arrested",
+   "a": 14.733333333333333,
+   "b": 14.133333333333333,
+   "size": 92,
+   "layout": "fill",
+   "x": 369.9,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 8,
+   "name": "w_08_0_April",
+   "text": "April",
+   "a": 14.033333333333333,
+   "b": 16.533333333333335,
+   "size": 92,
+   "layout": "fill",
+   "x": 443.7,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 9,
+   "name": "w_09_0_extradited",
+   "text": "extradited",
+   "a": 17.3,
+   "b": 18.766666666666666,
+   "size": 92,
+   "layout": "fill",
+   "x": 332.5,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 10,
+   "name": "w_10_0_Ireland",
+   "text": "Ireland",
+   "a": 18.666666666666668,
+   "b": 20.733333333333334,
+   "size": 92,
+   "layout": "fill",
+   "x": 397.3,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 11,
+   "name": "w_11_0_charged",
+   "text": "charged",
+   "a": 21.066666666666666,
+   "b": 22.7,
+   "size": 92,
+   "layout": "fill",
+   "x": 368.0,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 12,
+   "name": "w_12_0_criminal",
+   "text": "criminal",
+   "a": 22.6,
+   "b": 26.666666666666668,
+   "size": 92,
+   "layout": "fill",
+   "x": 107.9,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 12,
+   "name": "w_12_1_organisation",
+   "text": "organisation",
+   "a": 22.933333333333334,
+   "b": 26.666666666666668,
+   "size": 92,
+   "layout": "fill",
+   "x": 461.2,
+   "y": 994.5,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 13,
+   "name": "w_13_0_isolation",
+   "text": "isolation",
+   "a": 27.9,
+   "b": 29.066666666666666,
+   "size": 92,
+   "layout": "fill",
+   "x": 368.7,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 14,
+   "name": "w_14_0_Portlaoise",
+   "text": "Portlaoise",
+   "a": 28.966666666666665,
+   "b": 32.03333333333333,
+   "size": 92,
+   "layout": "fill",
+   "x": 334.9,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 15,
+   "name": "w_15_0_vehemently",
+   "text": "vehemently",
+   "a": 33.166666666666664,
+   "b": 35.43333333333333,
+   "size": 92,
+   "layout": "fill",
+   "x": 144.0,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 15,
+   "name": "w_15_1_defend",
+   "text": "defend",
+   "a": 33.7,
+   "b": 35.43333333333333,
+   "size": 92,
+   "layout": "fill",
+   "x": 645.2,
+   "y": 994.5,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 16,
+   "name": "w_16_0_Special",
+   "text": "Special",
+   "a": 36.36666666666667,
+   "b": 37.56666666666667,
+   "size": 92,
+   "layout": "fill",
+   "x": 72.7,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 16,
+   "name": "w_16_1_Criminal",
+   "text": "Criminal",
+   "a": 36.733333333333334,
+   "b": 37.56666666666667,
+   "size": 92,
+   "layout": "fill",
+   "x": 397.0,
+   "y": 994.5,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 16,
+   "name": "w_16_2_Court",
+   "text": "Court",
+   "a": 37.0,
+   "b": 37.56666666666667,
+   "size": 92,
+   "layout": "fill",
+   "x": 769.5,
+   "y": 994.5,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 17,
+   "name": "w_17_0_21December",
+   "text": "21 December",
+   "a": 37.46666666666667,
+   "b": 39.2,
+   "size": 92,
+   "layout": "fill",
+   "x": 267.3,
+   "y": 994.5,
+   "bloom": true,
+   "type": "cut",
+   "style": "Medium"
+  },
+  {
+   "card": 18,
+   "name": "w_18_0_SourcesCrimeWorldRT\u00c9BBCTheIrishTimesTheGuardianIrishIndependent",
+   "text": "Sources: Crime World / RT\u00c9 / BBC / The Irish Times / The Guardian / Irish Independent",
+   "a": 39.3,
+   "b": 50.0,
+   "size": 26,
+   "layout": "centre",
+   "x": 32.0,
+   "y": 969.8,
+   "bloom": false,
+   "type": "cut",
+   "style": "Medium"
+  }
+ ],
+ "flashes": [
+  {
+   "t": 6.433333333333334,
+   "frames": 1
+  },
+  {
+   "t": 9.933333333333334,
+   "frames": 1
+  },
+  {
+   "t": 13.866666666666667,
+   "frames": 1
+  },
+  {
+   "t": 16.533333333333335,
+   "frames": 1
+  },
+  {
+   "t": 20.733333333333334,
+   "frames": 1
+  },
+  {
+   "t": 26.666666666666668,
+   "frames": 1
+  },
+  {
+   "t": 32.03333333333333,
+   "frames": 1
+  },
+  {
+   "t": 35.43333333333333,
+   "frames": 1
+  },
+  {
+   "t": 39.2,
+   "frames": 2
+  }
+ ],
+ "ramps": [
+  {
+   "a": 6.233333333333333,
+   "b": 6.433333333333334,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 9.733333333333333,
+   "b": 9.933333333333334,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 13.666666666666666,
+   "b": 13.866666666666667,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 16.333333333333332,
+   "b": 16.533333333333335,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 20.533333333333335,
+   "b": 20.733333333333334,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 26.466666666666665,
+   "b": 26.666666666666668,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 31.833333333333332,
+   "b": 32.03333333333333,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 35.233333333333334,
+   "b": 35.43333333333333,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 49.4,
+   "b": 50.0,
+   "stops": 1.6,
+   "glow": 0.0,
+   "shape": "expo"
+  }
+ ],
+ "style": {
+  "filmFrom": 0.0,
+  "textStyle": "Medium",
+  "baseSize": 92,
+  "textColor": "#F5F1E4",
+  "bloom": {
+   "dur": 0.233,
+   "glowRadius": 70,
+   "glowPeak": 5.0,
+   "blurPeak": 6
+  },
+  "flashColor": "#E5DAB8",
+  "flashColorBW": "#F2EEDF",
+  "filmBlend": 22,
+  "cardFilm": {
+   "centre": "#1C1F21",
+   "edge": "#08090A",
+   "smoke": 0.05
+  },
+  "cardBW": {
+   "centre": "#232323",
+   "edge": "#030303",
+   "smoke": 0.3
+  },
+  "grain": {
+   "bw": 6,
+   "film": 5
+  },
+  "cardSolid": true,
+  "font": "Satoshi",
+  "fontDir": "C:/Users/0/AppData/Local/Microsoft/Windows/Fonts"
+ }
+}

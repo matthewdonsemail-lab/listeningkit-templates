@@ -1,0 +1,15 @@
+# Media stays local (the repo is public, and most of it is third-party: news screenshots and photos, Google Maps
+# screenshots, Bellingcat's review screenshots, the Ezra Cohen 16mm pack, matt's cloned-voice lines). The scripts that
+# fetch / make each piece are committed; PRECOMPS.md says where everything came from.
+*.ecproj
+EffectCraft Auto-Save/
+media/
+stills/
+voice/
+clippings/**/*.png
+clippings/**/*.jpg
+clippings/**/*.jpeg
+_build_steps.json
+clippings/christy_raw/
+clippings/**/*.img
+source/
