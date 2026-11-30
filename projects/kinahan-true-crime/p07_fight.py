@@ -38,6 +38,10 @@ SHOTS = [("200.00-208.00", 0.2, 0.9, (720, 600), 500),      # Fury flat on the c
 A = [(-24, 3, -6), (23, -3, 5), (-22, -2, -3), (24, 2, 7), (-25, -2, -5), (22, 3, 4), (-23, -3, -7), (21, 3, 6)]
 APERTURE = 260
 LOGO_W = 760   # MTK logo width on the 1080 frame
+# the three MTK photos: source width, centre x / y, rotation (each angled its own way, layered round the centre)
+PHOTO_W = 560
+MTK_PHOTOS = [(760, 400, 800, -8), (1100, 690, 940, 6), (740, 470, 1150, -3)]
+DUO = ([0.02, 0.04, 0.12, 1], [0.36, 0.5, 0.82, 1])   # duotone: deep navy shadows, mid blue highlights (darker, so the white logo reads)
 DIRS = [(1, 0), (-0.71, -0.71), (0, 1), (-1, 0), (0.71, -0.71), (-0.71, 0.71), (0.71, 0.71), (0, -1)]
 DUR = round(sum(s[2] for s in SHOTS), 4)
 
@@ -119,15 +123,36 @@ def main():
     cl = ",".join(f"{c:.4f}" for c in cuts)
     # matt: the MTK Global logo over the fight, centred, above the footage (2D, so it holds still while the cameras move)
     # and under the halation and LCD so it sits in the same screen look. media/mtk_global.png from tools/mtk_logo.py.
-    if cli('exec', 'project.usage', json.dumps({"items": ["mtk_global.png"]})).returncode:
-        cli('exec', 'file.import', json.dumps({"paths": [f"{HERE}/media/mtk_global.png"]}))
+    # matt: three MTK-related photos layered under it, each angled, duotoned, no shadow (clippings/mtk/mtk_photo1-3:
+    # Fury and Daniel Kinahan selfie, the two of them in Dubai, Daniel Kinahan in the hoodie; cropped from press photos)
+    for n in ["mtk_global.png"] + [f"mtk_photo{k}.jpg" for k in (1, 2, 3)]:
+        if cli('exec', 'project.usage', json.dumps({"items": [n]})).returncode:
+            src = f"{HERE}/media/{n}" if n.endswith(".png") else f"{HERE}/clippings/mtk/{n}"
+            cli('exec', 'file.import', json.dumps({"paths": [src]}))
+    for k, (sw, x, y, rot) in enumerate(MTK_PHOTOS, 1):
+        n, ln = f"mtk_photo{k}.jpg", f"MTK photo {k}"
+        st += [{"id": "layer.addItem", "params": {"item": n, "index": 1}},
+               {"id": "layer.rename", "params": {"layer": n, "name": ln}},
+               {"id": "layer.arrange", "params": {"layers": [ln], "to": "front"}},
+               {"id": "layer.timing", "params": {"layers": [ln], "in": 0}},
+               {"id": "layer.timing", "params": {"layers": [ln], "out": DUR}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "transform/position", "value": [x, y]}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "transform/scale", "value": [PHOTO_W / sw * 100] * 2}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "transform/rotation", "value": rot}},
+               {"id": "effect.apply", "params": {"effect": "Tint", "layers": [ln]}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "effects/#1/black", "value": DUO[0]}},
+               {"id": "prop.set", "params": {"layer": ln, "path": "effects/#1/white", "value": DUO[1]}}]
     st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},
            {"id": "layer.rename", "params": {"layer": "mtk_global.png", "name": "MTK logo"}},
            {"id": "layer.arrange", "params": {"layers": ["MTK logo"], "to": "front"}},
            {"id": "layer.timing", "params": {"layers": ["MTK logo"], "in": 0}},
            {"id": "layer.timing", "params": {"layers": ["MTK logo"], "out": DUR}},
            {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/position", "value": [540, 960]}},
-           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/scale", "value": [LOGO_W / 1329 * 100] * 2}}]
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/scale", "value": [LOGO_W / 1329 * 100] * 2}},
+           # matt: the logo in white (Tint maps the gold to white; the alpha is kept)
+           {"id": "effect.apply", "params": {"effect": "Tint", "layers": ["MTK logo"]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/black", "value": [1, 1, 1, 1]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/white", "value": [1, 1, 1, 1]}}]
     st += [  # halation bleeding from the lower half (as P05)
            {"id": "layer.newAdjustment", "params": {"name": "halation low"}},
            {"id": "layer.arrange", "params": {"layers": ["halation low"], "to": "front"}},
