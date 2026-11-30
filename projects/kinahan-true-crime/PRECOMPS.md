@@ -413,3 +413,21 @@ How each effect works is written up in `EFFECTS.md`.
 - **Film pass:** `film_fx.py` includes P06 (7 burns, 65 in all).
 - **Length:** the main comp is now 36.68 s.
 - **Wording:** the identification is Bellingcat's ("appears to"). On screen, keep it attributed to them.
+
+## P07 `P07 fight` (main comp 36.67 to 44.47 s)
+
+**Directive (matt):** cut up Tyson Fury v Deontay Wilder, with different camera angles, the OLED look and halation.
+- **Footage:** TNT Fight Sports, "The FULL Tyson Fury v Deontay Wilder Trilogy In 23 Minutes" (youtube `8mCRT-T3oDg`). `pullFootage.py scan` (a 144p copy, 7 MB) and the commentary track found the knockdowns. Then `pull` took only four 8-10 s ranges in HD into `source/clips/` (25 MB). The footage is local only, gitignored.
+- **Shots:** eight, each its own time-offset layer of a clip and its own canted camera (`p07_fight.py`):
+  1. Fury flat on the canvas (fight 1, round 12)
+  2. the count
+  3. Fury rising
+  4. back up, facing Wilder
+  5. Wilder down with Fury over him
+  6. Fury's arms up
+  7. the fight 3 clinch
+  8. Wilder down at the finish
+- **Fitting 16:9 into 9:16:** the footage layers are scaled 1.6×, and each shot frames about 480 source px wide, about as wide as a 9:16 window on 16:9 allows. Action points are clamped to source y 430-650, and the tilts are kept mild (yaw ≤ 13°, pitch ≤ 7°, roll ≤ 7°). At full width with steeper angles, the cameras saw past the footage's top and bottom.
+- **Camera moves:** each shot pushes in 10%, drifts its own way, and racks focus in from the cut.
+- **Look:** `halation low`, then `lcd` and `lcd drive` as in P05, then P01's `look` (base 0) with a flash on every cut. `film_fx.py` includes P07, so its seven cuts get burns and exposure ramps.
+- **Length:** the main comp is 44.47 s.

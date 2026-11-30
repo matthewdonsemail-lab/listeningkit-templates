@@ -25,7 +25,7 @@ FPS_SRC = 24000 / 1001
 BURNS = [("16mmBurn2_SoftLight", 41, 48), ("16mmBurn3_SoftLight", 61, 73), ("16mmBurn3_SoftLight", 78, 86),
          ("16mmTransition1_ColorDodge", 1, 19), ("16mmTransition2_ColorDodge", 2, 17)]
 GRAIN, GRAIN_DUR, GRAIN_OPACITY = "16mmGrain_Fine_Color_HardLight", 10.0, 70
-COMPS = [3589, "P02 google search", "P03 card cuts", "P04 real reviews", "P06 corroboration"]
+COMPS = [3589, "P02 google search", "P03 card cuts", "P04 real reviews", "P06 corroboration", "P07 fight"]
 MAIN = 1
 MAX_L, MIN_L = 0.33, 2 / 30
 # matt: the cuts between the precomps get one of the pack's 16mm transition clips each. They're ProRes 422 with no alpha,
