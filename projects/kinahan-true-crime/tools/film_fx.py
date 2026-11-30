@@ -26,7 +26,8 @@ FPS_SRC = 24000 / 1001
 BURNS = [("16mmBurn2_SoftLight", 41, 48), ("16mmBurn3_SoftLight", 61, 73), ("16mmBurn3_SoftLight", 78, 86),
          ("16mmTransition1_ColorDodge", 1, 19), ("16mmTransition2_ColorDodge", 2, 17)]
 GRAIN, GRAIN_DUR, GRAIN_OPACITY = "16mmGrain_Fine_Color_HardLight", 10.0, 70
-COMPS = [3589, "P02 google search", "P03 card cuts", "P04 real reviews", "P06 corroboration", "P07 fight"]
+COMPS = [3589, "P02 google search", "P03 card cuts", "P04 real reviews", "P06 corroboration", "P07 fight",
+         "P09 daniel", "P10 christy jr"]
 MAIN = 1
 MAX_L, MIN_L = 0.33, 2 / 30
 # matt: the cuts between the precomps get one of the pack's 16mm transition clips each. They're ProRes 422 with no alpha,
@@ -147,7 +148,7 @@ def main():
            {"id": "prop.set", "params": {"layer": "FilmMatch", "path": "effects/#1/mtfFormat", "value": 1}},
            {"id": "layer.arrange", "params": {"layers": ["FilmMatch"], "above": "P07 fight", "to": "forward"}},
            ]
-    scenes = sorted((l for l in info['layers'] if re.match(r'P0\d ', l['name'])), key=lambda l: l['in'])
+    scenes = sorted((l for l in info['layers'] if re.match(r'P\d\d ', l['name'])), key=lambda l: l['in'])
     cuts_main = [round(l['in'], 4) for l in scenes[1:]]
     for i, cut in enumerate(cuts_main, 1):
         clip, peak = TR_CLIPS[(i - 1) % len(TR_CLIPS)]

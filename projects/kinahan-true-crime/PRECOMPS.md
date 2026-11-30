@@ -506,3 +506,19 @@ him (the two sons every source names; a fourth person can be added to `PEOPLE`).
 - **Camera:** canted **15 degrees**, pushing in on the tree's centre (2500 -> 1600, ease-out, roll -4 -> 0), DOF.
 - P05's halation low, LCD and look (-0.15); the main comp's FilmMatch, halation and OLED; `film_fx.py` adds the 16mm
   transition on the P07 -> P08 cut.
+
+## P09 "daniel" and P10 "christy jr" (matt, 2026-11-30)
+`p09_p10_sons.py`, B-roll on each son to cut between after the family tree: P09 49.47-55.77 s, P10 55.77-62.07 s
+(6.3 s each, whole-frame shot lengths so they butt up).
+- **Articles** (real screenshots, `tools/shot_articles.py`: headless Chrome at 1080x1500 @2x, cookie banners hidden with
+  CSS, nothing accepted; `clippings/articles/`): Olive Press 2010 "'Godfather' arrested in huge Spain raid" (both sons
+  arrested at his home), Olive Press 2026 "From Marbella mansions to a Dublin cell", InSpain News "Daniel Kinahan arrest
+  puts Spain crime links back in focus", Irish Times "Cartel leader Daniel Kinahan arrested in Dubai", The National on
+  the Dubai arrest, Bellingcat "Welcome to Dubai: Kinahan Cartel's Visas Revealed" (Christopher Jr's new visa), Irish
+  Times "The Kinahans in Dubai: is their empire beginning to crumble?" and "In pursuit of the Kinahans: to Dubai's Palm
+  Jumeirah". (The Spanish Eye and ICIJ block headless Chrome, so they aren't used.)
+- **Recipe (P04's):** the articles as a 3D wall on white paper at different depths; a canted push from far away rolling
+  on Z onto the main headline (1.2 s, exponential ease-out); then 9 depth-of-field close-ups, 17 frames each, on the
+  headline words, the lines naming them and their faces in the article photos, each with its own canted angle, drift and
+  rack focus. P01's look flashing on each cut; `film_fx.py` adds the burns (now on P09 / P10 too) and the 16mm
+  transitions on every scene cut (its scene match is now `P\d\d`, so P10 counts).
