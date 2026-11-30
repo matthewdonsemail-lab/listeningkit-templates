@@ -74,14 +74,18 @@ def main():
            {"id": "layer.newSolid", "params": {"name": "grid", "color": "#2a2a2c", "width": 1080, "height": 1920}},
            {"id": "effect.apply", "params": {"effect": "Grid", "layers": ["grid"]}},
            {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/sizeFrom", "value": 2}},
-           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/width", "value": 60}},
-           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/height", "value": 60}},
-           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/border", "value": 1.5}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/width", "value": 220}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/height", "value": 220}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/border", "value": 2.5}},
            {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/color", "value": [0.62, 0.62, 0.64, 1]}},
            {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/opacity", "value": 70}},
            {"id": "layer.setSwitch", "params": {"layers": ["grid"], "switch": "threeD", "value": True}},
            {"id": "prop.set", "params": {"layer": "grid", "path": "transform/position", "value": [540, 960, GRID_Z]}},
            {"id": "prop.set", "params": {"layer": "grid", "path": "transform/scale", "value": [230, 230, 100]}},
+           # matt: the grid itself fades out at the top and at the bottom (not a gradient over him): a band mask with a
+           # vertical-only feather (layer px; the layer is at 230%, so the camera sees about y 350-1570 of it). Squares big (220 px cells) so only a few show.
+           {"id": "layer.addMask", "params": {"layer": "grid", "shape": "rect", "rect": [0, 880, 1080, 400]}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "masks/mask/feather", "value": [0, 520]}},
            {"id": "layer.addItem", "params": {"item": "bust_christy.png", "index": 1}},
            {"id": "layer.rename", "params": {"layer": "bust_christy.png", "name": "bust"}},
            {"id": "layer.setSwitch", "params": {"layers": ["bust"], "switch": "threeD", "value": True}},
@@ -96,14 +100,7 @@ def main():
            {"id": "effect.apply", "params": {"effect": "Linear Wipe", "layers": ["bust"]}},
            {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/completion", "value": 22}},
            {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/angle", "value": 0}},
-           {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/feather", "value": 500}},
-           # matt: a gradient faded at the top and full at the bottom: a dark grey solid in front (2D), its top wiped
-           # away with a wide feather, so the grid and his chest sink into the grey at the bottom of frame
-           {"id": "layer.newSolid", "params": {"name": "gradient", "color": "#2a2a2c", "width": 1080, "height": 1920}},
-           {"id": "effect.apply", "params": {"effect": "Linear Wipe", "layers": ["gradient"]}},
-           {"id": "prop.set", "params": {"layer": "gradient", "path": "effects/#1/completion", "value": 68}},
-           {"id": "prop.set", "params": {"layer": "gradient", "path": "effects/#1/angle", "value": 180}},
-           {"id": "prop.set", "params": {"layer": "gradient", "path": "effects/#1/feather", "value": 900}}]
+           {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/feather", "value": 500}}]
     e = (f"// Push from {D0} to {D1} onto his face at a 15 degree angle, ease-out over the whole shot, cant easing out.\n"
          f"var u=Math.max(0,Math.min(1,time/{DUR})),p=1-Math.pow(1-u,2.2),d={D0}+({D1 - D0})*p;")
     sy, cy = math.sin(math.radians(ANGLE)), math.cos(math.radians(ANGLE))

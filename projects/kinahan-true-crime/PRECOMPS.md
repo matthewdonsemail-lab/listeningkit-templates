@@ -387,3 +387,7 @@ How each effect works is written up in `EFFECTS.md`.
   - **15° push:** the camera sits at 15° yaw (`ANGLE`), pushing 1900 → 1150.
   - **`grid`:** a Grid effect (60 px cells, light grey lines at 70%) on a 3D solid at z 300, between the bust (z 0) and the background (z 400). It's farther from the camera, so it scales slower than him as the camera pushes: parallax. At z 700 it was hidden behind the background.
   - **Shifting depth of field:** focus starts on the grid (`d + GRID_Z`) and racks onto his face over the first 60% of the push (smoothstep), at aperture 60.
+- **P05 round 3 (matt: squares too small; fade the grid itself at the top and bottom; the gradient over him was wrong):**
+  - **Front gradient:** removed. He's clean in front of the grid.
+  - **Grid cells:** 220 px with 2.5 px lines (were 60 / 1.5), so only a few big squares show.
+  - **Grid fade:** a band mask (layer px y 880-1280, vertical-only feather 520) fades the grid at the top and bottom of frame, centred on his head. The layer is at 230%, so the camera only sees about y 350-1570 of it, and the first, wider band never faded within view.
