@@ -434,3 +434,7 @@ How each effect works is written up in `EFFECTS.md`.
 - **P07 depth of field (matt: "it needs that depth of field, not just a canted angled camera"):**
   - **Cause:** on a flat footage plane, mild angles and aperture 50 left everything in focus.
   - **Fix:** the cameras now yaw 21-25° (safe sideways, since the footage is 3072 px wide at 1.6×) with pitch ≤ 3°, and the aperture is 260. Each shot is sharp on the action and falls into blur across the frame.
+- **FilmMatch on the fight footage (matt):** the FilmMatch plug-in (`org.listeningkit.filmmatch`, rebuilt as `filmmatch.wasm` in the "FilmMatch plugin integration" session, in Effects & Presets → Film Emulation) is applied to every fight layer `f01`-`f08`.
+  - **Settings:** Rec.709 in, Kodak Portra 400 negative, Kodak Vision3 2383 print, its own halation, and grain and MTF set to 16 mm to sit with the 16 mm burns.
+  - **Result:** deeper blacks, a richer blue canvas, warmer skin and film grain.
+  - **Caveat:** its stock looks are the rebuild's approximations. The original plug-in's LUTs are encrypted and weren't cracked.
