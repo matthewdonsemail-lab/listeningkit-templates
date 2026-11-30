@@ -1,0 +1,94 @@
+{
+ "clippings": [
+  {
+   "name": "rte_2026-10-12",
+   "raw": "raw/rte_2026-10-12.png",
+   "crop": [
+    0.12,
+    0.772,
+    0.87,
+    0.94
+   ],
+   "edge": "torn",
+   "tilt": -1.2,
+   "url": "https://www.rte.ie/news/courts/2026/1012/1595011-daniel-kinahan-court/",
+   "outlet": "RTÉ News",
+   "date": "12 Oct 2026"
+  },
+  {
+   "name": "rte_van_2026-10-12",
+   "raw": "raw/rte_2026-10-12.png",
+   "crop": [
+    0.015,
+    0.095,
+    0.995,
+    0.66
+   ],
+   "edge": "cut",
+   "tilt": 1.0,
+   "url": "https://www.rte.ie/news/courts/2026/1012/1595011-daniel-kinahan-court/",
+   "outlet": "RTÉ News (photo: the van carrying Daniel Kinahan arrives at court)",
+   "date": "12 Oct 2026"
+  },
+  {
+   "name": "guardian_2026-08-10",
+   "raw": "raw/guardian_2026-08-10.png",
+   "crop": [
+    0.0,
+    0.09,
+    0.98,
+    0.93
+   ],
+   "edge": "torn",
+   "tilt": 1.4,
+   "url": "https://www.theguardian.com/world/2026/aug/10/daniel-kinahan-lifestyle-shift-dubai-luxury-irish-prison-cell",
+   "outlet": "The Guardian",
+   "date": "10 Aug 2026"
+  },
+  {
+   "name": "irishtimes_2026-08-10",
+   "raw": "raw/irishtimes_2026-08-10.png",
+   "crop": [
+    0.0,
+    0.1,
+    0.99,
+    0.8
+   ],
+   "edge": "cut",
+   "tilt": -1.6,
+   "url": "https://www.irishtimes.com/crime-law/2026/08/10/daniel-kinahan-to-be-segregated-in-portlaoise-prison/",
+   "outlet": "The Irish Times",
+   "date": "10 Aug 2026"
+  },
+  {
+   "name": "daniel_ofac",
+   "raw": "../stills/daniel_ofac.jpg",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "edge": "cut",
+   "tilt": -1.5,
+   "url": "https://commons.wikimedia.org/wiki/File:Daniel-Joseph-Kinahan.jpg",
+   "outlet": "US Treasury (OFAC)",
+   "date": "2022"
+  },
+  {
+   "name": "kocg_chart",
+   "raw": "../stills/kocg_chart.jpg",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "edge": "torn",
+   "tilt": 1.0,
+   "url": "https://commons.wikimedia.org/wiki/File:KINAHAN_ORGANIZED_CRIME_GROUP_(KOCG).pdf",
+   "outlet": "US Treasury (OFAC)",
+   "date": "2022"
+  }
+ ]
+}

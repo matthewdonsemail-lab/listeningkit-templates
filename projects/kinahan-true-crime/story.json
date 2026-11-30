@@ -1,0 +1,297 @@
+{
+ "name": "kinahan-true-crime",
+ "about": "50 s 9:16 true-crime short on Daniel Kinahan in the Netflix-trailer style. Narration in matt's cloned voice (log clone speak), every line sourced (see README). Story researched from the Crime World podcast 'Kinahan Inc: the rise of an international crime cartel from Dublin to Dubai' (youtube.com/watch?v=6d9gwL1NjdY); pictures are stills (Wikimedia Commons) and newspaper clippings, no podcast footage or audio; newspaper clippings cropped from the cited articles.",
+ "out": "projects/kinahan-true-crime/kinahan-true-crime.ecproj",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 50.0,
+ "voice": {
+  "cmd": [
+   "bun",
+   "bin/log.ts",
+   "clone",
+   "speak",
+   "--format",
+   "wav",
+   "--json",
+   "--text"
+  ],
+  "cwd": "C:/Users/0/.buzz/REPOS/log-cli",
+  "gainDb": 0
+ },
+ "music": {
+  "path": "images/megalo.mp3",
+  "in": 0.0,
+  "gainDb": -14,
+  "duckDb": -12,
+  "duckAttack": 0.15,
+  "duckRelease": 0.35
+ },
+ "intro": 1.6,
+ "gap": 0.35,
+ "options": {
+  "crt": true,
+  "posterizeFps": 10,
+  "clippings": true
+ },
+ "style": {
+  "filmFrom": 0.0,
+  "textStyle": "Medium",
+  "baseSize": 92,
+  "textColor": "#F5F1E4",
+  "bloom": {
+   "dur": 0.233,
+   "glowRadius": 70,
+   "glowPeak": 5.0,
+   "blurPeak": 6
+  },
+  "flashColor": "#E5DAB8",
+  "flashColorBW": "#F2EEDF",
+  "filmBlend": 22,
+  "cardFilm": {
+   "centre": "#1C1F21",
+   "edge": "#08090A",
+   "smoke": 0.05
+  },
+  "cardBW": {
+   "centre": "#232323",
+   "edge": "#030303",
+   "smoke": 0.3
+  },
+  "grain": {
+   "bw": 6,
+   "film": 5
+  },
+  "cardSolid": true
+ },
+ "open": {
+  "text": "Kinahan",
+  "type": "typewriter",
+  "dur": 0.5,
+  "t": 0.2,
+  "size": 150,
+  "style": "Bold"
+ },
+ "items": [
+  {
+   "kind": "line",
+   "text": "In the nineties, Christy Kinahan went to Amsterdam, just as the ecstasy boom hit.",
+   "source": "Crime World podcast, youtube.com/watch?v=6d9gwL1NjdY at 08:30-09:30 (Nicola Tallant: he goes to Amsterdam after his release from prison in '92-'93, as ecstasy is about to boom)",
+   "cards": [
+    [
+     "Amsterdam"
+    ],
+    [
+     "ecstasy",
+     "boom"
+    ]
+   ],
+   "shots": [
+    {
+     "still": "amsterdam.jpg"
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "From there, the road ran through Spain, and on to Dubai.",
+   "source": "Crime World podcast at 03:30-04:00 and 18:00-19:00 (Amsterdam, then Spain, then Dubai)",
+   "cards": [
+    [
+     "Spain"
+    ],
+    [
+     "Dubai"
+    ]
+   ],
+   "shots": [
+    {
+     "still": "marbella.jpg"
+    },
+    {
+     "still": "dubai.jpg"
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "His son Daniel is alleged to be a leader of the Kinahan organised crime group.",
+   "source": "TheJournal.ie, 12 Oct 2026 ('alleged to be a leader of the Kinahan organised crime group'); The Guardian, 10 Aug 2026 ('the alleged leader of the Kinahan organised crime group')",
+   "cards": [
+    [
+     "Daniel"
+    ],
+    [
+     "alleged",
+     "leader"
+    ]
+   ],
+   "shots": [
+    {
+     "clipping": "daniel_ofac",
+     "move": "push"
+    },
+    {
+     "clipping": "guardian_2026-08-10",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "In April, he was arrested in Dubai.",
+   "source": "BBC News, 12 Oct 2026 ('arrested in the United Arab Emirates (UAE) in April'); Irish Times, 10 Aug 2026 ('since his arrest there [Dubai] in mid-April')",
+   "cards": [
+    [
+     "arrested"
+    ],
+    [
+     "April"
+    ]
+   ],
+   "shots": [
+    {
+     "card": "film"
+    },
+    {
+     "still": "dubai.jpg",
+     "push": [
+      1.08,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "In August, he was extradited, and flown back to Ireland on the government jet.",
+   "source": "BBC News, 12 Oct 2026 ('extradited on 9 August when he was flown back to Ireland on board the Irish government's jet')",
+   "cards": [
+    [
+     "extradited"
+    ],
+    [
+     "Ireland"
+    ]
+   ],
+   "shots": [
+    {
+     "still": "jet.jpg"
+    },
+    {
+     "card": "film"
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "He is charged with directing the activities of a criminal organisation, between 2015 and 2017.",
+   "source": "RTÉ News, 12 Oct 2026 ('charged with directing the activities of a criminal organisation between 18 October 2015 and 6 April 2017')",
+   "cards": [
+    [
+     "charged"
+    ],
+    [
+     "criminal",
+     "organisation"
+    ]
+   ],
+   "shots": [
+    {
+     "clipping": "rte_2026-10-12",
+     "move": "push"
+    },
+    {
+     "clipping": "rte_van_2026-10-12",
+     "move": "slide"
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "He is reported to be held in isolation, in Portlaoise, a maximum-security prison.",
+   "source": "Irish Independent, 19 Nov 2026 ('currently being held in isolation in Portlaoise Prison'); RTÉ News, 12 Oct 2026 ('detained at the maximum security Portlaoise prison')",
+   "cards": [
+    [
+     "isolation"
+    ],
+    [
+     "Portlaoise"
+    ]
+   ],
+   "shots": [
+    {
+     "still": "portlaoise.jpg"
+    },
+    {
+     "clipping": "irishtimes_2026-08-10",
+     "move": "slide"
+    }
+   ],
+   "anchors": {
+    "Portlaoise": "Port"
+   }
+  },
+  {
+   "kind": "line",
+   "text": "His solicitor says he will vehemently defend the case.",
+   "source": "RTÉ News, 12 Oct 2026 (solicitor Darragh Mackin: Mr Kinahan will 'vehemently defend' the case)",
+   "cards": [
+    [
+     "vehemently",
+     "defend"
+    ]
+   ],
+   "shots": [
+    {
+     "clipping": "kocg_chart",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "text": "He is due back before the Special Criminal Court on December the twenty-first.",
+   "source": "RTÉ News, 12 Oct 2026 (Judge Caroline Biggs remanded him in custody until 21 December)",
+   "cards": [
+    [
+     "Special",
+     "Criminal",
+     "Court"
+    ],
+    [
+     "21 December"
+    ]
+   ],
+   "anchors": {
+    "21 December": "December"
+   },
+   "shots": [
+    {
+     "still": "ccj.jpg"
+    },
+    {
+     "card": "film"
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "text": "Sources: Crime World / RTÉ / BBC / The Irish Times / The Guardian / Irish Independent",
+  "size": 26,
+  "hold": 2.2
+ },
+ "bridge": 9877,
+ "comp": "Kinahan 9x16",
+ "stillsCredits": {
+  "amsterdam.jpg": "Prinsengracht canal at night in Amsterdam, Wikimedia Commons",
+  "marbella.jpg": "Marbella Costa Del Sol Beach, Wikimedia Commons (Flickr 12163538226)",
+  "dubai.jpg": "Dubai skyscrapers at night 2011, Wikimedia Commons",
+  "jet.jpg": "Learjet 45 of the Irish Air Corps in flight, Wikimedia Commons",
+  "portlaoise.jpg": "Portlaoise Prison entrance, 2025-07-06, Wikimedia Commons",
+  "ccj.jpg": "Criminal Courts of Justice, Dublin 2019, Wikimedia Commons",
+  "daniel_ofac.jpg": "Daniel Joseph Kinahan, US Treasury OFAC (public domain), Wikimedia Commons",
+  "kocg_chart.jpg": "Kinahan Organized Crime Group (KOCG), US Treasury OFAC chart (public domain), Wikimedia Commons"
+ }
+}

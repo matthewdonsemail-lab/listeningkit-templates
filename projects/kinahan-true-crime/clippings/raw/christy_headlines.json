@@ -1,0 +1,86 @@
+{
+ "irishtimes_0924": {
+  "h1": "Christy Kinahan snr may have to settle for living in Iran, says Minister for Justice",
+  "x": 53.25,
+  "y": 179,
+  "w": 331.890625,
+  "h": 57,
+  "lines": 1,
+  "fs": "40px",
+  "ph": 1920,
+  "file": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/irishtimes_0924.png",
+  "y0": 0,
+  "url": "https://www.irishtimes.com/crime-law/2026/09/24/kinahan-cartel-running-out-of-places-to-go-minister-for-justice-says/",
+  "px": [
+   106.5,
+   358,
+   663.78125,
+   114
+  ]
+ },
+ "irishtimes_1003": {
+  "h1": "Garda\u00ed trying to track whereabouts of Christy Kinahan snr",
+  "x": 826.4375,
+  "y": 179,
+  "w": -599.859375,
+  "h": 57,
+  "lines": 2,
+  "fs": "40px",
+  "ph": 1920,
+  "file": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/irishtimes_1003.png",
+  "y0": 0,
+  "url": "https://www.irishtimes.com/crime-law/2026/10/03/gardai-trying-to-track-whereabouts-of-christy-kinahan-snr-days-after-expiry-of-uae-visa/",
+  "px": [
+   1652.875,
+   358,
+   -1199.71875,
+   114
+  ]
+ },
+ "dublinlive_running": {
+  "h1": "403 ERROR",
+  "miss": 1
+ },
+ "irishmirror_running": {
+  "h1": "403 ERROR",
+  "miss": 1
+ },
+ "bellingcat_visa": {
+  "h1": "Christy Kinahan's UAE Residence Visa Cancelled",
+  "x": 310,
+  "y": 36,
+  "w": 304.921875,
+  "h": 40,
+  "lines": 1,
+  "fs": "40px",
+  "ph": 4635,
+  "file": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/bellingcat_visa.png",
+  "y0": 0,
+  "url": "https://www.bellingcat.com/news/2026/09/19/christy-kinahans-uae-residence-visa-cancelled/",
+  "px": [
+   620,
+   72,
+   609.84375,
+   80
+  ]
+ },
+ "irishtimes_0922": {
+  "h1": "Christy Kinahan senior faces no cartel-related criminal charges",
+  "x": 53.25,
+  "y": 179,
+  "w": 331.890625,
+  "h": 57,
+  "lines": 1,
+  "fs": "40px",
+  "ph": 1920,
+  "file": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/irishtimes_0922.png",
+  "y0": 0,
+  "url": "https://www.irishtimes.com/crime-law/2026/09/22/christy-kinahan-snr-facing-no-cartel-related-criminal-charges/",
+  "px": [
+   106.5,
+   358,
+   663.78125,
+   114
+  ]
+ }
+}
