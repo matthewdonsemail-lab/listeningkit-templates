@@ -490,3 +490,19 @@ How each effect works is written up in `EFFECTS.md`.
   `run` that loads them (`effect.plugins.load`) and renders through the render queue. The app loads them itself.
 - The white MTK logo is kept sharp: it moved out of "P07 MTK" into P07, above `prism meld` (still under the halation and
   LCD), so the warp and RGB split don't touch it.
+
+## P08 "family tree" (matt, 2026-11-30)
+`p08_tree.py`, 5 s after P07 (44.47-49.47 s). Christy Kinahan Sr at the top, his sons Daniel and Christopher Jr under
+him (the two sons every source names; a fourth person can be added to `PEOPLE`).
+- **Cards:** a precomp per person (`P08 card christy / daniel / christy_jr`, 440x520): grey -> darker grey gradient,
+  P05's grid fading at its top and bottom, the bust in black and white (Black & White + Levels) fading out at the chest.
+  Busts: P05's `bust_christy.png`; `bust_daniel.png` and `bust_christy_jr.png` from `tools/cutout_sons.py` (rembg
+  isnet-general-use, run with `uv run --with "rembg[cpu]"`), from the MTK hoodie press photo and the US State
+  Department reward page photo (`clippings/sons/`).
+- **Tree:** the cards 3D in P08, each with a **square** 6 px white border (a white solid behind it), joined by 6 px white
+  lines (dad down to a bar at y 960, the bar down to each son). Behind: the same gradient and grid, further back.
+- **Open:** the white MTK logo carries over from P07 and fades out (0-0.5 s); the tree comes in with **Block Dissolve**
+  (fine soft blocks, not an opacity fade): dad 0.45 s, lines 0.85 s, sons 1.15 / 1.27 s.
+- **Camera:** canted **15 degrees**, pushing in on the tree's centre (2500 -> 1600, ease-out, roll -4 -> 0), DOF.
+- P05's halation low, LCD and look (-0.15); the main comp's FilmMatch, halation and OLED; `film_fx.py` adds the 16mm
+  transition on the P07 -> P08 cut.
