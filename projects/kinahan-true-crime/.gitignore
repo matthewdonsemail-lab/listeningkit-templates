@@ -12,3 +12,4 @@ clippings/**/*.jpeg
 _build_steps.json
 clippings/christy_raw/
 clippings/**/*.img
+source/
