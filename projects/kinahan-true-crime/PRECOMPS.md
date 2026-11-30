@@ -396,3 +396,20 @@ How each effect works is written up in `EFFECTS.md`.
   - **`halation low`:** an adjustment layer with a warm Glow (Screen, A & B orange to red-orange; threshold 22, radius 140, intensity 2.2), masked to the lower half (layer px y 1150-2050, vertical feather 600). It bleeds up through his shirt, and his face stays neutral.
   - **Darker:** the background ramp is 0.17 → 0.06 (was 0.24 → 0.11), and the `look` exposure is -0.3.
   - **LCD on P05:** `lcd` (the full-frame subpixel mask, Multiply 100%) plus `lcd drive` (Glow: threshold 60, radius 5, intensity 0.6) in P05 itself, on top of the main comp's grid, so the display look reads on the dark frame.
+
+## P06 `P06 corroboration` (main comp 30.43 to 36.68 s)
+
+**Directive (matt):** get the other people who corroborate the story, and make canted-angle shots of them, the same kind of shot as P04.
+- **Source:** Bellingcat's own evidence images from "Cartel King Kinahan's Google Reviews Expose Travel Partners" (6 Apr 2024), saved in `clippings/bellingcat/`:
+  - `thetford_compare`: Kinahan Sr's Thetford Estate review photo next to a YouTube video of the same house (the geolocation).
+  - `lilac_zoom`: the man in the lilac shirt in his photo, whom Bellingcat identify as Quentin Richard Reynolds.
+  - `reynolds_sidebyside`: Bellingcat's facial comparison of public photos of Reynolds.
+  - `mtk_lawsuit`: the US court document line "Quentin Richard Reynolds, MTK Global's Head of Global Operations".
+  - **Left out:** the FaceCheck results screenshot, because it shows search results for other, unrelated people.
+- **Build:** `p06_people.py` (made from `p04_reviews.py`).
+  - **The wall:** the four images as a 3D wall on white.
+  - **The push:** a canted push from 3200 in to 1250, rolling -16° → -6° over 2 s.
+  - **Close-ups:** seven angled depth-of-field close-ups with rack focus and varied drift: his Thetford photo, the YouTube house, the lilac-shirt man, the three comparison faces, then the court-document line (tightened to 560 source px so the name reads).
+- **Film pass:** `film_fx.py` includes P06 (7 burns, 65 in all).
+- **Length:** the main comp is now 36.68 s.
+- **Wording:** the identification is Bellingcat's ("appears to"). On screen, keep it attributed to them.
