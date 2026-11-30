@@ -438,3 +438,9 @@ How each effect works is written up in `EFFECTS.md`.
   - **Settings:** Rec.709 in, Kodak Portra 400 negative, Kodak Vision3 2383 print, its own halation, and grain and MTF set to 16 mm to sit with the 16 mm burns.
   - **Result:** deeper blacks, a richer blue canvas, warmer skin and film grain.
   - **Caveat:** its stock looks are the rebuild's approximations. The original plug-in's LUTs are encrypted and weren't cracked.
+
+### FilmMatch over the whole film (matt, 2026-11-30)
+- The Ezra Cohen grain layer ("film grain", Hard Light 70%) is gone from the main comp. In its place `tools/film_fx.py`
+  puts one **FilmMatch** adjustment layer over every precomp (Portra 400 -> 2383, 16 mm grain and MTF), under the
+  halation and OLED layers, so P01-P07 all get the same film look and FilmMatch's grain is the only grain.
+- P07 no longer has FilmMatch on each fight clip (it would have doubled up).

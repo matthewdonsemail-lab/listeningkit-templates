@@ -10,8 +10,9 @@ disk): the four white burns from 04_Burns and 16mmGrain_Fine_Color_HardLight (fi
   expression; P01's face cut too), one of the white-burn windows below, chosen at random (seeded, so a rerun gives the
   same picks), in Soft Light, time-remapped so the whole burn plays inside its shot: as long as the shot, at most 0.33 s
   (2-3 frames on the quick cuts).
-- Grain: the `look` layers' Noise effect is removed in all three; the film grain clip goes on top of the main comp in
-  Hard Light (as its file name says), looping, at GRAIN_OPACITY.
+- Grain: the `look` layers' Noise effect is removed; FilmMatch (Portra 400 -> 2383, 16 mm grain and MTF) goes over the
+  whole film as one adjustment layer in the main comp, under the halation and OLED layers. It replaced the Ezra Cohen
+  grain clip (matt, 2026-11-30); GRAIN below is no longer placed.
 Run it last: p01_cameras.py / p02_google.py / p03_cards.py rebuild cuts and layers (p03_cards.py wipes P03).
 """
 import json, os, random, re, subprocess, sys, tempfile
@@ -73,7 +74,7 @@ def look_info(comp):
 
 
 def main():
-    ensure_items(sorted({b[0] for b in BURNS}) + [GRAIN])
+    ensure_items(sorted({b[0] for b in BURNS}))
     rng = random.Random(16)
     total = 0
     for comp in COMPS:
@@ -128,20 +129,21 @@ def main():
         run(st)
         total += len(cuts)
         print(f"{comp}: {len(cuts)} burns, Noise removed" if "Noise" in names else f"{comp}: {len(cuts)} burns")
-    # film grain over the whole film, in the main comp
+    # matt: FilmMatch over the whole film in place of the grain clip: one adjustment layer in the main comp over every
+    # scene (under the halation and the OLED screen, which show the film), so every precomp gets the same film look and
+    # FilmMatch's own 16 mm grain replaces the Ezra Cohen grain layer
     info = json.loads(cli('exec', 'comp.info', json.dumps({"comp": MAIN})).stdout)
     st = [{"id": "comp.open", "params": {"comp": MAIN}}]
-    old = [l['id'] for l in info['layers'] if l['name'] == 'film grain' or l['name'].startswith('transition_')]
+    old = [l['id'] for l in info['layers'] if l['name'] in ('film grain', 'FilmMatch') or l['name'].startswith('transition_')]
     if old:
         st.append({"id": "edit.clear", "params": {"layers": old}})
-    st += [{"id": "layer.addItem", "params": {"item": GRAIN + ".mp4", "index": 1, "time": 0, "in": 0,
-                                               "out": round(info['duration'], 4)}},
-           {"id": "layer.rename", "params": {"layer": GRAIN + ".mp4", "name": "film grain"}},
-           {"id": "layer.setBlendMode", "params": {"layers": ["film grain"], "mode": "Hard Light"}},
-           {"id": "prop.set", "params": {"layer": "film grain", "path": "transform/opacity", "value": GRAIN_OPACITY}},
-           {"id": "layer.enableTimeRemap", "params": {"layers": ["film grain"], "value": True}},
-           {"id": "prop.setExpression", "params": {"layer": "film grain", "path": "timeRemap", "expression":
-               f"// Ezra Cohen 16mm fine colour grain, looping its {GRAIN_DUR} s.\ntime % {GRAIN_DUR - 0.05}"}},
+    st += [{"id": "layer.newAdjustment", "params": {"name": "FilmMatch"}},
+           {"id": "layer.timing", "params": {"layers": ["FilmMatch"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["FilmMatch"], "out": round(info['duration'], 4)}},
+           {"id": "effect.apply", "params": {"effect": "FilmMatch", "layers": ["FilmMatch"]}},
+           {"id": "prop.set", "params": {"layer": "FilmMatch", "path": "effects/#1/grainFormat", "value": 1}},
+           {"id": "prop.set", "params": {"layer": "FilmMatch", "path": "effects/#1/mtfFormat", "value": 1}},
+           {"id": "layer.arrange", "params": {"layers": ["FilmMatch"], "above": "P07 fight", "to": "forward"}},
            ]
     for i, (cut, clip, peak) in enumerate(TRANSITIONS, 1):
         n = f"transition_{i}"
@@ -157,7 +159,7 @@ def main():
                {"id": "layer.arrange", "params": {"layers": [n], "above": "P03 card cuts", "to": "forward"}}]
     st.append({"id": "file.save", "params": {}})
     run(st)
-    print(f"{total} burns in all; film grain on the main comp ({GRAIN_OPACITY}%, Hard Light)")
+    print(f"{total} burns in all; FilmMatch over the whole main comp")
 
 
 if __name__ == '__main__':

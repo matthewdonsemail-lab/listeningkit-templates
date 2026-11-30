@@ -93,12 +93,7 @@ def main():
                {"id": "layer.rename", "params": {"layer": f"{clip}.mp4", "name": fl}},
                {"id": "layer.setSwitch", "params": {"layers": [fl], "switch": "threeD", "value": True}},
                {"id": "prop.set", "params": {"layer": fl, "path": "transform/scale", "value": [FS * 100] * 3}},
-               # matt: the FilmMatch plug-in (org.listeningkit.filmmatch, rebuilt as .wasm in the "FilmMatch plugin
-               # integration" session) on the footage itself: Rec.709 in, Portra 400 negative, 2383 print, 16 mm grain
-               # and MTF to sit with the 16 mm burns, its own halation
-               {"id": "effect.apply", "params": {"effect": "FilmMatch", "layers": [fl]}},
-               {"id": "prop.set", "params": {"layer": fl, "path": "effects/#1/grainFormat", "value": 1}},
-               {"id": "prop.set", "params": {"layer": fl, "path": "effects/#1/mtfFormat", "value": 1}},
+               # FilmMatch is on the whole film now (film_fx.py, main comp), not on the footage here
                {"id": "layer.timing", "params": {"layers": [fl], "start": round(a - t0, 4)}},
                {"id": "layer.timing", "params": {"layers": [fl], "in": a}},
                {"id": "layer.timing", "params": {"layers": [fl], "out": b}},
