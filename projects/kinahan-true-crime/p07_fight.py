@@ -37,6 +37,7 @@ SHOTS = [("200.00-208.00", 0.2, 0.9, (720, 600), 500),      # Fury flat on the c
 # wide at 1.6x against a ~770 px wide view; pitch stays small (that's where the 16:9 footage runs out).
 A = [(-24, 3, -6), (23, -3, 5), (-22, -2, -3), (24, 2, 7), (-25, -2, -5), (22, 3, 4), (-23, -3, -7), (21, 3, 6)]
 APERTURE = 260
+LOGO_W = 760   # MTK logo width on the 1080 frame
 DIRS = [(1, 0), (-0.71, -0.71), (0, 1), (-1, 0), (0.71, -0.71), (-0.71, 0.71), (0.71, 0.71), (0, -1)]
 DUR = round(sum(s[2] for s in SHOTS), 4)
 
@@ -116,6 +117,17 @@ def main():
             cuts.append(a)
         t += sl
     cl = ",".join(f"{c:.4f}" for c in cuts)
+    # matt: the MTK Global logo over the fight, centred, above the footage (2D, so it holds still while the cameras move)
+    # and under the halation and LCD so it sits in the same screen look. media/mtk_global.png from tools/mtk_logo.py.
+    if cli('exec', 'project.usage', json.dumps({"items": ["mtk_global.png"]})).returncode:
+        cli('exec', 'file.import', json.dumps({"paths": [f"{HERE}/media/mtk_global.png"]}))
+    st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},
+           {"id": "layer.rename", "params": {"layer": "mtk_global.png", "name": "MTK logo"}},
+           {"id": "layer.arrange", "params": {"layers": ["MTK logo"], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": ["MTK logo"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["MTK logo"], "out": DUR}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/position", "value": [540, 960]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/scale", "value": [LOGO_W / 1329 * 100] * 2}}]
     st += [  # halation bleeding from the lower half (as P05)
            {"id": "layer.newAdjustment", "params": {"name": "halation low"}},
            {"id": "layer.arrange", "params": {"layers": ["halation low"], "to": "front"}},

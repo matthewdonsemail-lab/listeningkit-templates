@@ -33,7 +33,9 @@ MAX_L, MIN_L = 0.33, 2 / 30
 # built for Color Dodge (black drops out), so they go on in Color Dodge, placed so their whitest frames land on the cut.
 # (main-comp cut time, clip, seconds into the clip of its white peak)
 TR_HALF, TR_OPACITY = 0.25, 55
-TRANSITIONS = [(9.2333, "16mmTransition1_ColorDodge", 10.5 / FPS_SRC), (14.7, "16mmTransition2_ColorDodge", 9 / FPS_SRC)]
+# matt: a transition on every precomp cut now (P01-P07, 6 cuts), alternating the two clips; the cut times are read from
+# the main comp's precomp layers
+TR_CLIPS = [("16mmTransition1_ColorDodge", 10.5 / FPS_SRC), ("16mmTransition2_ColorDodge", 9 / FPS_SRC)]
 EXP_PEAK = 1.4      # matt: an exposure ramp under every burn (it wasn't doing enough): stops at the peak
 TINT_OPACITY = 30   # matt: stronger on white: a Multiply copy of the burn tints white, which Soft Light can't
 
@@ -145,7 +147,10 @@ def main():
            {"id": "prop.set", "params": {"layer": "FilmMatch", "path": "effects/#1/mtfFormat", "value": 1}},
            {"id": "layer.arrange", "params": {"layers": ["FilmMatch"], "above": "P07 fight", "to": "forward"}},
            ]
-    for i, (cut, clip, peak) in enumerate(TRANSITIONS, 1):
+    scenes = sorted((l for l in info['layers'] if re.match(r'P0\d ', l['name'])), key=lambda l: l['in'])
+    cuts_main = [round(l['in'], 4) for l in scenes[1:]]
+    for i, cut in enumerate(cuts_main, 1):
+        clip, peak = TR_CLIPS[(i - 1) % len(TR_CLIPS)]
         n = f"transition_{i}"
         a = round(cut - peak, 4)
         # trimmed to its peak, TR_HALF either side of the cut, at TR_OPACITY: the whole clip in Color Dodge whited out
@@ -156,10 +161,10 @@ def main():
                {"id": "layer.timing", "params": {"layers": [n], "out": round(cut + TR_HALF, 4)}},
                {"id": "layer.setBlendMode", "params": {"layers": [n], "mode": "Color Dodge"}},
                {"id": "prop.set", "params": {"layer": n, "path": "transform/opacity", "value": TR_OPACITY}},
-               {"id": "layer.arrange", "params": {"layers": [n], "above": "P03 card cuts", "to": "forward"}}]
+               {"id": "layer.arrange", "params": {"layers": [n], "above": "P07 fight", "to": "forward"}}]
     st.append({"id": "file.save", "params": {}})
     run(st)
-    print(f"{total} burns in all; FilmMatch over the whole main comp")
+    print(f"{total} burns in all; FilmMatch over the whole main comp; transitions at {cuts_main}")
 
 
 if __name__ == '__main__':

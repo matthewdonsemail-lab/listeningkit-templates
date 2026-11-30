@@ -444,3 +444,11 @@ How each effect works is written up in `EFFECTS.md`.
   puts one **FilmMatch** adjustment layer over every precomp (Portra 400 -> 2383, 16 mm grain and MTF), under the
   halation and OLED layers, so P01-P07 all get the same film look and FilmMatch's grain is the only grain.
 - P07 no longer has FilmMatch on each fight clip (it would have doubled up).
+
+### Transitions on every cut, MTK logo on the fight (matt, 2026-11-30)
+- `tools/film_fx.py` now puts a 16mm Color Dodge transition on **every** precomp cut (6: 9.23, 14.7, 20.73, 26.43,
+  30.43, 36.67 s), alternating Transition1 / Transition2. The cut times are read from the main comp, so they follow any
+  retiming.
+- P07: the **MTK Global logo**, 2D and centred (760 px wide), above the fight footage and under the halation and LCD.
+  `tools/mtk_logo.py` makes `media/mtk_global.png` from `clippings/mtk/mtk_global_src.jpg` (gold on white, the largest
+  clean copy that downloads) with colour-to-alpha and a x3 upscale.
