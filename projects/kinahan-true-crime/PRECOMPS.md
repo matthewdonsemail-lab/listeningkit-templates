@@ -382,3 +382,8 @@ Top to bottom: `film grain` (Hard Light 70%) > `halation` > `OLED drive` > `OLED
 - **Script:** `p05_bust.py` builds P05, puts it after P04 in the main comp, and stretches the finishing layers. The main comp is 30.43 s.
 
 How each effect works is written up in `EFFECTS.md`.
+- **P05 round 2 (matt):**
+  - **`gradient`:** a dark grey solid in front (2D). A Linear Wipe from the top (angle 180, completion 68, feather 900) makes it transparent at the top and full at the bottom, so his chest and the grid sink into the grey.
+  - **15° push:** the camera sits at 15° yaw (`ANGLE`), pushing 1900 → 1150.
+  - **`grid`:** a Grid effect (60 px cells, light grey lines at 70%) on a 3D solid at z 300, between the bust (z 0) and the background (z 400). It's farther from the camera, so it scales slower than him as the camera pushes: parallax. At z 700 it was hidden behind the background.
+  - **Shifting depth of field:** focus starts on the grid (`d + GRID_Z`) and racks onto his face over the first 60% of the push (smoothstep), at aperture 60.

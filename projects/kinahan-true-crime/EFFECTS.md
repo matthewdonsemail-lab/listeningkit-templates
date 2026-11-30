@@ -150,7 +150,11 @@ into solid white.
 - **In EffectCraft:**
   - The cutout is a 3D layer on a dark grey solid.
   - Black & White and Levels effects make the high-contrast greyscale, so the colour stays editable.
-  - One camera pushes in slowly on an ease-out, with gentle depth of field.
+  - A front gradient: a solid with a feathered Linear Wipe from the top, transparent at the top and full at the bottom.
+  - Parallax grid: a Grid effect on a 3D solid between the subject and the background. It's farther away, so it scales
+    slower than the subject during the push. Keep it in front of the background solid, or it's hidden.
+  - One camera pushes in at 15° on an ease-out. A shifting depth of field racks focus from the grid
+    (`d + GRID_Z`) onto the face over the first 60% (smoothstep).
 
 ## Rendering
 

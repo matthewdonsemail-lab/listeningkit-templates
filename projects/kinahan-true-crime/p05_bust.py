@@ -22,8 +22,10 @@ DUR = 4.0
 BUST_W, BUST_H = 2164, 2336
 BUST_SCALE = 62            # % : about 1340 px wide in the 1080 frame at rest, shoulders off the edges
 FACE = (1030, 760)         # his face centre in the cutout's px
-D0, D1 = 1700, 1150        # push: mid shot -> close on the face
+D0, D1 = 1900, 1150        # push: mid shot -> close on the face
 ROLL0, ROLL1 = -3, 0
+ANGLE = 15         # matt: a 15 degree angled push
+GRID_Z = 300       # grid depth: behind the bust, in front of the bg solid at z 400 (parallax)
 
 
 def cli(*args):
@@ -67,6 +69,19 @@ def main():
            {"id": "layer.setSwitch", "params": {"layers": ["bg"], "switch": "threeD", "value": True}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "transform/position", "value": [540, 960, 400]}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "transform/scale", "value": [260, 260, 100]}},
+           # matt: a grid behind him that scales with parallax as the camera pushes (it sits far behind the bust, so it
+           # grows slower than he does). A solid with the Grid effect, 3D at z GRID_Z, light lines.
+           {"id": "layer.newSolid", "params": {"name": "grid", "color": "#2a2a2c", "width": 1080, "height": 1920}},
+           {"id": "effect.apply", "params": {"effect": "Grid", "layers": ["grid"]}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/sizeFrom", "value": 2}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/width", "value": 60}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/height", "value": 60}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/border", "value": 1.5}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/color", "value": [0.62, 0.62, 0.64, 1]}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "effects/#1/opacity", "value": 70}},
+           {"id": "layer.setSwitch", "params": {"layers": ["grid"], "switch": "threeD", "value": True}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "transform/position", "value": [540, 960, GRID_Z]}},
+           {"id": "prop.set", "params": {"layer": "grid", "path": "transform/scale", "value": [230, 230, 100]}},
            {"id": "layer.addItem", "params": {"item": "bust_christy.png", "index": 1}},
            {"id": "layer.rename", "params": {"layer": "bust_christy.png", "name": "bust"}},
            {"id": "layer.setSwitch", "params": {"layers": ["bust"], "switch": "threeD", "value": True}},
@@ -81,19 +96,30 @@ def main():
            {"id": "effect.apply", "params": {"effect": "Linear Wipe", "layers": ["bust"]}},
            {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/completion", "value": 22}},
            {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/angle", "value": 0}},
-           {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/feather", "value": 500}}]
-    e = (f"// Slow push from {D0} to {D1} onto his face, ease-out over the whole shot, the cant easing out.\n"
+           {"id": "prop.set", "params": {"layer": "bust", "path": "effects/#3/feather", "value": 500}},
+           # matt: a gradient faded at the top and full at the bottom: a dark grey solid in front (2D), its top wiped
+           # away with a wide feather, so the grid and his chest sink into the grey at the bottom of frame
+           {"id": "layer.newSolid", "params": {"name": "gradient", "color": "#2a2a2c", "width": 1080, "height": 1920}},
+           {"id": "effect.apply", "params": {"effect": "Linear Wipe", "layers": ["gradient"]}},
+           {"id": "prop.set", "params": {"layer": "gradient", "path": "effects/#1/completion", "value": 68}},
+           {"id": "prop.set", "params": {"layer": "gradient", "path": "effects/#1/angle", "value": 180}},
+           {"id": "prop.set", "params": {"layer": "gradient", "path": "effects/#1/feather", "value": 900}}]
+    e = (f"// Push from {D0} to {D1} onto his face at a 15 degree angle, ease-out over the whole shot, cant easing out.\n"
          f"var u=Math.max(0,Math.min(1,time/{DUR})),p=1-Math.pow(1-u,2.2),d={D0}+({D1 - D0})*p;")
+    sy, cy = math.sin(math.radians(ANGLE)), math.cos(math.radians(ANGLE))
     st += [{"id": "layer.newCamera", "params": {"name": "cam_push", "type": "twoNode", "zoom": 1500, "dof": True,
                                                 "focusDistance": D0, "aperture": 25,
                                                 "position": [fx, fy, -D0], "poi": [fx, fy, 0]}},
            {"id": "prop.set", "params": {"layer": "cam_push", "path": "transform/poi", "value": [fx, fy - 40, 0]}},
            {"id": "prop.setExpression", "params": {"layer": "cam_push", "path": "transform/position", "expression":
-               e + f"[{fx}+0.06*d,{fy - 40}-0.03*d,-d]"}},
+               e + f"[{fx}+{sy:.4f}*d,{fy - 40}-0.04*d,-{cy:.4f}*d]"}},
            {"id": "prop.setExpression", "params": {"layer": "cam_push", "path": "transform/rotation", "expression":
                e + f"{ROLL0}+({ROLL1 - ROLL0})*p"}},
+           # matt: shifting depth of field: focus starts on the grid behind him and racks onto his face over the first
+           # 60% of the push (smoothstep), then stays on him
            {"id": "prop.setExpression", "params": {"layer": "cam_push", "path": "cameraOptions/focusDistance", "expression":
-               e + "d"}},
+               e + f"var g=d+{GRID_Z},q=Math.min(1,u/0.6);q=q*q*(3-2*q);g+(d-g)*q"}},
+           {"id": "prop.set", "params": {"layer": "cam_push", "path": "cameraOptions/aperture", "value": 60}},
            {"id": "comp.open", "params": {"comp": 3589}}, {"id": "edit.copy", "params": {"layers": ["look"]}},
            {"id": "comp.open", "params": {"comp": P05}}, {"id": "edit.paste", "params": {}},
            {"id": "layer.arrange", "params": {"layers": ["look"], "to": "front"}},
