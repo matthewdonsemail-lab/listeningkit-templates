@@ -63,9 +63,9 @@ def main():
            {"id": "effect.apply", "params": {"effect": "Gradient Ramp", "layers": ["bg"]}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/shape", "value": 1}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/start", "value": [0.5, 0.5]}},
-           {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/startColor", "value": [0.24, 0.24, 0.25, 1]}},
+           {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/startColor", "value": [0.17, 0.17, 0.18, 1]}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/end", "value": [1.05, 1.0]}},
-           {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/endColor", "value": [0.11, 0.11, 0.115, 1]}},
+           {"id": "prop.set", "params": {"layer": "bg", "path": "effects/#1/endColor", "value": [0.06, 0.06, 0.065, 1]}},
            {"id": "layer.setSwitch", "params": {"layers": ["bg"], "switch": "threeD", "value": True}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "transform/position", "value": [540, 960, 400]}},
            {"id": "prop.set", "params": {"layer": "bg", "path": "transform/scale", "value": [260, 260, 100]}},
@@ -116,12 +116,39 @@ def main():
            # 60% of the push (smoothstep), then stays on him
            {"id": "prop.setExpression", "params": {"layer": "cam_push", "path": "cameraOptions/focusDistance", "expression":
                e + f"var g=d+{GRID_Z},q=Math.min(1,u/0.6);q=q*q*(3-2*q);g+(d-g)*q"}},
-           {"id": "prop.set", "params": {"layer": "cam_push", "path": "cameraOptions/aperture", "value": 60}},
+           # matt: shifting depth of field round his face: a wide aperture, so only the face holds focus
+           {"id": "prop.set", "params": {"layer": "cam_push", "path": "cameraOptions/aperture", "value": 130}},
+           # matt: halation bleeding in the lower quadrants: a warm Glow (Screen, A & B orange) on an adjustment layer
+           # masked to the bottom half of frame with a soft vertical feather
+           {"id": "layer.newAdjustment", "params": {"name": "halation low"}},
+           {"id": "layer.arrange", "params": {"layers": ["halation low"], "to": "front"}},
+           {"id": "effect.apply", "params": {"effect": "Glow", "layers": ["halation low"]}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/threshold", "value": 22}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/radius", "value": 140}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/intensity", "value": 2.2}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/glowOperation", "value": 3}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/colors", "value": 1}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/colorA", "value": [1.0, 0.55, 0.28, 1]}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "effects/#1/colorB", "value": [0.9, 0.22, 0.1, 1]}},
+           {"id": "layer.addMask", "params": {"layer": "halation low", "shape": "rect", "rect": [0, 1150, 1080, 900]}},
+           {"id": "prop.set", "params": {"layer": "halation low", "path": "masks/mask/feather", "value": [0, 600]}},
+           # matt: the LCD display look on P05 too, so it stands out: the subpixel mask at full in Multiply, with a
+           # small glow above it so the lit subpixels read
+           {"id": "layer.addItem", "params": {"item": "oled_mask_global_1080x1920.png", "index": 1, "position": [540, 960]}},
+           {"id": "layer.rename", "params": {"layer": "oled_mask_global_1080x1920.png", "name": "lcd"}},
+           {"id": "layer.setBlendMode", "params": {"layers": ["lcd"], "mode": "Multiply"}},
+           {"id": "layer.newAdjustment", "params": {"name": "lcd drive"}},
+           {"id": "layer.arrange", "params": {"layers": ["lcd drive"], "to": "front"}},
+           {"id": "effect.apply", "params": {"effect": "Glow", "layers": ["lcd drive"]}},
+           {"id": "prop.set", "params": {"layer": "lcd drive", "path": "effects/#1/threshold", "value": 60}},
+           {"id": "prop.set", "params": {"layer": "lcd drive", "path": "effects/#1/radius", "value": 5}},
+           {"id": "prop.set", "params": {"layer": "lcd drive", "path": "effects/#1/intensity", "value": 0.6}},
            {"id": "comp.open", "params": {"comp": 3589}}, {"id": "edit.copy", "params": {"layers": ["look"]}},
            {"id": "comp.open", "params": {"comp": P05}}, {"id": "edit.paste", "params": {}},
            {"id": "layer.arrange", "params": {"layers": ["look"], "to": "front"}},
+           # matt: darker
            {"id": "prop.setExpression", "params": {"layer": "look", "path": "effects/#1/master/exposure", "expression":
-               "// Steady (no cuts): the dark grey frame sits at 0.\n0"}}]
+               "// Steady (no cuts), darker (matt): -0.45.\n-0.45"}}]
     main = json.loads(cli('exec', 'comp.info', json.dumps({'comp': MAIN})).stdout)
     p04 = next(l for l in main['layers'] if l['name'] == "P04 real reviews")
     t0 = round(p04['out'], 4)

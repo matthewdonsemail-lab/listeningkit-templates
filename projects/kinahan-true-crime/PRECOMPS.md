@@ -391,3 +391,8 @@ How each effect works is written up in `EFFECTS.md`.
   - **Front gradient:** removed. He's clean in front of the grid.
   - **Grid cells:** 220 px with 2.5 px lines (were 60 / 1.5), so only a few big squares show.
   - **Grid fade:** a band mask (layer px y 880-1280, vertical-only feather 520) fades the grid at the top and bottom of frame, centred on his head. The layer is at 230%, so the camera only sees about y 350-1570 of it, and the first, wider band never faded within view.
+- **P05 round 4 (matt: shifting depth of field round his face, halation bleeding in the lower quadrants, darker, the LCD look on it so it stands out):**
+  - **Depth of field:** `cam_push` aperture 130, so only his face holds focus. The focus still racks from the grid onto him.
+  - **`halation low`:** an adjustment layer with a warm Glow (Screen, A & B orange to red-orange; threshold 22, radius 140, intensity 2.2), masked to the lower half (layer px y 1150-2050, vertical feather 600). It bleeds up through his shirt, and his face stays neutral.
+  - **Darker:** the background ramp is 0.17 → 0.06 (was 0.24 → 0.11), and the `look` exposure is -0.3.
+  - **LCD on P05:** `lcd` (the full-frame subpixel mask, Multiply 100%) plus `lcd drive` (Glow: threshold 60, radius 5, intensity 0.6) in P05 itself, on top of the main comp's grid, so the display look reads on the dark frame.
