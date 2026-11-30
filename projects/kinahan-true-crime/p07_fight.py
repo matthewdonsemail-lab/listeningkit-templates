@@ -243,16 +243,7 @@ def main():
                {"id": "prop.setExpression", "params": {"layer": cam, "path": "cameraOptions/focusDistance", "expression":
                    e + "var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);"
                        "inPoint<0.01?d:d*(1.6-0.6*q)"}}]
-    st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},   # the solid white logo on top
-           {"id": "layer.rename", "params": {"layer": "mtk_global.png", "name": "MTK logo"}},
-           {"id": "layer.arrange", "params": {"layers": ["MTK logo"], "to": "front"}},
-           {"id": "layer.timing", "params": {"layers": ["MTK logo"], "in": 0}},
-           {"id": "layer.timing", "params": {"layers": ["MTK logo"], "out": DUR}},
-           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/position", "value": [540, 960]}},
-           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/scale", "value": [LOGO_W / 1329 * 100] * 2}},
-           {"id": "effect.apply", "params": {"effect": "Tint", "layers": ["MTK logo"]}},
-           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/black", "value": [1, 1, 1, 1]}},
-           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/white", "value": [1, 1, 1, 1]}},
+    st += [
            # back to P07: the precomp over the fight (and the burn lens), under the halation and LCD
            {"id": "comp.open", "params": {"comp": P07}},
            {"id": "layer.addItem", "params": {"item": P07_MTK, "index": 1}},
@@ -278,6 +269,18 @@ def main():
                "// the warp keeps flowing\ntime*0.8"}},
            {"id": "effect.apply", "params": {"effect": "Craft Chromatic", "layers": ["prism meld"]}},
            {"id": "prop.set", "params": {"layer": "prism meld", "path": "effects/#2/amount", "value": PRISM["prism"]}}]
+    # matt: the solid white MTK logo kept sharp: it sits in P07 above the prism meld (out of the precomp), so the warp and
+    # the RGB split don't touch it; still under the halation and LCD
+    st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},
+           {"id": "layer.rename", "params": {"layer": "mtk_global.png", "name": "MTK logo"}},
+           {"id": "layer.arrange", "params": {"layers": ["MTK logo"], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": ["MTK logo"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["MTK logo"], "out": DUR}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/position", "value": [540, 960]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "transform/scale", "value": [LOGO_W / 1329 * 100] * 2}},
+           {"id": "effect.apply", "params": {"effect": "Tint", "layers": ["MTK logo"]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/black", "value": [1, 1, 1, 1]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo", "path": "effects/#1/white", "value": [1, 1, 1, 1]}}]
     st += [  # halation bleeding from the lower half (as P05)
            {"id": "layer.newAdjustment", "params": {"name": "halation low"}},
            {"id": "layer.arrange", "params": {"layers": ["halation low"], "to": "front"}},

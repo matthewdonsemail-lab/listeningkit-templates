@@ -488,3 +488,5 @@ How each effect works is written up in `EFFECTS.md`.
   Chromatic** (radial prism split, amount 50) growing toward the frame edges. `PRISM` in `p07_fight.py`.
 - Both are .wasm plug-ins, like FilmMatch: `effectcraft-cli render-frame` skips plug-ins, so frames are checked with a
   `run` that loads them (`effect.plugins.load`) and renders through the render queue. The app loads them itself.
+- The white MTK logo is kept sharp: it moved out of "P07 MTK" into P07, above `prism meld` (still under the halation and
+  LCD), so the warp and RGB split don't touch it.
