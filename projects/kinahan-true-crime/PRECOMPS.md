@@ -367,3 +367,18 @@ Top to bottom: `film grain` (Hard Light 70%) > `halation` > `OLED drive` > `OLED
   - **Length:** 5.7 s. The main comp runs to 26.43 s.
   - **Look:** P04's `look` flashes on every cut, and `film_fx.py` now includes P04, so its six cuts get burns and exposure ramps.
   - **Fix:** the wall and paper layers run the full 5.7 s. They had ended at the old 4.5 s, and the last two close-ups went blank.
+
+## P05 `P05 bust` (main comp 26.43 to 30.43 s)
+
+**Directive (matt):** a new precomp with a bust of him, the actual Christy Kinahan, in black and white on a dark grey background, slowly pushing in.
+- **Cutout:** `tools/cutout_bust.py` takes the conference photo (`clippings/christy_raw/c06.img`, 3333x2498, the sharpest of him), crops it to head and shoulders, and cuts him out with rembg `isnet-general-use`. The person model let the screen behind his head through. Output: `media/bust_christy.png`, RGBA.
+- **`bg`:** a dark grey solid (#2a2a2c) with a soft radial Gradient Ramp (lighter behind his head, darker at the edges), 3D, behind the bust.
+- **`bust`:** a 3D layer with these effects, all editable:
+  - Black & White.
+  - Levels: in black 0.08, in white 0.88, gamma 0.9, for crushed blacks and bright whites.
+  - A feathered Linear Wipe (completion 22, feather 500) from the bottom, so the photo's cut-off at mid-chest fades into the grey.
+- **`cam_push`:** one camera, a slow push from 1700 to 1150 onto his face over 4 s (ease-out, `1 - (1-u)^2.2`), with a cant from -3° easing to 0 and gentle depth of field (aperture 25).
+- **Look:** P01's `look` layer, steady.
+- **Script:** `p05_bust.py` builds P05, puts it after P04 in the main comp, and stretches the finishing layers. The main comp is 30.43 s.
+
+How each effect works is written up in `EFFECTS.md`.
