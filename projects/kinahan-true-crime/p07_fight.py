@@ -38,10 +38,14 @@ SHOTS = [("200.00-208.00", 0.2, 0.9, (720, 600), 500),      # Fury flat on the c
 A = [(-24, 3, -6), (23, -3, 5), (-22, -2, -3), (24, 2, 7), (-25, -2, -5), (22, 3, 4), (-23, -3, -7), (21, 3, 6)]
 APERTURE = 260
 LOGO_W = 760   # MTK logo width on the 1080 frame
-# the three MTK photos: source width, centre x / y, rotation (each angled its own way, layered round the centre)
-PHOTO_W = 560
-MTK_PHOTOS = [(760, 400, 800, -8), (1100, 690, 940, 6), (740, 470, 1150, -3)]
-DUO = ([0.02, 0.04, 0.12, 1], [0.36, 0.5, 0.82, 1])   # duotone: deep navy shadows, mid blue highlights (darker, so the white logo reads)
+# the MTK shots: source width, centre x / y, rotation (each angled its own way, scattered round the logo)
+PHOTO_W = 430
+MTK_PHOTOS = [(760, 330, 640, -8), (1100, 770, 1250, 6), (740, 760, 600, 7), (600, 300, 1290, -6),
+              (600, 560, 380, -3), (590, 820, 900, 9), (600, 260, 980, -10), (1000, 560, 1560, 4)]
+POP_T0, POP_GAP = 0.3, 0.75          # first pop-in, then one every POP_GAP s (the last at 5.55 s)
+DUO = ([0.06, 0.0, 0.01, 1], [0.95, 0.16, 0.12, 1])   # matt: red duotone: near-black shadows, red highlights
+HOLE = (1.0, 7.0, 1250)               # burning hole: opens from the logo at 1.0 s, out past the corners (1250 px) by 7.0 s
+LENS_H = 0.8                          # Bulge height of the lens distortion round the hole
 DIRS = [(1, 0), (-0.71, -0.71), (0, 1), (-1, 0), (0.71, -0.71), (-0.71, 0.71), (0.71, 0.71), (0, -1)]
 DUR = round(sum(s[2] for s in SHOTS), 4)
 
@@ -123,21 +127,74 @@ def main():
     cl = ",".join(f"{c:.4f}" for c in cuts)
     # matt: the MTK Global logo over the fight, centred, above the footage (2D, so it holds still while the cameras move)
     # and under the halation and LCD so it sits in the same screen look. media/mtk_global.png from tools/mtk_logo.py.
-    # matt: three MTK-related photos layered under it, each angled, duotoned, no shadow (clippings/mtk/mtk_photo1-3:
-    # Fury and Daniel Kinahan selfie, the two of them in Dubai, Daniel Kinahan in the hoodie; cropped from press photos)
-    for n in ["mtk_global.png"] + [f"mtk_photo{k}.jpg" for k in (1, 2, 3)]:
+    # matt: MTK shots (clippings/mtk/mtk_photo1-8, cropped from press photos of Fury and Daniel Kinahan) popping in one
+    # after another through the whole of P07, each angled, red duotone, no shadow. As they come in, a burning hole opens
+    # out from the MTK logo: a ragged black hole with a burning orange rim and the MTK logo big in red on the black,
+    # with a lens distortion (Bulge) round its edge pushing the fight outwards.
+    for n in ["mtk_global.png"] + [f"mtk_photo{k}.jpg" for k in range(1, len(MTK_PHOTOS) + 1)]:
         if cli('exec', 'project.usage', json.dumps({"items": [n]})).returncode:
             src = f"{HERE}/media/{n}" if n.endswith(".png") else f"{HERE}/clippings/mtk/{n}"
             cli('exec', 'file.import', json.dumps({"paths": [src]}))
+    h0, h1, hr = HOLE
+    R = f"var u=Math.max(0,Math.min(1,(time-{h0})/({h1 - h0}))),R={hr}*Math.pow(u,1.5);"
+
+    def burn_layer(name, color, grow, feather):
+        return [{"id": "layer.newSolid", "params": {"name": name, "color": color, "width": 1080, "height": 1920}},
+                {"id": "layer.arrange", "params": {"layers": [name], "to": "front"}},
+                {"id": "layer.timing", "params": {"layers": [name], "in": 0}},
+                {"id": "layer.timing", "params": {"layers": [name], "out": DUR}},
+                {"id": "layer.addMask", "params": {"layer": name, "shape": "ellipse", "rect": [539, 959, 2, 2]}},
+                {"id": "prop.set", "params": {"layer": name, "path": "masks/mask/feather", "value": [feather, feather]}},
+                {"id": "prop.setExpression", "params": {"layer": name, "path": "masks/mask/expansion", "expression":
+                    f"// The burning hole opening out from the MTK logo ({h0}-{h1} s, to {hr} px), eased in.\n" + R + f"R{grow}"}},
+                # ragged, flickering edge
+                {"id": "effect.apply", "params": {"effect": "Turbulent Displace", "layers": [name]}},
+                {"id": "prop.set", "params": {"layer": name, "path": "effects/#1/amount", "value": 45}},
+                {"id": "prop.set", "params": {"layer": name, "path": "effects/#1/size", "value": 70}},
+                {"id": "prop.setExpression", "params": {"layer": name, "path": "effects/#1/evolution", "expression": "time*360"}}]
+    st += burn_layer("burn rim", "#ff5a14", "+70", 110)          # the burning orange rim, just outside the hole
+    st += burn_layer("burn hole", "#000000", "", 24)             # the black hole
+    ls = LOGO_W * 1.6 / 1329 * 100                               # the MTK logo big in red, only inside the hole
+    st += [{"id": "layer.addItem", "params": {"item": "mtk_global.png", "index": 1}},
+           {"id": "layer.rename", "params": {"layer": "mtk_global.png", "name": "MTK logo bg"}},
+           {"id": "layer.arrange", "params": {"layers": ["MTK logo bg"], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": ["MTK logo bg"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["MTK logo bg"], "out": DUR}},
+           {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "transform/position", "value": [540, 960]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "transform/scale", "value": [ls, ls]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "transform/opacity", "value": 45}},
+           {"id": "effect.apply", "params": {"effect": "Tint", "layers": ["MTK logo bg"]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "effects/#1/black", "value": DUO[1]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "effects/#1/white", "value": DUO[1]}},
+           {"id": "layer.addMask", "params": {"layer": "MTK logo bg", "shape": "ellipse", "rect": [663, 419, 2, 2]}},
+           {"id": "prop.set", "params": {"layer": "MTK logo bg", "path": "masks/mask/feather", "value": [30, 30]}},
+           {"id": "prop.setExpression", "params": {"layer": "MTK logo bg", "path": "masks/mask/expansion", "expression":
+               "// Inside the hole only (the mask is in the logo's own pixels, so the hole radius / its scale).\n" + R + f"R/{ls / 100:.4f}"}},
+           # the lens distortion round the hole, pushing outwards as it opens
+           {"id": "layer.newAdjustment", "params": {"name": "burn lens"}},
+           {"id": "layer.arrange", "params": {"layers": ["burn lens"], "to": "front"}},
+           {"id": "layer.timing", "params": {"layers": ["burn lens"], "in": 0}},
+           {"id": "layer.timing", "params": {"layers": ["burn lens"], "out": DUR}},
+           {"id": "effect.apply", "params": {"effect": "Bulge", "layers": ["burn lens"]}},
+           {"id": "prop.set", "params": {"layer": "burn lens", "path": "effects/#1/center", "value": [0.5, 0.5]}},
+           {"id": "prop.set", "params": {"layer": "burn lens", "path": "effects/#1/height", "value": LENS_H}},
+           {"id": "prop.setExpression", "params": {"layer": "burn lens", "path": "effects/#1/hradius", "expression": R + "R*1.35+60"}},
+           {"id": "prop.setExpression", "params": {"layer": "burn lens", "path": "effects/#1/vradius", "expression": R + "R*1.35+60"}}]
     for k, (sw, x, y, rot) in enumerate(MTK_PHOTOS, 1):
         n, ln = f"mtk_photo{k}.jpg", f"MTK photo {k}"
+        t_in = round(POP_T0 + (k - 1) * POP_GAP, 4)
+        sc = PHOTO_W / sw * 100
         st += [{"id": "layer.addItem", "params": {"item": n, "index": 1}},
                {"id": "layer.rename", "params": {"layer": n, "name": ln}},
                {"id": "layer.arrange", "params": {"layers": [ln], "to": "front"}},
                {"id": "layer.timing", "params": {"layers": [ln], "in": 0}},
                {"id": "layer.timing", "params": {"layers": [ln], "out": DUR}},
+               {"id": "layer.timing", "params": {"layers": [ln], "in": t_in}},
                {"id": "prop.set", "params": {"layer": ln, "path": "transform/position", "value": [x, y]}},
-               {"id": "prop.set", "params": {"layer": ln, "path": "transform/scale", "value": [PHOTO_W / sw * 100] * 2}},
+               {"id": "prop.setExpression", "params": {"layer": ln, "path": "transform/scale", "expression":
+                   f"// Pops in at {t_in} s: up in 0.12 s with a small overshoot.\n"
+                   f"var u=Math.min(1,(time-inPoint)/0.12),k=u<1?(1-Math.pow(1-u,3))*(1+0.18*Math.sin(u*Math.PI)):1;"
+                   f"[{sc:.3f}*k,{sc:.3f}*k]"}},
                {"id": "prop.set", "params": {"layer": ln, "path": "transform/rotation", "value": rot}},
                {"id": "effect.apply", "params": {"effect": "Tint", "layers": [ln]}},
                {"id": "prop.set", "params": {"layer": ln, "path": "effects/#1/black", "value": DUO[0]}},

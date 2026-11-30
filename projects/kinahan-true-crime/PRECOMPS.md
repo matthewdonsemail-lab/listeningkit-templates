@@ -459,3 +459,14 @@ How each effect works is written up in `EFFECTS.md`.
   shadow**, duotoned with Tint (deep navy -> mid blue, dark enough that the white logo reads): Fury and Daniel Kinahan's
   selfie, the two of them in Dubai, Daniel Kinahan in the hoodie. Crops are in `clippings/mtk/mtk_photo1-3.jpg` (kept
   local, like the other clippings); `MTK_PHOTOS`, `PHOTO_W` and `DUO` in `p07_fight.py` set them.
+
+### Red MTK shots popping in, burning hole from the logo (matt, 2026-11-30)
+- The MTK shots are a **red** duotone now (Tint: near-black -> red), and there are **eight** (`clippings/mtk/mtk_photo1-8`,
+  cropped from press photos of Fury and Daniel Kinahan). They **pop in one at a time through all of P07** (from 0.3 s,
+  one every 0.75 s, a 0.12 s overshoot pop), scattered and angled round the logo, no shadow.
+- **Burning hole:** from 1.0 s a hole opens out from the MTK logo and passes the corners by 7.0 s (an ellipse mask whose
+  expansion is driven by an expression, `R = 1250 * u^1.5`). It's three layers under the shots: `burn rim` (orange,
+  70 px bigger, feathered, so it reads as the burning edge), `burn hole` (black), both with Turbulent Displace for a
+  ragged, flickering edge; `MTK logo bg`, the logo big in red on the black, masked to the hole. `burn lens` is a Bulge
+  adjustment whose radius follows the hole (`R*1.35+60`), the lens distortion pushing the fight outwards round it.
+  The white MTK logo stays on top. `HOLE`, `LENS_H`, `POP_T0` / `POP_GAP`, `MTK_PHOTOS` and `DUO` in `p07_fight.py`.
