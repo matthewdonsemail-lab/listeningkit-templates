@@ -1,0 +1,1068 @@
+[
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 3589
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "highlight"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff3a20"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(0+1*(0.04+0.06*Math.sin(time*0.37+0))),1080*(0+1*(0.06+0.08*Math.cos(time*0.29+0)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+0.0);[1920*(0+1*(0.04+r*0.75)),1080*(0+1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+0)*Math.sin(time*0.23+0),fl=5*Math.sin(time*13.0+0)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 19517
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "p2ph_hongkong_4"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff6a10"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(1+-1*(0.04+0.06*Math.sin(time*0.37+1))),1080*(0+1*(0.06+0.08*Math.cos(time*0.29+1)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+1.7);[1920*(1+-1*(0.04+r*0.75)),1080*(0+1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+1)*Math.sin(time*0.23+2),fl=5*Math.sin(time*13.0+1)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 50346
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "s18_hongkong_pin"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff3a20"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(1+-1*(0.04+0.06*Math.sin(time*0.37+2))),1080*(1+-1*(0.06+0.08*Math.cos(time*0.29+2)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+3.4);[1920*(1+-1*(0.04+r*0.75)),1080*(1+-1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+2)*Math.sin(time*0.23+4),fl=5*Math.sin(time*13.0+2)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 122712
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "cu6_steak_review"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff6a10"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(0+1*(0.04+0.06*Math.sin(time*0.37+3))),1080*(1+-1*(0.06+0.08*Math.cos(time*0.29+3)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+5.1);[1920*(0+1*(0.04+r*0.75)),1080*(1+-1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+3)*Math.sin(time*0.23+6),fl=5*Math.sin(time*13.0+3)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 129056
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "cam_push"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff3a20"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(0+1*(0.04+0.06*Math.sin(time*0.37+4))),1080*(0+1*(0.06+0.08*Math.cos(time*0.29+4)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+6.8);[1920*(0+1*(0.04+r*0.75)),1080*(0+1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+4)*Math.sin(time*0.23+8),fl=5*Math.sin(time*13.0+4)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 137342
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "cu7_mtk_lawsuit"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff6a10"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(1+-1*(0.04+0.06*Math.sin(time*0.37+5))),1080*(0+1*(0.06+0.08*Math.cos(time*0.29+5)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+8.5);[1920*(1+-1*(0.04+r*0.75)),1080*(0+1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+5)*Math.sin(time*0.23+10),fl=5*Math.sin(time*13.0+5)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 150216
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "MTK logo"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff3a20"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(1+-1*(0.04+0.06*Math.sin(time*0.37+6))),1080*(1+-1*(0.06+0.08*Math.cos(time*0.29+6)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+10.2);[1920*(1+-1*(0.04+r*0.75)),1080*(1+-1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+6)*Math.sin(time*0.23+12),fl=5*Math.sin(time*13.0+6)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 244999
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "cam_push"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff6a10"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(0+1*(0.04+0.06*Math.sin(time*0.37+7))),1080*(1+-1*(0.06+0.08*Math.cos(time*0.29+7)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+11.9);[1920*(0+1*(0.04+r*0.75)),1080*(1+-1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+7)*Math.sin(time*0.23+14),fl=5*Math.sin(time*13.0+7)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 254534
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "cu09_national_arrest"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff3a20"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(0+1*(0.04+0.06*Math.sin(time*0.37+8))),1080*(0+1*(0.06+0.08*Math.cos(time*0.29+8)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+13.6);[1920*(0+1*(0.04+r*0.75)),1080*(0+1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+8)*Math.sin(time*0.23+16),fl=5*Math.sin(time*13.0+8)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 255087
+  }
+ },
+ {
+  "id": "edit.clear",
+  "params": {
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "layer.newSolid",
+  "params": {
+   "name": "light leak",
+   "color": "#808080",
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "above": "cu09_irishtimes_palm_jumeirah"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Gradient Ramp",
+   "layers": [
+    "light leak"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/shape",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/startColor",
+   "value": "#ff6a10"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/endColor",
+   "value": "#808080"
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/scatter",
+   "value": 20
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/start",
+   "expression": "// light leak: the hot spot just off the corner, drifting along the edge (matt); points in px\n[1920*(1+-1*(0.04+0.06*Math.sin(time*0.37+9))),1080*(0+1*(0.06+0.08*Math.cos(time*0.29+9)))]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "effects/#1/end",
+   "expression": "// light leak reach: how far into the frame it spreads, breathing (matt); points in px\nvar r=0.55+0.12*Math.sin(time*0.21+15.299999999999999);[1920*(1+-1*(0.04+r*0.75)),1080*(0+1*(0.06+r))]"
+  }
+ },
+ {
+  "id": "layer.setBlendMode",
+  "params": {
+   "layers": [
+    "light leak"
+   ],
+   "mode": "Hard Light"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "light leak",
+   "path": "transform/opacity",
+   "expression": "// light leak breathing and flickering (matt)\nvar b=75+20*Math.sin(time*0.7+9)*Math.sin(time*0.23+18),fl=5*Math.sin(time*13.0+9)*Math.sin(time*7.3);Math.max(0,Math.min(100,b+fl))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 1
+  }
+ }
+]

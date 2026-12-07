@@ -25,6 +25,20 @@ ARTICLES = {
     "bellingcat_visas": "https://www.bellingcat.com/news/2026/08/01/welcome-to-dubai-kinahan-cartels-visas-revealed/",
     "irishtimes_dubai_crumble": "https://www.irishtimes.com/crime-law/2024/05/18/the-kinahans-in-dubai-is-their-empire-beginning-to-crumble/",
     "irishtimes_palm_jumeirah": "https://www.irishtimes.com/crime-law/2024/03/09/in-pursuit-of-the-kinahans-from-dublins-oliver-bond-flats-to-dubais-palm-jumeirah/",
+    # Ireland (P11 map)
+    "irishtimes_regency": "https://www.irishtimes.com/news/crime-and-law/gang-armed-with-assault-rifle-shoot-man-dead-at-dublin-hotel-1.2524007",
+    "irishtimes_feud_timeline": "https://www.irishtimes.com/news/crime-and-law/timeline-of-a-feud-the-seven-victims-of-the-kinahan-hutch-war-1.2658881",
+    # UK (P11 map)
+    "nca_kavanagh_21y": "https://nationalcrimeagency.gov.uk/news/uk-head-of-kinahan-crime-group-jailed-for-21-years",
+    "journal_kavanagh_byrne": "https://www.thejournal.ie/two-senior-figures-in-kinahan-gang-jailed-by-british-court-on-charges-linked-to-gun-haul-6521395-Oct2024/",
+    # Netherlands (P11 map)
+    "irishtimes_supercartel_life": "https://www.irishtimes.com/crime-law/2024/02/28/key-daniel-kinahan-ally-in-european-super-cartel-jailed-for-life-in-netherlands",
+    "dutchnews_amsterdam_arrests": "https://www.dutchnews.nl/news/2017/11/eight-arrested-in-amsterdam-in-joint-dutch-irish-drugs-crackdown",
+    # Belgium (P11 map)
+    "irishtimes_kingpin_belgium": "https://www.irishtimes.com/news/low-profile-kingpin-amassed-100m-fortune-1.669700",
+    # Italy (P11 map)
+    "ansa_imperiale_dubai": "https://ansa.it/english/news/2021/08/19/most-wanted-drug-trafficker-arrested-in-dubai_403f3367-cd03-4ec7-88fb-e02bfb248417.html",
+    "occrp_imperiale": "https://www.occrp.org/en/daily/15049-italian-mafia-boss-linked-to-van-gogh-thefts-arrested-in-dubai",
     # (The Spanish Eye and ICIJ block headless Chrome, so they're not used)
 }
 CLEAN = r"""

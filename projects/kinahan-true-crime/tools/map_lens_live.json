@@ -1,0 +1,128 @@
+[
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 283602
+  }
+ },
+ {
+  "id": "layer.newAdjustment",
+  "params": {
+   "name": "lens flare"
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "lens flare"
+   ],
+   "above": "light leak"
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "lens flare"
+   ],
+   "out": 6.6
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Lens Flare",
+   "layers": [
+    "lens flare"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "lens flare",
+   "path": "effects/#1/lensType",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "lens flare",
+   "path": "effects/#1/flareBrightness",
+   "expression": "// subtle flare, breathing, a lift at each expo cut (matt)\nvar cuts=[0,2.2,3.6,5.0],f=0;for(var i=0;i<cuts.length;i++){var d=(time-cuts[i])/0.25;if(d>0)f=Math.max(f,Math.exp(-d*d));}\n55+8*Math.sin(time*1.3)+35*f"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "lens flare",
+   "path": "effects/#1/flareCenter",
+   "expression": "// flare source off the top right, drifting slowly against the camera moves (px) (matt)\n[1920*(0.82+0.06*Math.sin(time*0.6)),1080*(0.16+0.04*Math.cos(time*0.45))]"
+  }
+ },
+ {
+  "id": "layer.newAdjustment",
+  "params": {
+   "name": "lens bulge"
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "lens bulge"
+   ],
+   "above": "lens flare"
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "lens bulge"
+   ],
+   "out": 6.6
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Optics Compensation",
+   "layers": [
+    "lens bulge"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "lens bulge",
+   "path": "effects/#1/reverseLensDistortion",
+   "value": true
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "lens bulge",
+   "path": "effects/#1/fovOrientation",
+   "value": 2
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "lens bulge",
+   "path": "effects/#1/fieldOfView",
+   "expression": "// barrel bulge: the map bows out as the camera moves over it, a touch more at each expo cut (matt)\nvar cuts=[0,2.2,3.6,5.0],f=0;for(var i=0;i<cuts.length;i++){var d=(time-cuts[i])/0.4;if(d>0)f=Math.max(f,Math.exp(-d*d));}\n42+14*f"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 1
+  }
+ }
+]

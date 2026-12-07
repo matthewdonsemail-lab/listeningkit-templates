@@ -230,6 +230,9 @@ House rules the generator follows:
 - **Build from layers, not images.** Backgrounds and windows are shapes, text, solids and effects; the only files
   imported are the brand marks in `textAnimations/assets/`, plus the nine TikTok clips the `tiktok` wall uses (those
   are referenced from the rea-looksmaxxing project, not copied in).
+- **Edit open projects in place.** When a project is open in EffectCraft, change only the layers an edit needs;
+  never clear a comp and rebuild it. A rebuild throws away the preview cache and keeps a full copy of the comp per
+  edit, which runs the app out of memory. The rules for agents are in [`AGENTS.md`](AGENTS.md).
 - **ASCII command files.** `effectcraft-cli` reads command files in the Windows code page, so the generator writes
   every non-ASCII character (✻, ·, “ ”…) as a `\u` escape.
 
