@@ -1,0 +1,1604 @@
+[
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19295,
+   "path": "transform/position",
+   "expression": "// ph eyesc03: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=6722+(-0.71)*40*u*0.5,y=710+(0.71)*40*u*0.5;// yaw 24, pitch -7, distance 288\n[x+(116.3),y+(-35.1),-261.1]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19295,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(288*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19240,
+   "path": "transform/position",
+   "expression": "// bc eyesbc: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=554+(0.71)*40*u*0.5,y=2004+(-0.71)*40*u*0.5;// yaw -24, pitch 2, distance 700\n[x+(-284.5),y+(24.4),-639.1]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19240,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(700*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19208,
+   "path": "transform/position",
+   "expression": "// ph eyesc16: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=6492+(-1)*40*u*0.5,y=867+(0)*40*u*0.5;// yaw 9, pitch 8, distance 455\n[x+(70.5),y+(63.3),-445.0]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19208,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(455*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19153,
+   "path": "transform/position",
+   "expression": "// it eyes22: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=722+(0)*40*u*0.5,y=1600+(1)*40*u*0.5;// yaw -18, pitch -4, distance 290\n[x+(-89.4),y+(-20.2),-275.1]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19153,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(290*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19121,
+   "path": "transform/position",
+   "expression": "// ph eyesc04: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=6546+(-0.71)*40*u*0.5,y=844+(-0.71)*40*u*0.5;// yaw 15, pitch 6, distance 420\n[x+(108.1),y+(43.9),-403.5]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19121,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(420*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19066,
+   "path": "transform/position",
+   "expression": "// bc eyesbc: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=554+(1)*40*u*0.5,y=2004+(0)*40*u*0.5;// yaw -24, pitch -3, distance 700\n[x+(-284.3),y+(-36.6),-638.6]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19066,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(700*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19034,
+   "path": "transform/position",
+   "expression": "// ph eyesc03: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=6722+(-0.71)*40*u*0.5,y=710+(0.71)*40*u*0.5;// yaw 24, pitch 3, distance 288\n[x+(117.0),y+(15.1),-262.7]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 19034,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(288*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18979,
+   "path": "transform/position",
+   "expression": "// it eyes22: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=722+(0.71)*40*u*0.5,y=1600+(-0.71)*40*u*0.5;// yaw -9, pitch -9, distance 290\n[x+(-44.8),y+(-45.4),-282.9]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18979,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(290*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18947,
+   "path": "transform/position",
+   "expression": "// ph eyesc16: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=6492+(-1)*40*u*0.5,y=867+(0)*40*u*0.5;// yaw 21, pitch -5, distance 455\n[x+(162.4),y+(-39.7),-423.2]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18947,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(455*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18892,
+   "path": "transform/position",
+   "expression": "// bc eyesbc: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=554+(0)*40*u*0.5,y=2004+(1)*40*u*0.5;// yaw -24, pitch 4, distance 700\n[x+(-284.0),y+(48.8),-637.9]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18892,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(700*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18860,
+   "path": "transform/position",
+   "expression": "// ph eyesc04: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=6546+(-0.71)*40*u*0.5,y=844+(-0.71)*40*u*0.5;// yaw 24, pitch -7, distance 420\n[x+(169.6),y+(-51.2),-380.8]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18860,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(420*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18805,
+   "path": "transform/position",
+   "expression": "// it eyes22: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 40 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=722+(1)*40*u*0.5,y=1600+(0)*40*u*0.5;// yaw -24, pitch 2, distance 290\n[x+(-117.9),y+(10.1),-264.8]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18805,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(290*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18741,
+   "path": "transform/position",
+   "expression": "// bc kinahan: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 900 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=699+(-0.71)*900*u*0.5,y=960+(0.71)*900*u*0.5;// yaw -18, pitch -4, distance 430\n[x+(-132.6),y+(-30.0),-408.0]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18741,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18709,
+   "path": "transform/position",
+   "expression": "// it iran: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 80 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=645+(0.71)*80*u*0.5,y=1070+(-0.71)*80*u*0.5;// yaw 15, pitch 6, distance 300\n[x+(77.2),y+(31.4),-288.2]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18709,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(300*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18677,
+   "path": "transform/position",
+   "expression": "// it living: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 80 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=310+(-1)*80*u*0.5,y=1070+(0)*80*u*0.5;// yaw -24, pitch -3, distance 330\n[x+(-134.0),y+(-17.3),-301.1]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18677,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(330*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18613,
+   "path": "transform/position",
+   "expression": "// it christy: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 900 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=357+(0)*900*u*0.5,y=960+(1)*900*u*0.5;// yaw -9, pitch -9, distance 430\n[x+(-66.4),y+(-67.3),-419.5]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18613,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18581,
+   "path": "transform/position",
+   "expression": "// it charges: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 80 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=738+(-0.71)*80*u*0.5,y=1070+(-0.71)*80*u*0.5;// yaw 21, pitch -5, distance 430\n[x+(153.5),y+(-37.5),-399.9]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18581,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18549,
+   "path": "transform/position",
+   "expression": "// it criminal: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 80 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=385+(1)*80*u*0.5,y=1070+(0)*80*u*0.5;// yaw -24, pitch 4, distance 470\n[x+(-190.7),y+(32.8),-428.3]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18549,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(470*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18453,
+   "path": "transform/position",
+   "expression": "// it kinahan: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 900 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=699+(-0.71)*900*u*0.5,y=960+(0.71)*900*u*0.5;// yaw 9, pitch 8, distance 430\n[x+(66.6),y+(59.8),-420.6]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18453,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18421,
+   "path": "transform/position",
+   "expression": "// bc cancelled: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 80 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=616+(0.71)*80*u*0.5,y=1064+(-0.71)*80*u*0.5;// yaw -18, pitch -4, distance 520\n[x+(-160.3),y+(-36.3),-493.3]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18421,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(520*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18389,
+   "path": "transform/position",
+   "expression": "// bc visa: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 80 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=296+(-1)*80*u*0.5,y=1064+(0)*80*u*0.5;// yaw 15, pitch 6, distance 300\n[x+(77.2),y+(31.4),-288.2]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18389,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(300*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18293,
+   "path": "transform/position",
+   "expression": "// bc christy: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 900 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=357+(0)*900*u*0.5,y=960+(1)*900*u*0.5;// yaw -9, pitch -9, distance 430\n[x+(-66.4),y+(-67.3),-419.5]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18293,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18261,
+   "path": "transform/position",
+   "expression": "// it kinahan: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 900 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=699+(-0.71)*900*u*0.5,y=960+(-0.71)*900*u*0.5;// yaw 21, pitch -5, distance 430\n[x+(153.5),y+(-37.5),-399.9]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18261,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18229,
+   "path": "transform/position",
+   "expression": "// it christy: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 900 px/s, centred on the word mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),x=357+(1)*900*u*0.5,y=960+(0)*900*u*0.5;// yaw -24, pitch 4, distance 430\n[x+(-174.5),y+(30.0),-391.9]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 3589,
+   "layer": 18229,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Rack focus onto the word: soft at the cut, sharp by 10 frames in (or 3/4 of a short shot).\n// + focus shifting +-0.06 once over the shot (matt)\nvar r=Math.min(0.333,0.75*(outPoint-inPoint)),p=Math.min(1,(time-inPoint)/r);p=1-Math.pow(1-p,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(430*(1.6-0.6*p))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 112405,
+   "path": "transform/position",
+   "expression": "// hongkong pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=540.0+(-0.71)*100*u*0.5,y=790.0+(0.71)*100*u*0.5;[x+d*(0.1269),y+d*(0.3551),d*(-0.9262)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 112405,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// hongkong pin: own angle and distance, drifting (-0.71,0.71) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=540.0+(-0.71)*100*u,y=790.0+(0.71)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 112074,
+   "path": "transform/position",
+   "expression": "// trickyricky name: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 80 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=256.4+(0.71)*80*u*0.5,y=1047.0+(-0.71)*80*u*0.5;[x+d*(-0.2059),y+d*(-0.1392),d*(-0.9686)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 112074,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// trickyricky name: own angle and distance, drifting (0.71,-0.71) at 80 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=256.4+(0.71)*80*u,y=1047.0+(-0.71)*80*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 112042,
+   "path": "transform/position",
+   "expression": "// trickyricky pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=356.0+(-1)*100*u*0.5,y=760.0+(0)*100*u*0.5;[x+d*(0.2167),y+d*(0.2689),d*(-0.9385)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 112042,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// trickyricky pin: own angle and distance, drifting (-1,0) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=356.0+(-1)*100*u,y=760.0+(0)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111711,
+   "path": "transform/position",
+   "expression": "// lancet name: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 80 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=317.2+(0)*80*u*0.5,y=1047.0+(1)*80*u*0.5;[x+d*(-0.3401),y+d*(-0.1045),d*(-0.9345)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111711,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// lancet name: own angle and distance, drifting (0,1) at 80 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=317.2+(0)*80*u,y=1047.0+(1)*80*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111679,
+   "path": "transform/position",
+   "expression": "// lancet pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=540.0+(-0.71)*100*u*0.5,y=790.0+(-0.71)*100*u*0.5;[x+d*(0.3935),y+d*(0.1357),d*(-0.9093)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111679,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// lancet pin: own angle and distance, drifting (-0.71,-0.71) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=540.0+(-0.71)*100*u,y=790.0+(-0.71)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111647,
+   "path": "transform/position",
+   "expression": "// lancet wide: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 60 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(1)*60*u*0.5,y=960.0+(0)*60*u*0.5;[x+d*(-0.0994),y+d*(-0.3090),d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111647,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// lancet wide: own angle and distance, drifting (1,0) at 60 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(1)*60*u,y=960.0+(0)*60*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111566,
+   "path": "transform/position",
+   "expression": "// tehuelche name: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 80 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=775.7,x=439.1+(-0.71)*80*u*0.5,y=1047.0+(0.71)*80*u*0.5;[x+d*(0.2382),y+d*(-0.1736),d*(-0.9556)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111566,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// tehuelche name: own angle and distance, drifting (-0.71,0.71) at 80 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=775.7,x=439.1+(-0.71)*80*u,y=1047.0+(0.71)*80*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111534,
+   "path": "transform/position",
+   "expression": "// tehuelche pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=358.0+(0.71)*100*u*0.5,y=760.0+(-0.71)*100*u*0.5;[x+d*(-0.3493),y+d*(0.1805),d*(-0.9195)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111534,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// tehuelche pin: own angle and distance, drifting (0.71,-0.71) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=358.0+(0.71)*100*u,y=760.0+(-0.71)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111502,
+   "path": "transform/position",
+   "expression": "// tehuelche wide: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 60 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(-1)*60*u*0.5,y=960.0+(0)*60*u*0.5;[x+d*(0.2674),y+d*(-0.2419),d*(-0.9327)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111502,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// tehuelche wide: own angle and distance, drifting (-1,0) at 60 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(-1)*60*u,y=960.0+(0)*60*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111171,
+   "path": "transform/position",
+   "expression": "// dubai name: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 80 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=199.5+(0)*80*u*0.5,y=1047.0+(1)*80*u*0.5;[x+d*(-0.3083),y+d*(0.0698),d*(-0.9487)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111171,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// dubai name: own angle and distance, drifting (0,1) at 80 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=199.5+(0)*80*u,y=1047.0+(1)*80*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111139,
+   "path": "transform/position",
+   "expression": "// dubai pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=540.0+(-0.71)*100*u*0.5,y=790.0+(-0.71)*100*u*0.5;[x+d*(0.1269),y+d*(0.3551),d*(-0.9262)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111139,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// dubai pin: own angle and distance, drifting (-0.71,-0.71) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=540.0+(-0.71)*100*u,y=790.0+(-0.71)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111107,
+   "path": "transform/position",
+   "expression": "// dubai wide: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 60 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(1)*60*u*0.5,y=960.0+(0)*60*u*0.5;[x+d*(-0.2059),y+d*(-0.1392),d*(-0.9686)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 111107,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// dubai wide: own angle and distance, drifting (1,0) at 60 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(1)*60*u,y=960.0+(0)*60*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110776,
+   "path": "transform/position",
+   "expression": "// aurea name: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71) at 80 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=296.0+(-0.71)*80*u*0.5,y=1047.0+(0.71)*80*u*0.5;[x+d*(0.1699),y+d*(0.2079),d*(-0.9633)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110776,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// aurea name: own angle and distance, drifting (-0.71,0.71) at 80 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=725.0,x=296.0+(-0.71)*80*u,y=1047.0+(0.71)*80*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110744,
+   "path": "transform/position",
+   "expression": "// aurea pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=356.0+(0.71)*100*u*0.5,y=760.0+(-0.71)*100*u*0.5;[x+d*(-0.4343),y+d*(-0.1357),d*(-0.8905)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110744,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// aurea pin: own angle and distance, drifting (0.71,-0.71) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=356.0+(0.71)*100*u,y=760.0+(-0.71)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110712,
+   "path": "transform/position",
+   "expression": "// aurea wide: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0) at 60 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(-1)*60*u*0.5,y=960.0+(0)*60*u*0.5;[x+d*(0.3073),y+d*(0.1045),d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110712,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// aurea wide: own angle and distance, drifting (-1,0) at 60 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(-1)*60*u,y=960.0+(0)*60*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110381,
+   "path": "transform/position",
+   "expression": "// hyatt name: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1) at 80 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=746.5,x=427.1+(0)*80*u*0.5,y=1047.0+(1)*80*u*0.5;[x+d*(-0.0994),y+d*(-0.3090),d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110381,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// hyatt name: own angle and distance, drifting (0,1) at 80 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=746.5,x=427.1+(0)*80*u,y=1047.0+(1)*80*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110349,
+   "path": "transform/position",
+   "expression": "// hyatt pin: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71) at 100 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=356.0+(-0.71)*100*u*0.5,y=760.0+(-0.71)*100*u*0.5;[x+d*(0.3043),y+d*(-0.2250),d*(-0.9256)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110349,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// hyatt pin: own angle and distance, drifting (-0.71,-0.71) at 100 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=480.0,x=356.0+(-0.71)*100*u,y=760.0+(-0.71)*100*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110317,
+   "path": "transform/position",
+   "expression": "// hyatt wide: own angle and distance, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0) at 60 px/s, centred mid-shot.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(1)*60*u*0.5,y=960.0+(0)*60*u*0.5;[x+d*(-0.2730),y+d*(0.1392),d*(-0.9519)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 50346,
+   "layer": 110317,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// hyatt wide: own angle and distance, drifting (1,0) at 60 px/s, centred mid-shot.\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1437.0,x=540.0+(1)*60*u,y=960.0+(0)*60*u;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123610,
+   "path": "transform/position",
+   "expression": "// steak_review close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=728.2,x=456.9+(-0.71)*87.4*u*0.5,y=943.4+(0.71)*87.4*u*0.5,z=0;[x+d*(0.1699),y+d*(0.2079),z+d*(-0.9633)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123610,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// steak_review close-up: own angle, depth of field, drifting (-0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=728.2,x=456.9+(-0.71)*87.4*u,y=943.4+(0.71)*87.4*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123578,
+   "path": "transform/position",
+   "expression": "// thetford_estate close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=482.9,x=541.3+(0.71)*57.9*u*0.5,y=2107.6+(-0.71)*57.9*u*0.5,z=30;[x+d*(-0.3401),y+d*(-0.1045),z+d*(-0.9345)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123578,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// thetford_estate close-up: own angle, depth of field, drifting (0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=482.9,x=541.3+(0.71)*57.9*u,y=2107.6+(-0.71)*57.9*u,z=30;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123546,
+   "path": "transform/position",
+   "expression": "// yacht_review close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=384.9,x=1136.6+(-1)*46.2*u*0.5,y=1547.5+(0)*46.2*u*0.5,z=50;[x+d*(0.3073),y+d*(0.1045),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123546,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// yacht_review close-up: own angle, depth of field, drifting (-1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=384.9,x=1136.6+(-1)*46.2*u,y=1547.5+(0)*46.2*u,z=50;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123514,
+   "path": "transform/position",
+   "expression": "// orange_tshirt close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=330.2,x=273.1+(0)*39.6*u*0.5,y=1592.5+(1)*39.6*u*0.5,z=-90;[x+d*(-0.0994),y+d*(-0.3090),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123514,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// orange_tshirt close-up: own angle, depth of field, drifting (0,1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=330.2,x=273.1+(0)*39.6*u,y=1592.5+(1)*39.6*u,z=-90;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123482,
+   "path": "transform/position",
+   "expression": "// aurea_photo close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=328.1,x=1440.0+(-0.71)*39.4*u*0.5,y=397.3+(-0.71)*39.4*u*0.5,z=-60;[x+d*(0.2382),y+d*(-0.1736),z+d*(-0.9556)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123482,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// aurea_photo close-up: own angle, depth of field, drifting (-0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=328.1,x=1440.0+(-0.71)*39.4*u,y=397.3+(-0.71)*39.4*u,z=-60;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123450,
+   "path": "transform/position",
+   "expression": "// tashas_reflection close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=361.6,x=304.5+(1)*43.4*u*0.5,y=302.4+(0)*43.4*u*0.5,z=80;[x+d*(-0.2730),y+d*(0.1392),z+d*(-0.9519)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 122712,
+   "layer": 123450,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// tashas_reflection close-up: own angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=361.6,x=304.5+(1)*43.4*u,y=302.4+(0)*43.4*u,z=80;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144130,
+   "path": "transform/position",
+   "expression": "// mtk_lawsuit close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=724.2,x=533.5+(1)*86.9*u*0.5,y=1060.1+(0)*86.9*u*0.5,z=0;[x+d*(-0.2059),y+d*(-0.1392),z+d*(-0.9686)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144130,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// mtk_lawsuit close-up: own angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=724.2,x=533.5+(1)*86.9*u,y=1060.1+(0)*86.9*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144098,
+   "path": "transform/position",
+   "expression": "// reynolds_sidebyside close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=437.0,x=884.4+(-0.71)*52.4*u*0.5,y=2129.3+(0.71)*52.4*u*0.5,z=40;[x+d*(0.1699),y+d*(0.2079),z+d*(-0.9633)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144098,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// reynolds_sidebyside close-up: own angle, depth of field, drifting (-0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=437.0,x=884.4+(-0.71)*52.4*u,y=2129.3+(0.71)*52.4*u,z=40;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144066,
+   "path": "transform/position",
+   "expression": "// reynolds_sidebyside close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=437.0,x=540.0+(0.71)*52.4*u*0.5,y=2129.3+(-0.71)*52.4*u*0.5,z=40;[x+d*(-0.3401),y+d*(-0.1045),z+d*(-0.9345)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144066,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// reynolds_sidebyside close-up: own angle, depth of field, drifting (0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=437.0,x=540.0+(0.71)*52.4*u,y=2129.3+(-0.71)*52.4*u,z=40;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144034,
+   "path": "transform/position",
+   "expression": "// reynolds_sidebyside close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=437.0,x=169.9+(-1)*52.4*u*0.5,y=2116.1+(0)*52.4*u*0.5,z=40;[x+d*(0.3073),y+d*(0.1045),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144034,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// reynolds_sidebyside close-up: own angle, depth of field, drifting (-1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=437.0,x=169.9+(-1)*52.4*u,y=2116.1+(0)*52.4*u,z=40;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144002,
+   "path": "transform/position",
+   "expression": "// lilac_zoom close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=407.8,x=503.7+(0)*48.9*u*0.5,y=1416.9+(1)*48.9*u*0.5,z=-80;[x+d*(-0.0994),y+d*(-0.3090),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 144002,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// lilac_zoom close-up: own angle, depth of field, drifting (0,1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=407.8,x=503.7+(0)*48.9*u,y=1416.9+(1)*48.9*u,z=-80;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 143970,
+   "path": "transform/position",
+   "expression": "// thetford_compare close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=515.9,x=805.9+(-0.71)*61.9*u*0.5,y=381.3+(-0.71)*61.9*u*0.5,z=70;[x+d*(0.2382),y+d*(-0.1736),z+d*(-0.9556)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 143970,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// thetford_compare close-up: own angle, depth of field, drifting (-0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=515.9,x=805.9+(-0.71)*61.9*u,y=381.3+(-0.71)*61.9*u,z=70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 143938,
+   "path": "transform/position",
+   "expression": "// thetford_compare close-up: own angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=515.9,x=376.7+(1)*61.9*u*0.5,y=407.2+(0)*61.9*u*0.5,z=70;[x+d*(-0.2730),y+d*(0.1392),z+d*(-0.9519)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 137342,
+   "layer": 143938,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// thetford_compare close-up: own angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=515.9,x=376.7+(1)*61.9*u,y=407.2+(0)*61.9*u,z=70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236873,
+   "path": "transform/position",
+   "expression": "// Shot 8: 1340.00-1350.00 from 8.7 s, own canted angle, pushing in 10% with its own drift (0,-1).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1155.6*(1.05-0.1*(1-Math.pow(1-u,2))),x=1004.0+(0)*69.3*s*0.5,y=1120.0+(-1)*69.3*s*0.5;[x+d*(0.3579),y+d*(0.0523),d*(-0.9323)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236873,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 8: 1340.00-1350.00 from 8.7 s, own canted angle, pushing in 10% with its own drift (0,-1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1155.6*(1.05-0.1*(1-Math.pow(1-u,2))),x=1004.0+(0)*69.3*s,y=1120.0+(-1)*69.3*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236816,
+   "path": "transform/position",
+   "expression": "// Shot 7: 1340.00-1350.00 from 1.5 s, own canted angle, pushing in 10% with its own drift (0.71,0.71).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1066.7*(1.05-0.1*(1-Math.pow(1-u,2))),x=796.0+(0.71)*64.0*s*0.5,y=848.0+(0.71)*64.0*s*0.5;[x+d*(-0.3902),y+d*(-0.0523),d*(-0.9192)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236816,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 7: 1340.00-1350.00 from 1.5 s, own canted angle, pushing in 10% with its own drift (0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1066.7*(1.05-0.1*(1-Math.pow(1-u,2))),x=796.0+(0.71)*64.0*s,y=848.0+(0.71)*64.0*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236759,
+   "path": "transform/position",
+   "expression": "// Shot 6: 528.00-536.00 from 3.0 s, own canted angle, pushing in 10% with its own drift (-0.71,0.71).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=977.8*(1.05-0.1*(1-Math.pow(1-u,2))),x=700.0+(-0.71)*58.7*s*0.5,y=864.0+(0.71)*58.7*s*0.5;[x+d*(0.3741),y+d*(0.0523),d*(-0.9259)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236759,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 6: 528.00-536.00 from 3.0 s, own canted angle, pushing in 10% with its own drift (-0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=977.8*(1.05-0.1*(1-Math.pow(1-u,2))),x=700.0+(-0.71)*58.7*s,y=864.0+(0.71)*58.7*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236702,
+   "path": "transform/position",
+   "expression": "// Shot 5: 528.00-536.00 from 1.0 s, own canted angle, pushing in 10% with its own drift (0.71,-0.71).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1155.6*(1.05-0.1*(1-Math.pow(1-u,2))),x=572.0+(0.71)*69.3*s*0.5,y=1088.0+(-0.71)*69.3*s*0.5;[x+d*(-0.4224),y+d*(-0.0349),d*(-0.9058)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236702,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 5: 528.00-536.00 from 1.0 s, own canted angle, pushing in 10% with its own drift (0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1155.6*(1.05-0.1*(1-Math.pow(1-u,2))),x=572.0+(0.71)*69.3*s,y=1088.0+(-0.71)*69.3*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236645,
+   "path": "transform/position",
+   "expression": "// Shot 4: 236.00-245.00 from 0.6 s, own canted angle, pushing in 10% with its own drift (-1,0).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1022.2*(1.05-0.1*(1-Math.pow(1-u,2))),x=-324.0+(-1)*61.3*s*0.5,y=928.0+(0)*61.3*s*0.5;[x+d*(0.4065),y+d*(0.0349),d*(-0.9130)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236645,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 4: 236.00-245.00 from 0.6 s, own canted angle, pushing in 10% with its own drift (-1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1022.2*(1.05-0.1*(1-Math.pow(1-u,2))),x=-324.0+(-1)*61.3*s,y=928.0+(0)*61.3*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236588,
+   "path": "transform/position",
+   "expression": "// Shot 3: 200.00-208.00 from 6.4 s, own canted angle, pushing in 10% with its own drift (0,1).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1022.2*(1.05-0.1*(1-Math.pow(1-u,2))),x=1084.0+(0)*61.3*s*0.5,y=928.0+(1)*61.3*s*0.5;[x+d*(-0.3744),y+d*(-0.0349),d*(-0.9266)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236588,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 3: 200.00-208.00 from 6.4 s, own canted angle, pushing in 10% with its own drift (0,1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1022.2*(1.05-0.1*(1-Math.pow(1-u,2))),x=1084.0+(0)*61.3*s,y=928.0+(1)*61.3*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236531,
+   "path": "transform/position",
+   "expression": "// Shot 2: 200.00-208.00 from 3.4 s, own canted angle, pushing in 10% with its own drift (-0.71,-0.71).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1155.6*(1.05-0.1*(1-Math.pow(1-u,2))),x=492.0+(-0.71)*69.3*s*0.5,y=992.0+(-0.71)*69.3*s*0.5;[x+d*(0.3902),y+d*(-0.0523),d*(-0.9192)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236531,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 2: 200.00-208.00 from 3.4 s, own canted angle, pushing in 10% with its own drift (-0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1155.6*(1.05-0.1*(1-Math.pow(1-u,2))),x=492.0+(-0.71)*69.3*s,y=992.0+(-0.71)*69.3*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236474,
+   "path": "transform/position",
+   "expression": "// Shot 1: 200.00-208.00 from 0.2 s, own canted angle, pushing in 10% with its own drift (1,0).\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1111.1*(1.05-0.1*(1-Math.pow(1-u,2))),x=156.0+(1)*66.7*s*0.5,y=1056.0+(0)*66.7*s*0.5;[x+d*(-0.4062),y+d*(0.0523),d*(-0.9123)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 150216,
+   "layer": 236474,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// Shot 1: 200.00-208.00 from 0.2 s, own canted angle, pushing in 10% with its own drift (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint))),s=u-0.5,d=1111.1*(1.05-0.1*(1-Math.pow(1-u,2))),x=156.0+(1)*66.7*s,y=1056.0+(0)*66.7*s;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237492,
+   "path": "transform/position",
+   "expression": "// MTK shot 8 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,-1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=560+(0)*57.3*u*0.5,y=1560+(-1)*57.3*u*0.5,z=-120;[x+d*(0.2750),y+d*(0.0698),z+d*(-0.9589)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237492,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 8 close-up: own canted angle, depth of field, drifting (0,-1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=560+(0)*57.3*u,y=1560+(-1)*57.3*u,z=-120;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237460,
+   "path": "transform/position",
+   "expression": "// MTK shot 7 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=260+(0.71)*57.3*u*0.5,y=980+(0.71)*57.3*u*0.5,z=70;[x+d*(-0.2059),y+d*(-0.1392),z+d*(-0.9686)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237460,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 7 close-up: own canted angle, depth of field, drifting (0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=260+(0.71)*57.3*u,y=980+(0.71)*57.3*u,z=70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237428,
+   "path": "transform/position",
+   "expression": "// MTK shot 6 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=820+(-0.71)*57.3*u*0.5,y=900+(0.71)*57.3*u*0.5,z=-30;[x+d*(0.1699),y+d*(0.2079),z+d*(-0.9633)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237428,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 6 close-up: own canted angle, depth of field, drifting (-0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=820+(-0.71)*57.3*u,y=900+(0.71)*57.3*u,z=-30;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237396,
+   "path": "transform/position",
+   "expression": "// MTK shot 5 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=560+(0.71)*57.3*u*0.5,y=380+(-0.71)*57.3*u*0.5,z=150;[x+d*(-0.3401),y+d*(-0.1045),z+d*(-0.9345)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237396,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 5 close-up: own canted angle, depth of field, drifting (0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=560+(0.71)*57.3*u,y=380+(-0.71)*57.3*u,z=150;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237364,
+   "path": "transform/position",
+   "expression": "// MTK shot 4 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=300+(-1)*57.3*u*0.5,y=1290+(0)*57.3*u*0.5,z=-60;[x+d*(0.3073),y+d*(0.1045),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237364,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 4 close-up: own canted angle, depth of field, drifting (-1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=300+(-1)*57.3*u,y=1290+(0)*57.3*u,z=-60;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237332,
+   "path": "transform/position",
+   "expression": "// MTK shot 3 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=760+(0)*57.3*u*0.5,y=600+(1)*57.3*u*0.5,z=90;[x+d*(-0.0994),y+d*(-0.3090),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237332,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 3 close-up: own canted angle, depth of field, drifting (0,1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=760+(0)*57.3*u,y=600+(1)*57.3*u,z=90;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237300,
+   "path": "transform/position",
+   "expression": "// MTK shot 2 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=770+(-0.71)*57.3*u*0.5,y=1250+(-0.71)*57.3*u*0.5,z=-140;[x+d*(0.2382),y+d*(-0.1736),z+d*(-0.9556)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237300,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 2 close-up: own canted angle, depth of field, drifting (-0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=770+(-0.71)*57.3*u,y=1250+(-0.71)*57.3*u,z=-140;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237268,
+   "path": "transform/position",
+   "expression": "// MTK shot 1 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=330+(1)*57.3*u*0.5,y=640+(0)*57.3*u*0.5,z=0;[x+d*(-0.2730),y+d*(0.1392),z+d*(-0.9519)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 220789,
+   "layer": 237268,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// MTK shot 1 close-up: own canted angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=477.8,x=330+(1)*57.3*u,y=640+(0)*57.3*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 256064,
+   "path": "transform/position",
+   "expression": "// national_arrest close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=360.1,x=1516.7+(1)*43.2*u*0.5,y=1563.9+(0)*43.2*u*0.5,z=50;[x+d*(-0.3043),y+d*(0.1736),z+d*(-0.9366)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 256064,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// national_arrest close-up: own canted angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=360.1,x=1516.7+(1)*43.2*u,y=1563.9+(0)*43.2*u,z=50;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 256032,
+   "path": "transform/position",
+   "expression": "// irishtimes_arrest close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,-1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=334.4,x=1473.3+(0)*40.1*u*0.5,y=593.3+(-1)*40.1*u*0.5,z=-60;[x+d*(0.2750),y+d*(0.0698),z+d*(-0.9589)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 256032,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// irishtimes_arrest close-up: own canted angle, depth of field, drifting (0,-1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=334.4,x=1473.3+(0)*40.1*u,y=593.3+(-1)*40.1*u,z=-60;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 256000,
+   "path": "transform/position",
+   "expression": "// irishtimes_arrest close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=964.5,x=1628.9+(0.71)*115.7*u*0.5,y=260.0+(0.71)*115.7*u*0.5,z=-60;[x+d*(-0.2059),y+d*(-0.1392),z+d*(-0.9686)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 256000,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// irishtimes_arrest close-up: own canted angle, depth of field, drifting (0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=964.5,x=1628.9+(0.71)*115.7*u,y=260.0+(0.71)*115.7*u,z=-60;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255968,
+   "path": "transform/position",
+   "expression": "// inspain_spain_links close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=707.3,x=-652.8+(-0.71)*84.9*u*0.5,y=2072.2+(0.71)*84.9*u*0.5,z=-90;[x+d*(0.1699),y+d*(0.2079),z+d*(-0.9633)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255968,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// inspain_spain_links close-up: own canted angle, depth of field, drifting (-0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=707.3,x=-652.8+(-0.71)*84.9*u,y=2072.2+(0.71)*84.9*u,z=-90;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255936,
+   "path": "transform/position",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=527.3,x=-698.9+(0.71)*63.3*u*0.5,y=830.6+(-0.71)*63.3*u*0.5,z=80;[x+d*(-0.3401),y+d*(-0.1045),z+d*(-0.9345)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255936,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, drifting (0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=527.3,x=-698.9+(0.71)*63.3*u,y=830.6+(-0.71)*63.3*u,z=80;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255904,
+   "path": "transform/position",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=610.9,x=-560.0+(-1)*73.3*u*0.5,y=463.9+(0)*73.3*u*0.5,z=80;[x+d*(0.3073),y+d*(0.1045),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255904,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, drifting (-1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=610.9,x=-560.0+(-1)*73.3*u,y=463.9+(0)*73.3*u,z=80;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255872,
+   "path": "transform/position",
+   "expression": "// olive_2026_marbella close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=835.9,x=540.0+(0)*100.3*u*0.5,y=662.8+(1)*100.3*u*0.5,z=0;[x+d*(-0.0994),y+d*(-0.3090),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255872,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2026_marbella close-up: own canted angle, depth of field, drifting (0,1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=835.9,x=540.0+(0)*100.3*u,y=662.8+(1)*100.3*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255840,
+   "path": "transform/position",
+   "expression": "// olive_2026_marbella close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=578.7,x=290.0+(-0.71)*69.4*u*0.5,y=1293.3+(-0.71)*69.4*u*0.5,z=0;[x+d*(0.2382),y+d*(-0.1736),z+d*(-0.9556)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255840,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2026_marbella close-up: own canted angle, depth of field, drifting (-0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=578.7,x=290.0+(-0.71)*69.4*u,y=1293.3+(-0.71)*69.4*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255808,
+   "path": "transform/position",
+   "expression": "// olive_2026_marbella close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=803.8,x=540.0+(1)*96.5*u*0.5,y=907.2+(0)*96.5*u*0.5,z=0;[x+d*(-0.2730),y+d*(0.1392),z+d*(-0.9519)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 254534,
+   "layer": 255808,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2026_marbella close-up: own canted angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=803.8,x=540.0+(1)*96.5*u,y=907.2+(0)*96.5*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256588,
+   "path": "transform/position",
+   "expression": "// irishtimes_palm_jumeirah close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=964.5,x=-480.0+(1)*115.7*u*0.5,y=1524.4+(0)*115.7*u*0.5,z=-50;[x+d*(-0.3043),y+d*(0.1736),z+d*(-0.9366)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256588,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// irishtimes_palm_jumeirah close-up: own canted angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=964.5,x=-480.0+(1)*115.7*u,y=1524.4+(0)*115.7*u,z=-50;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256556,
+   "path": "transform/position",
+   "expression": "// irishtimes_palm_jumeirah close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,-1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=450.1,x=-313.3+(0)*54.0*u*0.5,y=1941.1+(-1)*54.0*u*0.5,z=-50;[x+d*(0.2750),y+d*(0.0698),z+d*(-0.9589)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256556,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// irishtimes_palm_jumeirah close-up: own canted angle, depth of field, drifting (0,-1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=450.1,x=-313.3+(0)*54.0*u,y=1941.1+(-1)*54.0*u,z=-50;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256524,
+   "path": "transform/position",
+   "expression": "// irishtimes_dubai_crumble close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=270.1,x=1667.8+(0.71)*32.4*u*0.5,y=561.1+(0.71)*32.4*u*0.5,z=-70;[x+d*(-0.2059),y+d*(-0.1392),z+d*(-0.9686)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256524,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// irishtimes_dubai_crumble close-up: own canted angle, depth of field, drifting (0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=270.1,x=1667.8+(0.71)*32.4*u,y=561.1+(0.71)*32.4*u,z=-70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256492,
+   "path": "transform/position",
+   "expression": "// irishtimes_dubai_crumble close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1028.8,x=1556.7+(-0.71)*123.5*u*0.5,y=200.0+(0.71)*123.5*u*0.5,z=-70;[x+d*(0.1699),y+d*(0.2079),z+d*(-0.9633)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256492,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// irishtimes_dubai_crumble close-up: own canted angle, depth of field, drifting (-0.71,0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=1028.8,x=1556.7+(-0.71)*123.5*u,y=200.0+(0.71)*123.5*u,z=-70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256460,
+   "path": "transform/position",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=610.9,x=-560.0+(0.71)*73.3*u*0.5,y=523.9+(-0.71)*73.3*u*0.5,z=70;[x+d*(-0.3401),y+d*(-0.1045),z+d*(-0.9345)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256460,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, drifting (0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=610.9,x=-560.0+(0.71)*73.3*u,y=523.9+(-0.71)*73.3*u,z=70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256428,
+   "path": "transform/position",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=527.3,x=-698.9+(-1)*63.3*u*0.5,y=890.6+(0)*63.3*u*0.5,z=70;[x+d*(0.3073),y+d*(0.1045),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256428,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// olive_2010 close-up: own canted angle, depth of field, drifting (-1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=527.3,x=-698.9+(-1)*63.3*u,y=890.6+(0)*63.3*u,z=70;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256396,
+   "path": "transform/position",
+   "expression": "// bellingcat_visas close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (0,1).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=488.7,x=845.6+(0)*58.6*u*0.5,y=1043.3+(1)*58.6*u*0.5,z=0;[x+d*(-0.0994),y+d*(-0.3090),z+d*(-0.9458)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256396,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// bellingcat_visas close-up: own canted angle, depth of field, drifting (0,1).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=488.7,x=845.6+(0)*58.6*u,y=1043.3+(1)*58.6*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256364,
+   "path": "transform/position",
+   "expression": "// bellingcat_visas close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (-0.71,-0.71).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=334.4,x=456.7+(-0.71)*40.1*u*0.5,y=654.4+(-0.71)*40.1*u*0.5,z=0;[x+d*(0.2382),y+d*(-0.1736),z+d*(-0.9556)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256364,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// bellingcat_visas close-up: own canted angle, depth of field, drifting (-0.71,-0.71).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=334.4,x=456.7+(-0.71)*40.1*u,y=654.4+(-0.71)*40.1*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256332,
+   "path": "transform/position",
+   "expression": "// bellingcat_visas close-up: own canted angle, depth of field, moving 0.5 of the way with (and yawing toward) its point of interest drifting (1,0).\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=964.5,x=656.7+(1)*115.7*u*0.5,y=315.6+(0)*115.7*u*0.5,z=0;[x+d*(-0.2730),y+d*(0.1392),z+d*(-0.9519)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "comp": 255087,
+   "layer": 256332,
+   "path": "cameraOptions/focusDistance",
+   "expression": "// bellingcat_visas close-up: own canted angle, depth of field, drifting (1,0).\n// + focus shifting +-0.06 once over the shot (matt)\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=964.5,x=656.7+(1)*115.7*u,y=315.6+(0)*115.7*u,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(inPoint<0.01?d:d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ }
+]

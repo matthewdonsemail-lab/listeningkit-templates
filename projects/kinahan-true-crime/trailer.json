@@ -1,0 +1,704 @@
+{
+ "name": "kinahan-true-crime",
+ "out": "projects/kinahan-true-crime/kinahan-true-crime.ecproj",
+ "bridge": 9877,
+ "comp": "Kinahan 9x16",
+ "width": 1080,
+ "height": 1920,
+ "size": 1080,
+ "fps": 30,
+ "duration": 50.0,
+ "placeholderLabels": false,
+ "style": {
+  "filmFrom": 0.0,
+  "textStyle": "Medium",
+  "baseSize": 92,
+  "textColor": "#F5F1E4",
+  "bloom": {
+   "dur": 0.233,
+   "glowRadius": 70,
+   "glowPeak": 5.0,
+   "blurPeak": 6
+  },
+  "flashColor": "#E5DAB8",
+  "flashColorBW": "#F2EEDF",
+  "filmBlend": 22,
+  "cardFilm": {
+   "centre": "#1C1F21",
+   "edge": "#08090A",
+   "smoke": 0.05
+  },
+  "cardBW": {
+   "centre": "#232323",
+   "edge": "#030303",
+   "smoke": 0.3
+  },
+  "grain": {
+   "bw": 6,
+   "film": 5
+  },
+  "cardSolid": true,
+  "font": "Satoshi",
+  "fontDir": "C:/Users/0/AppData/Local/Microsoft/Windows/Fonts"
+ },
+ "options": {
+  "crt": true,
+  "posterizeFps": 10,
+  "clippings": true
+ },
+ "shots": [
+  {
+   "t": 0.0,
+   "card": "film"
+  },
+  {
+   "t": 1.6,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/amsterdam.jpg",
+   "push": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "t": 6.433333333333334,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/marbella.jpg",
+   "push": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "t": 8.366666666666667,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/dubai.jpg",
+   "push": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "t": 9.933333333333334,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/../stills/daniel_ofac.jpg",
+   "crop": [
+    0,
+    0,
+    158,
+    209
+   ],
+   "edge": "cut",
+   "tilt": -1.5,
+   "move": "push"
+  },
+  {
+   "t": 12.1,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/guardian_2026-08-10.png",
+   "crop": [
+    0,
+    72,
+    2901,
+    744
+   ],
+   "edge": "torn",
+   "tilt": 1.4,
+   "move": "push"
+  },
+  {
+   "t": 13.866666666666667,
+   "card": "film"
+  },
+  {
+   "t": 15.333333333333334,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/dubai.jpg",
+   "push": [
+    1.08,
+    1.0
+   ]
+  },
+  {
+   "t": 16.533333333333335,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/jet.jpg",
+   "push": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "t": 18.466666666666665,
+   "card": "film"
+  },
+  {
+   "t": 20.733333333333334,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/rte_2026-10-12.png",
+   "crop": [
+    425,
+    2850,
+    3080,
+    3470
+   ],
+   "edge": "torn",
+   "tilt": -1.2,
+   "move": "push"
+  },
+  {
+   "t": 23.733333333333334,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/rte_2026-10-12.png",
+   "crop": [
+    53,
+    351,
+    3522,
+    2437
+   ],
+   "edge": "cut",
+   "tilt": 1.0,
+   "move": "slide"
+  },
+  {
+   "t": 26.666666666666668,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/portlaoise.jpg",
+   "push": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "t": 29.133333333333333,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/raw/irishtimes_2026-08-10.png",
+   "crop": [
+    0,
+    46,
+    3311,
+    365
+   ],
+   "edge": "cut",
+   "tilt": -1.6,
+   "move": "slide"
+  },
+  {
+   "t": 32.03333333333333,
+   "card": "film",
+   "clipping": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/clippings/../stills/kocg_chart.jpg",
+   "crop": [
+    0,
+    0,
+    1280,
+    989
+   ],
+   "edge": "torn",
+   "tilt": 1.0,
+   "move": "push"
+  },
+  {
+   "t": 35.43333333333333,
+   "media": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/stills/ccj.jpg",
+   "push": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "t": 37.233333333333334,
+   "card": "film"
+  },
+  {
+   "t": 39.2,
+   "card": "film"
+  }
+ ],
+ "cards": [
+  {
+   "layout": "centre",
+   "size": 150,
+   "style": "Bold",
+   "words": [
+    {
+     "text": "Kinahan",
+     "t": 0.2,
+     "type": "typewriter",
+     "dur": 0.5
+    }
+   ],
+   "out": 1.6
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Amsterdam",
+     "t": 3.3333333333333335,
+     "bloom": true
+    }
+   ],
+   "out": 4.933333333333334
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "ecstasy",
+     "t": 4.833333333333333,
+     "bloom": true
+    },
+    {
+     "text": "boom",
+     "t": 5.233333333333333,
+     "bloom": false
+    }
+   ],
+   "out": 6.433333333333334
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Spain",
+     "t": 7.733333333333333,
+     "bloom": true
+    }
+   ],
+   "out": 8.766666666666667
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Dubai",
+     "t": 8.666666666666666,
+     "bloom": true
+    }
+   ],
+   "out": 9.933333333333334
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Daniel",
+     "t": 10.266666666666667,
+     "bloom": true
+    }
+   ],
+   "out": 10.8
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "alleged",
+     "t": 10.7,
+     "bloom": true
+    },
+    {
+     "text": "leader",
+     "t": 11.233333333333333,
+     "bloom": false
+    }
+   ],
+   "out": 13.866666666666667
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "arrested",
+     "t": 14.733333333333333,
+     "bloom": true
+    }
+   ],
+   "out": 14.133333333333333
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "April",
+     "t": 14.033333333333333,
+     "bloom": true
+    }
+   ],
+   "out": 16.533333333333335
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "extradited",
+     "t": 17.3,
+     "bloom": true
+    }
+   ],
+   "out": 18.766666666666666
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Ireland",
+     "t": 18.666666666666668,
+     "bloom": true
+    }
+   ],
+   "out": 20.733333333333334
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "charged",
+     "t": 21.066666666666666,
+     "bloom": true
+    }
+   ],
+   "out": 22.7
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "criminal",
+     "t": 22.6,
+     "bloom": true
+    },
+    {
+     "text": "organisation",
+     "t": 22.933333333333334,
+     "bloom": false
+    }
+   ],
+   "out": 26.666666666666668
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "isolation",
+     "t": 27.9,
+     "bloom": true
+    }
+   ],
+   "out": 29.066666666666666
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Portlaoise",
+     "t": 28.966666666666665,
+     "bloom": true
+    }
+   ],
+   "out": 32.03333333333333
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "vehemently",
+     "t": 33.166666666666664,
+     "bloom": true
+    },
+    {
+     "text": "defend",
+     "t": 33.7,
+     "bloom": false
+    }
+   ],
+   "out": 35.43333333333333
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "Special",
+     "t": 36.36666666666667,
+     "bloom": true
+    },
+    {
+     "text": "Criminal",
+     "t": 36.733333333333334,
+     "bloom": false
+    },
+    {
+     "text": "Court",
+     "t": 37.0,
+     "bloom": false
+    }
+   ],
+   "out": 37.56666666666667
+  },
+  {
+   "layout": "fill",
+   "words": [
+    {
+     "text": "21 December",
+     "t": 37.46666666666667,
+     "bloom": true
+    }
+   ],
+   "out": 39.2
+  },
+  {
+   "layout": "centre",
+   "size": 26,
+   "style": "Medium",
+   "words": [
+    {
+     "text": "Sources: Crime World / RTÉ / BBC / The Irish Times / The Guardian / Irish Independent",
+     "t": 39.3
+    }
+   ],
+   "out": 50.0
+  }
+ ],
+ "flashes": [
+  {
+   "t": 6.433333333333334,
+   "frames": 1
+  },
+  {
+   "t": 9.933333333333334,
+   "frames": 1
+  },
+  {
+   "t": 13.866666666666667,
+   "frames": 1
+  },
+  {
+   "t": 16.533333333333335,
+   "frames": 1
+  },
+  {
+   "t": 20.733333333333334,
+   "frames": 1
+  },
+  {
+   "t": 26.666666666666668,
+   "frames": 1
+  },
+  {
+   "t": 32.03333333333333,
+   "frames": 1
+  },
+  {
+   "t": 35.43333333333333,
+   "frames": 1
+  },
+  {
+   "t": 39.2,
+   "frames": 2
+  }
+ ],
+ "ramps": [
+  {
+   "a": 6.233333333333333,
+   "b": 6.433333333333334,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 9.733333333333333,
+   "b": 9.933333333333334,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 13.666666666666666,
+   "b": 13.866666666666667,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 16.333333333333332,
+   "b": 16.533333333333335,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 20.533333333333335,
+   "b": 20.733333333333334,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 26.466666666666665,
+   "b": 26.666666666666668,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 31.833333333333332,
+   "b": 32.03333333333333,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 35.233333333333334,
+   "b": 35.43333333333333,
+   "stops": 1.3,
+   "glow": 1.0
+  },
+  {
+   "a": 49.4,
+   "b": 50.0,
+   "stops": 1.6,
+   "glow": 0.0,
+   "shape": "expo"
+  }
+ ],
+ "audioLayers": [
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_00_9154e1868329.wav",
+   "t": 1.6,
+   "gainDb": 0,
+   "name": "vo_00"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_01_6c05ecd34d6d.wav",
+   "t": 6.433333333333334,
+   "gainDb": 0,
+   "name": "vo_01"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_02_174a559202ac.wav",
+   "t": 9.933333333333334,
+   "gainDb": 0,
+   "name": "vo_02"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_03_c6216ec8185f.wav",
+   "t": 13.866666666666667,
+   "gainDb": 0,
+   "name": "vo_03"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_04_68d4a690013d.wav",
+   "t": 16.533333333333335,
+   "gainDb": 0,
+   "name": "vo_04"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_05_e3cec229d9c8.wav",
+   "t": 20.733333333333334,
+   "gainDb": 0,
+   "name": "vo_05"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_06_fad14a7d7a7f.wav",
+   "t": 26.666666666666668,
+   "gainDb": 0,
+   "name": "vo_06"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_07_0ac30ca657a0.wav",
+   "t": 32.03333333333333,
+   "gainDb": 0,
+   "name": "vo_07"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/projects/kinahan-true-crime/voice/line_08_e5d88427c4a6.wav",
+   "t": 35.43333333333333,
+   "gainDb": 0,
+   "name": "vo_08"
+  },
+  {
+   "path": "C:/Users/0/.buzz/REPOS/listeningkit-templates/images/megalo.mp3",
+   "t": 0.0,
+   "gainDb": -14,
+   "name": "music_bed",
+   "duck": {
+    "spans": [
+     [
+      1.6,
+      6.1
+     ],
+     [
+      6.433333333333334,
+      9.6
+     ],
+     [
+      9.933333333333334,
+      13.533333333333333
+     ],
+     [
+      13.866666666666667,
+      16.2
+     ],
+     [
+      16.533333333333335,
+      20.4
+     ],
+     [
+      20.733333333333334,
+      26.333333333333332
+     ],
+     [
+      26.666666666666668,
+      31.7
+     ],
+     [
+      32.03333333333333,
+      35.06666666666667
+     ],
+     [
+      35.43333333333333,
+      38.86666666666667
+     ]
+    ],
+    "db": -12,
+    "attack": 0.15,
+    "release": 0.35
+   },
+   "out": 50.0
+  }
+ ],
+ "sources": [
+  {
+   "text": "In the nineties, Christy Kinahan went to Amsterdam, just as the ecstasy boom hit.",
+   "source": "Crime World podcast, youtube.com/watch?v=6d9gwL1NjdY at 08:30-09:30 (Nicola Tallant: he goes to Amsterdam after his release from prison in '92-'93, as ecstasy is about to boom)",
+   "kind": "line"
+  },
+  {
+   "text": "From there, the road ran through Spain, and on to Dubai.",
+   "source": "Crime World podcast at 03:30-04:00 and 18:00-19:00 (Amsterdam, then Spain, then Dubai)",
+   "kind": "line"
+  },
+  {
+   "text": "His son Daniel is alleged to be a leader of the Kinahan organised crime group.",
+   "source": "TheJournal.ie, 12 Oct 2026 ('alleged to be a leader of the Kinahan organised crime group'); The Guardian, 10 Aug 2026 ('the alleged leader of the Kinahan organised crime group')",
+   "kind": "line"
+  },
+  {
+   "text": "In April, he was arrested in Dubai.",
+   "source": "BBC News, 12 Oct 2026 ('arrested in the United Arab Emirates (UAE) in April'); Irish Times, 10 Aug 2026 ('since his arrest there [Dubai] in mid-April')",
+   "kind": "line"
+  },
+  {
+   "text": "In August, he was extradited, and flown back to Ireland on the government jet.",
+   "source": "BBC News, 12 Oct 2026 ('extradited on 9 August when he was flown back to Ireland on board the Irish government's jet')",
+   "kind": "line"
+  },
+  {
+   "text": "He is charged with directing the activities of a criminal organisation, between 2015 and 2017.",
+   "source": "RTÉ News, 12 Oct 2026 ('charged with directing the activities of a criminal organisation between 18 October 2015 and 6 April 2017')",
+   "kind": "line"
+  },
+  {
+   "text": "He is reported to be held in isolation, in Portlaoise, a maximum-security prison.",
+   "source": "Irish Independent, 19 Nov 2026 ('currently being held in isolation in Portlaoise Prison'); RTÉ News, 12 Oct 2026 ('detained at the maximum security Portlaoise prison')",
+   "kind": "line"
+  },
+  {
+   "text": "His solicitor says he will vehemently defend the case.",
+   "source": "RTÉ News, 12 Oct 2026 (solicitor Darragh Mackin: Mr Kinahan will 'vehemently defend' the case)",
+   "kind": "line"
+  },
+  {
+   "text": "He is due back before the Special Criminal Court on December the twenty-first.",
+   "source": "RTÉ News, 12 Oct 2026 (Judge Caroline Biggs remanded him in custody until 21 December)",
+   "kind": "line"
+  }
+ ]
+}

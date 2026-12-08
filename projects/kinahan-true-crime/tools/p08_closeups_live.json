@@ -1,0 +1,236 @@
+[
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 244999
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cam_push"
+   ],
+   "out": 2.0
+  }
+ },
+ {
+  "id": "layer.newCamera",
+  "params": {
+   "name": "cu_christy",
+   "type": "twoNode",
+   "zoom": 1500,
+   "dof": true,
+   "focusDistance": 560.0,
+   "aperture": 112,
+   "blurLevel": 100
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "cu_christy"
+   ],
+   "above": "cam_push"
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cu_christy"
+   ],
+   "in": 2.0
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cu_christy"
+   ],
+   "out": 3.0
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy",
+   "path": "transform/poi",
+   "expression": "// christy close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=540+(1)*45.0*u,y=575+(0)*45.0*u,z=0;[x,y,z]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy",
+   "path": "transform/position",
+   "expression": "// christy close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=540+(1)*45.0*u*0.5,y=575+(0)*45.0*u*0.5,z=0;[x+d*(0.3),y+d*(0.17),z+d*(-0.94)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy",
+   "path": "transform/rotation",
+   "expression": "// christy close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\n2"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy",
+   "path": "cameraOptions/focusDistance",
+   "expression": "// christy close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=540+(1)*45.0*u*0.5,y=575+(0)*45.0*u*0.5,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "layer.newCamera",
+  "params": {
+   "name": "cu_daniel",
+   "type": "twoNode",
+   "zoom": 1500,
+   "dof": true,
+   "focusDistance": 560.0,
+   "aperture": 112,
+   "blurLevel": 100
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "cu_daniel"
+   ],
+   "above": "cam_push"
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cu_daniel"
+   ],
+   "in": 3.0
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cu_daniel"
+   ],
+   "out": 4.0
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_daniel",
+   "path": "transform/poi",
+   "expression": "// daniel close-up in the tree (matt): own canted angle, depth of field, drifting (-1,0) left, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=290+(-1)*45.0*u,y=1215+(0)*45.0*u,z=0;[x,y,z]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_daniel",
+   "path": "transform/position",
+   "expression": "// daniel close-up in the tree (matt): own canted angle, depth of field, drifting (-1,0) left, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=290+(-1)*45.0*u*0.5,y=1215+(0)*45.0*u*0.5,z=0;[x+d*(-0.28),y+d*(0.14),z+d*(-0.95)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_daniel",
+   "path": "transform/rotation",
+   "expression": "// daniel close-up in the tree (matt): own canted angle, depth of field, drifting (-1,0) left, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\n-2"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_daniel",
+   "path": "cameraOptions/focusDistance",
+   "expression": "// daniel close-up in the tree (matt): own canted angle, depth of field, drifting (-1,0) left, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=290+(-1)*45.0*u*0.5,y=1215+(0)*45.0*u*0.5,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "layer.newCamera",
+  "params": {
+   "name": "cu_christy_jr",
+   "type": "twoNode",
+   "zoom": 1500,
+   "dof": true,
+   "focusDistance": 560.0,
+   "aperture": 112,
+   "blurLevel": 100
+  }
+ },
+ {
+  "id": "layer.arrange",
+  "params": {
+   "layers": [
+    "cu_christy_jr"
+   ],
+   "above": "cam_push"
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cu_christy_jr"
+   ],
+   "in": 4.0
+  }
+ },
+ {
+  "id": "layer.timing",
+  "params": {
+   "layers": [
+    "cu_christy_jr"
+   ],
+   "out": 5.0
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy_jr",
+   "path": "transform/poi",
+   "expression": "// christy_jr close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=790+(1)*45.0*u,y=1255+(0)*45.0*u,z=0;[x,y,z]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy_jr",
+   "path": "transform/position",
+   "expression": "// christy_jr close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=790+(1)*45.0*u*0.5,y=1255+(0)*45.0*u*0.5,z=0;[x+d*(0.26),y+d*(-0.12),z+d*(-0.96)]"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy_jr",
+   "path": "transform/rotation",
+   "expression": "// christy_jr close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\n2"
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "cu_christy_jr",
+   "path": "cameraOptions/focusDistance",
+   "expression": "// christy_jr close-up in the tree (matt): own canted angle, depth of field, drifting (1,0) right, opposite to the shot before; the camera moves 0.5 of the way and yaws the rest.\nvar u=(time-inPoint)-0.5*(outPoint-inPoint),d=560.0,x=790+(1)*45.0*u*0.5,y=1255+(0)*45.0*u*0.5,z=0;var r=Math.min(0.333,0.75*(outPoint-inPoint)),q=Math.min(1,(time-inPoint)/r);q=1-Math.pow(1-q,3);var sh=Math.max(0,Math.min(1,(time-inPoint)/(outPoint-inPoint)));(d*(1.6-0.6*q))*(1+0.06*Math.sin(6.2832*sh))"
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 1
+  }
+ }
+]

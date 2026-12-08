@@ -246,7 +246,9 @@ def hug(route, avoid, pad=10, step=6.0):
     return np.array(out, np.float32)
 
 
-def cracks(variation, path, size=(1920, 1080), avoid=None):
+def cracks(variation, path, size=(1920, 1080), avoid=None, thick=1.0, slabs=(0, 2), slab_len=2, tear=1.0, tears=(6, 16)):
+    """thick scales the core width; slabs (min, max) thick slabs per line, each slab_len route points long; tear scales
+    the scan smear's reach and tears (min, max) how many rows it smears. Defaults are the measured title-card lines."""
     W, H = size
     rnd = random.Random("cracks %s" % variation)
     mask = np.zeros((H, W), np.uint8)
@@ -254,9 +256,9 @@ def cracks(variation, path, size=(1920, 1080), avoid=None):
     for li in range(rnd.choice([1, 1, 2])):
         route = hug(crack_route(rnd, np.asarray(path, np.float32) + (li * rnd.uniform(-40, 40) * k, 0), size), avoid)
         # thin core with a thick slab here and there (2-6 px core, slabs to ~30 px at 1920)
-        w = np.array([rnd.choice([1.6, 2.0, 2.6]) * k for _ in route], np.float32)
-        for _ in range(rnd.randint(0, 2)):
-            j = rnd.randrange(len(w)); w[j:j + 2] = rnd.uniform(4, 10) * k
+        w = np.array([rnd.choice([1.6, 2.0, 2.6]) * k * thick for _ in route], np.float32)
+        for _ in range(rnd.randint(*slabs)):
+            j = rnd.randrange(len(w)); w[j:j + slab_len] = rnd.uniform(4, 10) * k * thick
         _ribbon(mask, route, w)
         for _ in range(rnd.randint(0, 2)):      # a fork: a short stepped spur off a corner
             j = rnd.randrange(1, max(2, len(route) - 1))
@@ -266,10 +268,10 @@ def cracks(variation, path, size=(1920, 1080), avoid=None):
             q.append(q[-1] + _q(rnd, RUN_Q) * k * np.array([math.sin(-ang), math.cos(ang)], np.float32))
             _ribbon(mask, np.array(q, np.float32), [1.5 * k, 1.2 * k, 0.8 * k])
     # the scan tear: rows of the line smeared sideways, as on the trailer's lines
-    for _ in range(rnd.randint(6, 16)):
+    for _ in range(rnd.randint(*tears)):
         y, bh = rnd.randrange(H), rnd.randint(1, 3)
         row = mask[y:y + bh].astype(np.float32)
-        sm = cv2.blur(row, (int(rnd.uniform(10, 40) * k) | 1, 1))
+        sm = cv2.blur(row, (int(rnd.uniform(10, 40) * k * tear) | 1, 1))
         mask[y:y + bh] = np.maximum(mask[y:y + bh], (sm * 1.5).clip(0, 255).astype(np.uint8))
     a = mask.astype(np.float32) / 255
     glow = cv2.GaussianBlur(a, (0, 0), 3 * k) * 0.8 + cv2.GaussianBlur(a, (0, 0), 12 * k) * 0.5

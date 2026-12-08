@@ -7,7 +7,7 @@ description: "Use when making a launch video cut like a film trailer. Word-by-wo
 
 The look of [@_ganimate_'s trailer-style launch video](https://x.com/_ganimate_/status/2126774415220429065), measured
 frame by frame and rebuilt in EffectCraft. Builder, validator and the full rule table:
-[`video/netflixTrailer`](../../video/netflixTrailer/README.md). Worked example: [`projects/netflix-trailer`](../../projects/netflix-trailer/README.md).
+[`video/netflixTrailer`](../../video/netflixTrailer/README.md). Worked example: `projects/netflix-trailer`, kept on the `netflix-trailer-framework` branch.
 
 ## Do it
 

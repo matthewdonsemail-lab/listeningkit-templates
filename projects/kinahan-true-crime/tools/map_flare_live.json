@@ -1,0 +1,159 @@
+[
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 283602
+  }
+ },
+ {
+  "id": "effect.remove",
+  "params": {
+   "layer": "highlight flare",
+   "effect": 1
+  }
+ },
+ {
+  "id": "effect.remove",
+  "params": {
+   "layer": "highlight flare",
+   "effect": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/based",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/threshold",
+   "value": 68
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/radius",
+   "value": 520
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/glowDimensions",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/glowOperation",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/colors",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/colorA",
+   "value": [
+    1.0,
+    0.88,
+    0.75,
+    1
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/colorB",
+   "value": [
+    1.0,
+    0.32,
+    0.14,
+    1
+   ]
+  }
+ },
+ {
+  "id": "prop.setExpression",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#1/intensity",
+   "expression": "// streak strength: subtle, a lift at each expo cut (matt)\nvar cuts=[0,2.2,3.6,5.0],f=0;for(var i=0;i<cuts.length;i++){var d=(time-cuts[i])/0.3;if(d>0)f=Math.max(f,Math.exp(-d*d));}\n0.55+0.5*f"
+  }
+ },
+ {
+  "id": "effect.apply",
+  "params": {
+   "effect": "Glow",
+   "layers": [
+    "highlight flare"
+   ]
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#2/based",
+   "value": 1
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#2/threshold",
+   "value": 75
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#2/radius",
+   "value": 45
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#2/intensity",
+   "value": 0.45
+  }
+ },
+ {
+  "id": "prop.set",
+  "params": {
+   "layer": "highlight flare",
+   "path": "effects/#2/glowOperation",
+   "value": 1
+  }
+ },
+ {
+  "id": "comp.open",
+  "params": {
+   "comp": 1
+  }
+ }
+]
